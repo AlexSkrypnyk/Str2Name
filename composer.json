@@ -27,7 +27,7 @@
         "phpbench/phpbench": "^1.7.1",
         "phpstan/phpstan": "^2.4.0",
         "phpunit/phpunit": "^11.5.58",
-        "rector/rector": "^2.9.2"
+        "rector/rector": "^2.9.3"
     },
     "suggest": {
         "ext-mbstring": "Full Unicode case folding. Without it, non-ASCII case conversion in the generic formatters and *Raw methods degrades to ASCII; strict/named formatters are unaffected."
