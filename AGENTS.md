@@ -8,7 +8,7 @@ A zero-dependency, single-file PHP library (`Str2Name.php`) that converts string
 
 ## Commands
 
-- `composer install` - install dev dependencies.
+- `composer install` - install dev dependencies. The library commits no `composer.lock`. Needs Composer 2.11 or later, because `config.policy.cooldown` withholds package versions released in the last 7 days.
 - `composer test` - run PHPUnit without coverage (fast; use this while iterating).
 - `composer test-coverage` - run PHPUnit with coverage (writes `.logs/`; requires the `pcov` or `xdebug` extension).
 - `composer test -- --filter CssIdRawTest` - run a single test class (args after `--` pass through to PHPUnit). Also works with a method name or a path: `composer test -- tests/phpunit/Unit/BoolTest.php`.
@@ -19,7 +19,13 @@ A zero-dependency, single-file PHP library (`Str2Name.php`) that converts string
 - `composer benchmark` - run PHPBench once and report the timings.
 - `composer benchmark-compare -- --base=<dir> --head=<dir>` - measure two checkouts back to back and assert the head against the base (used by CI).
 
-CI (`.github/workflows/test-php.yml`) runs `composer lint`, `composer test-coverage`, and `composer docs-lint` across a PHP 8.3 / 8.4 / 8.5 matrix, with both `normal` and `lowest` dependency resolutions. A second job re-runs `tests/e2e/no-mbstring.php` on a PHP build with `mbstring` disabled.
+CI (`.github/workflows/test-php.yml`) runs `composer lint`, `composer test-coverage`, and `composer docs-lint` across a PHP 8.3 / 8.4 / 8.5 / 8.6 matrix, with both `normal` and `lowest` dependency resolutions. A second job re-runs `tests/e2e/no-mbstring.php` on a PHP build with `mbstring` disabled. Every workflow starts from `permissions: {}` and grants each job only what it needs; give any new job its own `permissions` block. Composer installs in CI run with `--no-scripts`.
+
+`.github/workflows/audit.yml` runs OpenSSF Scorecard, CodeQL and Semgrep (`p/php`); the results appear under **Security > Code scanning**.
+
+## Release a version
+
+`RELEASING.md` describes how to release: the maintainer pushes a bare version tag (`1.2.3` or `1.2.3-rc.1`) on `main`, and `.github/workflows/release-php.yml` attaches `Str2Name.php` with its `.sha256` checksum, GPG signature and `.intoto.jsonl` provenance attestation to the draft release, then publishes it. When asked to release a version, follow it. Update it in the same change as any release workflow.
 
 ## Architecture
 

@@ -9,6 +9,8 @@ on:
       - main
       - 'feature/**'
 
+permissions: {}
+
 jobs:
   benchmark-php:
     runs-on: ubuntu-latest
@@ -44,12 +46,12 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: 8.3
-          extensions: none, ctype, dom, filter, hash, libxml, mbstring, pcre, pdo, phar, posix, readline, reflection, session, simplexml, spl, tokenizer, xml, xmlwriter
+          extensions: none, ctype, dom, filter, hash, iconv, libxml, mbstring, pcre, pdo, phar, posix, readline, reflection, session, simplexml, spl, tokenizer, xml, xmlwriter
           tools: none
           coverage: none
 
       - name: Install dependencies
-        run: composer install --working-dir=head
+        run: composer install --no-scripts --working-dir=head
 
       # One toolchain measures both revisions, so the comparison reflects the
       # change to 'Str2Name.php' rather than a difference between two
@@ -84,12 +86,12 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: 8.3
-          extensions: none, ctype, dom, filter, hash, libxml, mbstring, pcre, pdo, phar, posix, readline, reflection, session, simplexml, spl, tokenizer, xml, xmlwriter
+          extensions: none, ctype, dom, filter, hash, iconv, libxml, mbstring, pcre, pdo, phar, posix, readline, reflection, session, simplexml, spl, tokenizer, xml, xmlwriter
           tools: none
           coverage: none
 
       - name: Install dependencies
-        run: composer install
+        run: composer install --no-scripts
 
       # The pull request already gated this code, so the merged revision is
       # measured on its own and recorded rather than compared again.
