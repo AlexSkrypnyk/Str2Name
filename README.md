@@ -205,7 +205,7 @@ class MyClass {
 
 Every `Str2Name` method transforms the values passed to it and returns the result. The class reads no files, environment variables or network and runs no code from its input.
 
-Each named formatter that has a `*Raw` variant, such as `machine`, `cssClass` and `phpClass`, passes the input through `strict()`, which keeps only ASCII letters, digits, `_`, `-` and spaces. Every other method can return unicode, emoji and special characters from its input. Escape that output for its destination, such as HTML, SQL or a shell command, as you would any untrusted string.
+The generic formatters, the converters, `sentence`, `label` and most `*Raw` methods keep unicode, emoji and special characters from the input. The other named formatters return only ASCII, but their output can still start with `-` or hold spaces. Escape every result for its destination, such as HTML, SQL or a shell command, as you would any untrusted string.
 
 To report a vulnerability or verify a release, follow [`SECURITY.md`](SECURITY.md).
 
