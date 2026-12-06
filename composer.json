@@ -52,9 +52,6 @@
             "ergebnis/composer-normalize": true
         },
         "discard-changes": true,
-        "platform": {
-            "php": "8.3"
-        },
         "policy": {
             "advisories": {
                 "block": false,

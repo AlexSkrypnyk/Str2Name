@@ -8,7 +8,7 @@ A zero-dependency, single-file PHP library (`Str2Name.php`) that converts string
 
 ## Commands
 
-- `composer install` - install dev dependencies from the committed `composer.lock`. Needs Composer 2.11 or later, because `config.policy.cooldown` withholds package versions released in the last 7 days.
+- `composer install` - install dev dependencies. The library commits no `composer.lock`. Needs Composer 2.11 or later, because `config.policy.cooldown` withholds package versions released in the last 7 days.
 - `composer test` - run PHPUnit without coverage (fast; use this while iterating).
 - `composer test-coverage` - run PHPUnit with coverage (writes `.logs/`; requires the `pcov` or `xdebug` extension).
 - `composer test -- --filter CssIdRawTest` - run a single test class (args after `--` pass through to PHPUnit). Also works with a method name or a path: `composer test -- tests/phpunit/Unit/BoolTest.php`.

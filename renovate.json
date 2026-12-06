@@ -16,6 +16,12 @@
     },
     "packageRules": [
         {
+            "matchManagers": ["composer"],
+            "matchFileNames": ["composer.json"],
+            "matchDepTypes": ["require"],
+            "enabled": false
+        },
+        {
             "matchDepNames": ["php"],
             "matchManagers": ["composer"],
             "enabled": false
