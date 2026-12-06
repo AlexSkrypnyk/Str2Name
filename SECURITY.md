@@ -73,7 +73,7 @@ Each release carries a SHA-256 checksum file, its signature and a build provenan
 4. Check the attestation with [GitHub CLI](https://cli.github.com/):
 
    ```bash
-   gh attestation verify ASSET --repo alexskrypnyk/str2name
+   gh attestation verify ASSET --repo alexskrypnyk/str2name --signer-workflow alexskrypnyk/str2name/.github/workflows/release-php.yml
    ```
 
 Replace `TAG` with the release's tag and `ASSET` with the downloaded filename. A release of a private repository carries no attestation, so skip step 4 for it.
