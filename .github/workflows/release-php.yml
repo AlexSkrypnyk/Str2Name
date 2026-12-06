@@ -174,8 +174,13 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           # A running Release Drafter sets its draft's tag back to its own guess.
-          for run in $(gh run list --workflow draft-release-notes.yml --json databaseId,status --jq '.[] | select(.status != "completed") | .databaseId' 2>/dev/null || true); do
-            gh run watch "${run}" > /dev/null || true
+          # List again after each wait, because a new run can start meanwhile.
+          while true; do
+            runs="$(gh run list --workflow draft-release-notes.yml --json databaseId,status --jq '.[] | select(.status != "completed") | .databaseId')"
+            [ -n "${runs}" ] || break
+            for run in ${runs}; do
+              gh run watch "${run}" > /dev/null || true
+            done
           done
 
           # Tags can move while the job waits for approval or for Release

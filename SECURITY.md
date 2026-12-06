@@ -52,20 +52,20 @@ keys.openpgp.org publishes an address on a key only after the address owner conf
 
 Each release carries a SHA-256 checksum file, its signature and a build provenance attestation for the PHP asset. The attestation shows that this repository's release workflow built the asset. To verify a downloaded asset:
 
-1. From the release page, download the asset and `str2name-php-TAG.sha256`.
+1. From the release page, download the asset and `Str2Name-php-TAG.sha256`.
 2. Check the checksum:
 
    ```bash
-   sha256sum --check --ignore-missing str2name-php-TAG.sha256
+   sha256sum --check --ignore-missing Str2Name-php-TAG.sha256
    ```
 
-   On macOS, run `shasum -a 256 --check --ignore-missing str2name-php-TAG.sha256` instead.
+   On macOS, run `shasum -a 256 --check --ignore-missing Str2Name-php-TAG.sha256` instead.
 
-3. Download `str2name-php-TAG.sha256.asc`. Check the signature against the key that keys.openpgp.org has confirmed for SIGNING_ADDRESS:
+3. Download `Str2Name-php-TAG.sha256.asc`. Check the signature against the key that keys.openpgp.org has confirmed for SIGNING_ADDRESS:
 
    ```bash
    curl -fsSL https://keys.openpgp.org/vks/v1/by-email/SIGNING_ADDRESS | gpg --dearmor > release-key.gpg
-   gpgv --keyring ./release-key.gpg str2name-php-TAG.sha256.asc str2name-php-TAG.sha256
+   gpgv --keyring ./release-key.gpg Str2Name-php-TAG.sha256.asc Str2Name-php-TAG.sha256
    ```
 
    `gpgv` trusts only the key in `release-key.gpg`, so a signature by any other key fails.

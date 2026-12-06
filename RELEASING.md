@@ -79,7 +79,7 @@ To have a reviewer approve each release before a workflow reads the key, add **R
 
 ### PHP release asset
 
-`Release PHP` attaches `Str2Name.php` to the release. Its checksum and attestation go in `str2name-php-TAG.sha256` and `str2name-php-TAG.intoto.jsonl`.
+`Release PHP` attaches `Str2Name.php` to the release. Its checksum and attestation go in `Str2Name-php-TAG.sha256` and `Str2Name-php-TAG.intoto.jsonl`.
 
 Then the workflow publishes the release.
 
@@ -90,17 +90,18 @@ A release of this project starts on your machine, with a version tag. Follow 2 r
 - Release only by pushing the tag. `Release PHP` stops on a published release, so clicking **Publish release** on the draft leaves the release without its assets.
 - Push 1 version tag at a time. `Release PHP` publishes 1 tag at a time, and each newly waiting run cancels the run that waited before it.
 
+Release Drafter writes the notes from the titles and labels of the merged pull requests, and it rewrites the draft's notes when the tag is pushed. To change a line in the notes, edit that pull request's title or labels before you push the tag.
+
 Before the first release, set up [release signing](#release-signing). To release a version:
 
-1. Optional: On the repository's **Releases** page, open the draft release and edit its notes.
-2. On an up-to-date `main`, tag the commit and push the tag:
+1. On an up-to-date `main`, tag the commit and push the tag:
 
    ```bash
    git tag 1.2.3
    git push origin 1.2.3
    ```
 
-3. On the **Actions** tab, open each release workflow's run for the tag. Confirm that every run passes and that everything in [What a release publishes](#what-a-release-publishes) is published. Re-run a canceled or failed run from the same tab.
+2. On the **Actions** tab, open each release workflow's run for the tag. Confirm that every run passes and that everything in [What a release publishes](#what-a-release-publishes) is published. Re-run a canceled or failed run from the same tab.
 
 To release a pre-release, tag a version with a suffix, such as `1.2.3-rc.1`. `Release PHP` marks its GitHub release as a pre-release.
 
