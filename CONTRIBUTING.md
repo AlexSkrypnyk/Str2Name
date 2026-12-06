@@ -4,7 +4,7 @@ Thanks for considering a contribution to `Str2Name`. It is a small, single-file,
 
 ## Getting started
 
-Requires PHP >= 8.3 and Composer 2.11 or later. The `mbstring` extension is recommended but not required. The dependencies install from the committed `composer.lock`, and Composer skips package versions released in the last 7 days.
+Requires PHP >= 8.3 and Composer 2.11 or later. The library runs without the `mbstring` extension, but PHPUnit needs it to run the test suite. The dependencies install from the committed `composer.lock`. When `composer update` resolves new versions, it skips package versions released in the last 7 days.
 
 ```bash
 composer install
