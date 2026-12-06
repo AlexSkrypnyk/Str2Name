@@ -1,10 +1,10 @@
 # Contributing
 
-Thanks for considering a contribution to `Str2Name`. It is a small, single-file, zero-dependency PHP library, so the workflow is intentionally lightweight.
+Thanks for considering a contribution to `Str2Name`. It is a small, single-file, zero-dependency PHP library, so the workflow is intentionally lightweight. To release a version, follow [`RELEASING.md`](RELEASING.md).
 
 ## Getting started
 
-Requires PHP >= 8.3. The `mbstring` extension is recommended but not required.
+Requires PHP >= 8.3 and Composer 2.11 or later. The `mbstring` extension is recommended but not required. The dependencies install from the committed `composer.lock`, and Composer skips package versions released in the last 7 days.
 
 ```bash
 composer install
@@ -74,3 +74,17 @@ composer benchmark-compare -- --base=.artifacts/bench/base --head=.artifacts/ben
 ## Reporting issues
 
 Report bugs and feature requests via the [issue tracker](https://github.com/AlexSkrypnyk/str2name/issues). For security issues, follow [`SECURITY.md`](SECURITY.md) instead of opening a public issue.
+
+## Maintain the project
+
+Only the project's maintainers need the steps in this section.
+
+To pull the latest infrastructure from the Scaffold template, ask Claude Code to "update scaffold". Claude Code follows the instructions in [`AGENTS.md`](AGENTS.md).
+
+To apply the Scaffold repository settings, labels, security settings and rulesets to the GitHub repository, run this command from the project root:
+
+```bash
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github
+```
+
+The command needs [GitHub CLI](https://cli.github.com) and a GitHub token in `SCAFFOLD_GITHUB_TOKEN`. The [GitHub repository setup](https://getscaffold.dev/github) page lists the permissions the token needs. After that, follow [Harden your project](https://getscaffold.dev/harden) for the steps only the owner can take.
