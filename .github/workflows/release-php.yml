@@ -225,6 +225,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
+          # A Release Drafter run that outlasted the wait can retag the draft.
+          if ! gh release view "${TAG}" > /dev/null; then
+            echo "::error::Release '${TAG}' no longer exists, so a Release Drafter run renamed the draft. Re-run this job."
+            exit 1
+          fi
+
           # '--verify-tag' checks only that the tag exists, not its commit.
           tag_sha="$(gh api "repos/${GH_REPO}/commits/${TAG}" --jq .sha)"
           if [ "${tag_sha}" != "${GITHUB_SHA}" ]; then

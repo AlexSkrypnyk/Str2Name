@@ -70,7 +70,7 @@ Each release carries a SHA-256 checksum file, its signature and a build provenan
 
    `gpgv` trusts only the key in `release-key.gpg`, so a signature by any other key fails.
 
-4. Check the attestation with [GitHub CLI](https://cli.github.com/):
+4. Check the attestation with [GitHub CLI](https://cli.github.com/) 2.102.0 or later. Earlier versions accept any workflow whose path starts with the `--signer-workflow` value:
 
    ```bash
    gh attestation verify ASSET --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/Str2Name/.github/workflows/release-php.yml
