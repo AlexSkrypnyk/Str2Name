@@ -51,7 +51,7 @@ jobs:
           coverage: none
 
       - name: Install dependencies
-        run: composer install --no-scripts --working-dir=head
+        run: composer install --no-scripts --no-plugins --working-dir=head
 
       # One toolchain measures both revisions, so the comparison reflects the
       # change to 'Str2Name.php' rather than a difference between two
@@ -91,7 +91,7 @@ jobs:
           coverage: none
 
       - name: Install dependencies
-        run: composer install --no-scripts
+        run: composer install --no-scripts --no-plugins
 
       # The pull request already gated this code, so the merged revision is
       # measured on its own and recorded rather than compared again.
@@ -102,7 +102,7 @@ jobs:
         id: find-issue
         run: |
           ISSUE_NUMBER=$(gh issue list --state open --search "Performance benchmarks" --json number --jq '.[0].number')
-          echo "issue-number=$ISSUE_NUMBER" >> $GITHUB_OUTPUT
+          echo "issue-number=${ISSUE_NUMBER}" >> "${GITHUB_OUTPUT}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -110,7 +110,7 @@ jobs:
         run: |
           echo "## 📊 Performance Benchmark Results" > issue_comment.md
           echo "" >> issue_comment.md
-          echo "**Commit:** [\`${{ github.sha }}\`](${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }})" >> issue_comment.md
+          echo "**Commit:** [\`${GITHUB_SHA}\`](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA})" >> issue_comment.md
           echo "**Date:** $(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> issue_comment.md
           echo "" >> issue_comment.md
           echo "| Benchmark | Subject | Set | Revs | Its | Mem peak | Mode | Rstdev |" >> issue_comment.md
