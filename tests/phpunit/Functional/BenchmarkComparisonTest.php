@@ -79,6 +79,17 @@ final class BenchmarkComparisonTest extends TestCase {
     $this->assertStringContainsString('benchSleep', $output);
   }
 
+  public function testWritesReportOutputIntoMissingLogsDirectory(): void {
+    $head = $this->createCheckout('head', 1000);
+    $this->assertDirectoryDoesNotExist($head . '/.logs');
+
+    [$exit_code, $output] = $this->compare(['--head=' . $head, '--', '--output', 'csv']);
+
+    $this->assertSame(0, $exit_code, 'A report output under a missing directory must be written. Output: ' . $output);
+    $this->assertFileExists($head . '/.logs/report.csv');
+    $this->assertStringContainsString('benchSleep', (string) file_get_contents($head . '/.logs/report.csv'));
+  }
+
   public function testWarnsWhenCheckoutPathsDifferInLength(): void {
     $base = $this->createCheckout('base', 1000);
     $head = $this->createCheckout('head-of-a-different-length', 1000);
@@ -122,7 +133,7 @@ final class BenchmarkComparisonTest extends TestCase {
     $dir = $this->workspace . '/' . $name;
     $this->assertTrue(mkdir($dir . '/benchmarks', 0777, TRUE));
 
-    $config = ['runner.path' => 'benchmarks'];
+    $config = ['runner.path' => 'benchmarks', 'report.outputs' => ['csv' => ['renderer' => 'delimited', 'file' => '.logs/report.csv', 'delimiter' => ',']]];
     $this->assertNotFalse(file_put_contents($dir . '/phpbench.json', (string) json_encode($config)));
 
     $bench = <<<PHP
