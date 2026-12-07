@@ -68,7 +68,7 @@
     },
     "scripts": {
         "benchmark": "mkdir -p .logs >/dev/null && phpbench run --report=aggregate --dump-file .logs/performance-report.json --output html --output csv --output console",
-        "benchmark-compare": "mkdir -p .logs >/dev/null && .github/scripts/benchmark-compare.sh",
+        "benchmark-compare": ".github/scripts/benchmark-compare.sh",
         "docs": "php docs.php",
         "docs-lint": "php docs.php --fail-on-change",
         "lint": [

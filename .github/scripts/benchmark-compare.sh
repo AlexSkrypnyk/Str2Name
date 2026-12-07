@@ -88,6 +88,9 @@ if [ -n "${base_dir}" ]; then
   reference=(--ref=baseline --assert="mode(variant.time.avg) <= mode(baseline.time.avg) +/- ${threshold}%")
 fi
 
+# PHPBench writes report outputs into '.logs' but does not create it.
+mkdir -p "${head_dir}/.logs"
+
 echo "==> Measuring head: ${head_dir}"
 (cd "${head_dir}" && "${phpbench}" run \
   --report=aggregate \
