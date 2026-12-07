@@ -12,6 +12,7 @@ jobs:
   build:
     name: Build PHP release
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     permissions:
       contents: read
@@ -35,20 +36,6 @@ jobs:
           git merge-base --is-ancestor "${GITHUB_SHA}" "origin/${DEFAULT_BRANCH}" || { echo "::error::Tag '${GITHUB_REF_NAME}' is not on '${DEFAULT_BRANCH}'."; exit 1; }
           echo "RELEASE_VERSION=${GITHUB_REF_NAME}" >> "${GITHUB_ENV}"
           echo "RELEASE_NAME=${REPOSITORY_NAME}-php-${GITHUB_REF_NAME}" >> "${GITHUB_ENV}"
-
-      - name: Cache Composer dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: /tmp/composer-cache
-          key: ${{ runner.os }}-${{ hashFiles('**/composer.lock') }}
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
-        with:
-          php-version: 8.4
-
-      - name: Install dependencies
-        run: composer install --no-scripts
 
       - name: Collect release assets
         run: |
@@ -86,7 +73,7 @@ jobs:
         run: |
           for asset in *; do
             case "${asset}" in *.intoto.jsonl) continue ;; esac
-            gh attestation verify "${asset}" --bundle "${RELEASE_NAME}.intoto.jsonl" --repo "${GITHUB_REPOSITORY}"
+            gh attestation verify "${asset}" --bundle "${RELEASE_NAME}.intoto.jsonl" --repo "${GITHUB_REPOSITORY}" --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/release-php.yml"
           done
 
       - name: Upload release assets as an artifact
@@ -101,6 +88,7 @@ jobs:
     name: Publish PHP release
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     # The signing key is a secret of this environment, so its protection rules
     # apply before the job can read the key.
@@ -175,11 +163,19 @@ jobs:
         run: |
           # A running Release Drafter sets its draft's tag back to its own guess.
           # List again after each wait, because a new run can start meanwhile.
+          # A run GitHub never starts stays queued, so the wait is bounded.
+          deadline=$((SECONDS + 600))
           while true; do
             runs="$(gh run list --workflow draft-release-notes.yml --json databaseId,status --jq '.[] | select(.status != "completed") | .databaseId')"
             [ -n "${runs}" ] || break
+            if [ "${SECONDS}" -ge "${deadline}" ]; then
+              echo "::warning::Release Drafter runs ${runs//$'\n'/, } did not finish within 10 minutes."
+              break
+            fi
             for run in ${runs}; do
-              gh run watch "${run}" > /dev/null || true
+              remaining=$((deadline - SECONDS))
+              [ "${remaining}" -gt 0 ] || break
+              timeout "${remaining}" gh run watch "${run}" > /dev/null || true
             done
           done
 
@@ -229,6 +225,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
+          # A Release Drafter run that outlasted the wait can retag the draft.
+          if ! gh release view "${TAG}" > /dev/null; then
+            echo "::error::Release '${TAG}' no longer exists, so a Release Drafter run renamed the draft. Re-run this job."
+            exit 1
+          fi
+
           # '--verify-tag' checks only that the tag exists, not its commit.
           tag_sha="$(gh api "repos/${GH_REPO}/commits/${TAG}" --jq .sha)"
           if [ "${tag_sha}" != "${GITHUB_SHA}" ]; then

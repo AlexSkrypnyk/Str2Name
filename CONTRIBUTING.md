@@ -68,8 +68,8 @@ composer benchmark-compare -- --base=.artifacts/bench/base --head=.artifacts/ben
 
 1. Fork the repository and create a feature branch.
 2. Make your change, keeping the diff focused.
-3. Ensure `composer test`, `composer lint`, and `composer docs-lint` all pass.
-4. Open a pull request describing what changed and why.
+3. Run `composer test`, `composer lint` and `composer docs-lint`. Fix every failure.
+4. Open a pull request against `main` describing what changed and why. A maintainer merges it after its checks pass: the `Test PHP` and `Benchmark PHP` workflows, the `Security` job of the `Audit` workflow and Codecov.
 
 ## Reporting issues
 

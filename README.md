@@ -14,6 +14,7 @@
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/AlexSkrypnyk/str2name)
 ![LICENSE](https://img.shields.io/github/license/AlexSkrypnyk/str2name)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-green?logo=renovatebot)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AlexSkrypnyk/Str2Name/badge)](https://scorecard.dev/viewer/?uri=github.com/AlexSkrypnyk/Str2Name)
 
 </div>
 
@@ -199,6 +200,14 @@ class MyClass {
     composer lint
     composer test
     composer docs
+
+## Security
+
+Every `Str2Name` method transforms the values passed to it and returns the result. The class reads no files, environment variables or network and runs no code from its input.
+
+The generic formatters, the converters, `sentence`, `label`, `abbreviation` and most `*Raw` methods keep unicode, emoji and special characters from the input, and `bool` returns the strings passed to it. The other named formatters return only ASCII, but their output can still start with `-`. Escape every result for its destination, such as HTML, SQL or a shell command, as you would any untrusted string.
+
+To report a vulnerability or verify a release, follow [`SECURITY.md`](SECURITY.md).
 
 ---
 _This repository was created using the [Scaffold](https://getscaffold.dev/) project template_

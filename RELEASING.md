@@ -103,6 +103,8 @@ Before the first release, set up [release signing](#release-signing). To release
 
 2. On the **Actions** tab, open each release workflow's run for the tag. Confirm that every run passes and that everything in [What a release publishes](#what-a-release-publishes) is published. Re-run a canceled or failed run from the same tab.
 
+   `Release PHP` waits up to 10 minutes for `Draft release notes` runs, then carries on with a warning. After that warning, check the release's tag and notes on the **Releases** page.
+
 To release a pre-release, tag a version with a suffix, such as `1.2.3-rc.1`. `Release PHP` marks its GitHub release as a pre-release.
 
 ## Change the release process
