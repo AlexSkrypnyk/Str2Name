@@ -15,6 +15,7 @@
 ![LICENSE](https://img.shields.io/github/license/AlexSkrypnyk/str2name)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-green?logo=renovatebot)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AlexSkrypnyk/Str2Name/badge)](https://scorecard.dev/viewer/?uri=github.com/AlexSkrypnyk/Str2Name)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17601/badge)](https://www.bestpractices.dev/projects/17601)
 
 </div>
 
