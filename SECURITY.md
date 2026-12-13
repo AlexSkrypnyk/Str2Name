@@ -70,10 +70,10 @@ Each release carries a SHA-256 checksum file, its signature and a build provenan
 
    `gpgv` trusts only the key in `release-key.gpg`, so a signature by any other key fails.
 
-4. Check the attestation with [GitHub CLI](https://cli.github.com/) 2.102.0 or later. Earlier versions accept any workflow whose path starts with the `--signer-workflow` value:
+4. Check the attestation, which proves the release workflow built the asset from the release's tag. Use [GitHub CLI](https://cli.github.com/) 2.102.0 or later, because earlier versions accept any workflow whose path starts with the `--signer-workflow` value:
 
    ```bash
-   gh attestation verify ASSET --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/Str2Name/.github/workflows/release-php.yml
+   gh attestation verify ASSET --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/Str2Name/.github/workflows/release-php.yml --source-ref refs/tags/TAG
    ```
 
 Replace `TAG` with the release's tag and `ASSET` with the downloaded filename. A release of a private repository carries no attestation, so skip step 4 for it.

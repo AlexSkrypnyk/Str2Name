@@ -55,13 +55,24 @@ To set up signing:
    ```
 
 3. Open the link that the upload prints, and request verification of the address. Confirm it from the email that keys.openpgp.org sends.
-4. Create the `release` environment:
+4. Create the `release` environment and let only version tags deploy to it, so a job that runs from a branch can't read its secrets:
 
    ```bash
-   gh api -X PUT repos/alexskrypnyk/str2name/environments/release
+   gh api -X PUT repos/alexskrypnyk/str2name/environments/release -F 'deployment_branch_policy[protected_branches]=false' -F 'deployment_branch_policy[custom_branch_policies]=true'
+   gh api -X POST repos/alexskrypnyk/str2name/environments/release/deployment-branch-policies -f name='*.*.*' -f type=tag
    ```
 
-5. Store the private key, the signing address and the passphrase. The last 2 commands prompt for their values:
+5. Let only maintainers and admins create, move or delete tags. A tag runs the workflow file of the commit it points to. Without this ruleset, anyone with write access can tag a commit that carries an edited workflow and read the signing key:
+
+   ```bash
+   gh api -X POST repos/alexskrypnyk/str2name/rulesets --input - <<'JSON'
+   {"name": "tags", "target": "tag", "enforcement": "active", "conditions": {"ref_name": {"include": ["~ALL"], "exclude": []}}, "rules": [{"type": "creation"}, {"type": "update"}, {"type": "deletion"}, {"type": "non_fast_forward"}], "bypass_actors": [{"actor_id": 2, "actor_type": "RepositoryRole", "bypass_mode": "always"}, {"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"}]}
+   JSON
+   ```
+
+   Role `2` is Maintain and role `5` is Admin.
+
+6. Store the private key, the signing address and the passphrase. The last 2 commands prompt for their values:
 
    ```bash
    gpg --armor --export-secret-keys KEY_FINGERPRINT | gh secret set GPG_PRIVATE_KEY --env release --repo alexskrypnyk/str2name
@@ -69,13 +80,13 @@ To set up signing:
    gh secret set GPG_PASSPHRASE --env release --repo alexskrypnyk/str2name
    ```
 
-6. In [`SECURITY.md`](SECURITY.md), replace `SIGNING_ADDRESS` with the signing address, so verifiers fetch the key by an address that the secrets can't change.
+7. In [`SECURITY.md`](SECURITY.md), replace `SIGNING_ADDRESS` with the signing address, so verifiers fetch the key by an address that the secrets can't change.
 
 Replace `SIGNING_ADDRESS` with the project's signing address and `KEY_FINGERPRINT` with the fingerprint from step 1. Export only that key into `GPG_PRIVATE_KEY`, because the workflows stop on a secret that holds more than 1 key.
 
-The key expires after 2 years. Before then, extend it with `gpg --quick-set-expire KEY_FINGERPRINT 2y`, upload it again as in step 2 and store it again as in step 5.
+The key expires after 2 years. Before then, extend it with `gpg --quick-set-expire KEY_FINGERPRINT 2y`, upload it again as in step 2 and store it again as in step 6.
 
-To have a reviewer approve each release before a workflow reads the key, add **Required reviewers** to the `release` environment under **Settings > Environments**. If you limit the environment's deployment branches, allow the version tags.
+To have a reviewer approve each release before a workflow reads the key, add **Required reviewers** to the `release` environment under **Settings > Environments**.
 
 ### PHP release asset
 
