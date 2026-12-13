@@ -513,7 +513,7 @@ class Str2Name {
   }
 
   /**
-   * The result is capped at the first four initials.
+   * The result is capped at the first 4 initials.
    *
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
    * @to iaas
@@ -649,7 +649,7 @@ class Str2Name {
   /**
    * Format a 'vendor/name' Composer package identifier.
    *
-   * Returns an empty string when the input does not split into exactly two
+   * Returns an empty string when the input does not split into exactly 2
    * parts or when either part sanitises to a bare '-'.
    *
    * @from I am a__string-W/ith sp@ce¥s 14 and 😀 unicode élève
@@ -757,10 +757,10 @@ class Str2Name {
    * @see https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Component%21Utility%21Html.php/function/Html%3A%3AcleanCssIdentifier/10
    */
   public static function cssClassRaw(string $string): string {
-    // A BEM-style "__" stays intact while a single "_" becomes "-". Each
-    // underscore run is rewritten as "__" per pair plus "-" for a leftover
-    // odd underscore. A single pass avoids a placeholder round-trip, which
-    // would corrupt sentinel characters already present in the input.
+    // Each underscore run becomes "__" per pair plus "-" for an odd leftover,
+    // so a BEM-style "__" stays intact and a single "_" becomes "-". A
+    // placeholder round-trip would corrupt sentinel characters already in the
+    // input.
     $string = (string) preg_replace_callback('/_+/', static fn(array $matches): string => str_repeat('__', intdiv(strlen($matches[0]), 2)) . str_repeat('-', strlen($matches[0]) % 2), $string);
     $string = str_replace([' ', '/', '[', ']'], ['-', '', '', ''], $string);
     $string = (string) preg_replace('/[^\x{002D}\x{0030}-\x{0039}\x{0041}-\x{005A}\x{005F}\x{0061}-\x{007A}\x{00A1}-\x{FFFF}]/u', '', $string);
@@ -915,8 +915,8 @@ class Str2Name {
       return mb_str_split($string);
     }
 
-    // Take as many bytes as the lead byte declares and pass any other byte
-    // through alone, as mb_str_split() does, so invalid UTF-8 still splits.
+    // A lead byte takes the bytes it declares and any other byte splits alone,
+    // as in mb_str_split(). Invalid UTF-8 still splits.
     preg_match_all('/[\xC2-\xDF].?|[\xE0-\xEF].{0,2}|[\xF0-\xF4].{0,3}|./s', $string, $matches);
 
     return $matches[0];

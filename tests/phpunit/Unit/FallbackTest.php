@@ -16,8 +16,9 @@ use PHPUnit\Framework\TestCase;
  *
  * PHPUnit itself requires mbstring, so the fallback branch never runs during a
  * normal CI run. These tests force it by overriding the cached detection flag
- * through reflection, so the library exposes no test-only seam. The genuine
- * no-extension environment is covered separately by tests/e2e/no-mbstring.php.
+ * through reflection, so the library exposes no test-only seam.
+ *
+ * tests/e2e/no-mbstring.php covers the genuine no-extension environment.
  */
 #[CoversClass(Str2Name::class)]
 final class FallbackTest extends TestCase {
