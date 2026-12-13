@@ -8,6 +8,7 @@ use AlexSkrypnyk\Str2Name\Str2Name;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -167,6 +168,39 @@ final class FallbackTest extends TestCase {
       yield [$mbstring, "x\xc0\xafy"];
       yield [$mbstring, "a\xe3"];
       yield [$mbstring, "\xf0\x9f\x98"];
+    }
+  }
+
+  /**
+   * Invalid UTF-8 never reaches the mb_str_split() of the mbstring polyfill.
+   *
+   * The polyfill returns FALSE for invalid UTF-8. Namespaced functions shadow
+   * the global ones, so Str2Name sees the polyfill and no extension.
+   */
+  #[RunInSeparateProcess]
+  #[RequiresPhpExtension('mbstring')]
+  public function testInvalidUtf8WithPolyfill(): void {
+    eval('namespace AlexSkrypnyk\Str2Name; function extension_loaded(string $extension): bool { return $extension !== "mbstring"; } function mb_str_split(string $string): array|false { return \Symfony\Polyfill\Mbstring\Mbstring::mb_str_split($string); }');
+    $this->forceMbstring(TRUE);
+
+    $this->assertSame(mb_str_split("abcdef\xff"), Str2Name::mbStrSplit("abcdef\xff"));
+    $this->assertSame(['é', 'a'], Str2Name::mbStrSplit('éa'));
+  }
+
+  /**
+   * The native extension splits by the internal encoding, not only UTF-8.
+   */
+  #[RequiresPhpExtension('mbstring')]
+  public function testNativeSplitFollowsInternalEncoding(): void {
+    $this->forceMbstring(TRUE);
+    $encoding = mb_internal_encoding();
+    mb_internal_encoding('ISO-8859-1');
+
+    try {
+      $this->assertSame(["\xe9", 'a', 'b'], Str2Name::mbStrSplit("\xe9ab"));
+    }
+    finally {
+      mb_internal_encoding($encoding);
     }
   }
 

@@ -910,8 +910,9 @@ class Str2Name {
    */
   public static function mbStrSplit(string $string): array {
     // The mbstring polyfill returns FALSE for invalid UTF-8, so only valid
-    // input reaches mb_str_split().
-    if (static::hasMbstring() && preg_match('//u', $string) === 1) {
+    // input reaches its mb_str_split(). The native extension takes any input,
+    // split by mb_internal_encoding().
+    if (static::hasMbstring() && (extension_loaded('mbstring') || preg_match('//u', $string) === 1)) {
       return mb_str_split($string);
     }
 
