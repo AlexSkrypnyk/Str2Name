@@ -75,10 +75,12 @@ if ($readme_replaced === $readme) {
 }
 
 $fail_on_change = ($argv[1] ?? '') === '--fail-on-change';
+
 if ($fail_on_change) {
   fwrite(STDERR, "Documentation is outdated. No changes were made.\n");
   exit(1);
 }
+
 file_put_contents(__DIR__ . '/README.md', $readme_replaced);
 echo "Documentation updated.\n";
 exit(0);

@@ -468,6 +468,7 @@ class Str2Name {
    */
   public static function bool(string|bool|int $value, string $true = 'Yes', string $false = 'No', ?array $trues = NULL): string {
     $trues ??= ['yes', 'true', '1', 1, TRUE, 'on', 'ok', 'y', 'Y'];
+
     return in_array($value, $trues, TRUE) ? $true : $false;
   }
 
@@ -605,20 +606,18 @@ class Str2Name {
    */
   public static function phpClass(string $string): string {
     $string = static::strict($string);
-
     $string = str_replace(['-', '_'], ' ', $string);
 
-    $words = explode(' ', $string);
     $result = '';
     $prev = '';
 
-    foreach ($words as $word) {
-      $word = strlen($prev) === 1 && ctype_upper($prev) ? static::mbLcfirst(static::mbUcfirst(static::mbStrtolower($word))) : static::mbUcfirst(static::mbStrtolower($word));
+    foreach (explode(' ', $string) as $word) {
+      $word = strlen($prev) === 1 && ctype_upper($prev) ? static::mbStrtolower($word) : static::mbUcfirst(static::mbStrtolower($word));
       $result .= $word;
       $prev = $word;
     }
 
-    return str_replace(' ', '', $result);
+    return $result;
   }
 
   /**
