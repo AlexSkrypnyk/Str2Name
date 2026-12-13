@@ -40,7 +40,95 @@
 composer require alexskrypnyk/str2name
 ```
 
-To use `Str2Name` without Composer, download `Str2Name.php` from the [releases page](https://github.com/AlexSkrypnyk/str2name/releases). For transliteration, download `Str2NameUnicode.php` instead. Each file works on its own. [Verify a PHP release asset](SECURITY.md#verify-a-php-release-asset) shows how to check the download. Load the file with `require_once`, or register its directory for the namespace in your project's `composer.json`:
+To use `Str2Name` without Composer, download `Str2Name.php` from the [releases page](https://github.com/AlexSkrypnyk/str2name/releases). For transliteration, download `Str2NameUnicode.php` instead. Each file works on its own. Check the file before you use it, with the steps for your file:
+
+<details>
+<summary>Download and verify <code>Str2Name.php</code></summary>
+
+The steps need `curl`, `gpg` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later. Run them in an empty directory, and set `VERSION` to the release you want.
+
+1. Download the file, the release's checksum file and its signature:
+
+   ```bash
+   VERSION=2.0.0
+   BASE_URL="https://github.com/AlexSkrypnyk/Str2Name/releases/download/${VERSION}"
+   curl -fsSLO "${BASE_URL}/Str2Name.php"
+   curl -fsSLO "${BASE_URL}/Str2Name-php-${VERSION}.sha256"
+   curl -fsSLO "${BASE_URL}/Str2Name-php-${VERSION}.sha256.asc"
+   ```
+
+2. Check that the release key signed the checksum file:
+
+   ```bash
+   curl -fsSL https://keys.openpgp.org/vks/v1/by-email/alex%2Bstr2name%40drevops.com | gpg --dearmor > release-key.gpg
+   gpgv --keyring ./release-key.gpg "Str2Name-php-${VERSION}.sha256.asc" "Str2Name-php-${VERSION}.sha256"
+   ```
+
+   Confirm that the output includes `Good signature from "Str2Name releases <alex+str2name@drevops.com>"`.
+
+3. Check the file against the signed checksum:
+
+   ```bash
+   sha256sum --check --ignore-missing "Str2Name-php-${VERSION}.sha256"
+   ```
+
+   On macOS, run `shasum -a 256 --check --ignore-missing "Str2Name-php-${VERSION}.sha256"` instead. Confirm that the output reads `Str2Name.php: OK`.
+
+4. Check that the release workflow built the file from the release's tag:
+
+   ```bash
+   gh attestation verify Str2Name.php --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/Str2Name/.github/workflows/release-php.yml --source-ref "refs/tags/${VERSION}"
+   ```
+
+   The command exits with an error when the attestation doesn't match.
+
+</details>
+
+<details>
+<summary>Download and verify <code>Str2NameUnicode.php</code></summary>
+
+The steps need `curl`, `gpg` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later. Run them in an empty directory, and set `VERSION` to the release you want.
+
+1. Download the file, the release's checksum file and its signature:
+
+   ```bash
+   VERSION=2.0.0
+   BASE_URL="https://github.com/AlexSkrypnyk/Str2Name/releases/download/${VERSION}"
+   curl -fsSLO "${BASE_URL}/Str2NameUnicode.php"
+   curl -fsSLO "${BASE_URL}/Str2Name-php-${VERSION}.sha256"
+   curl -fsSLO "${BASE_URL}/Str2Name-php-${VERSION}.sha256.asc"
+   ```
+
+2. Check that the release key signed the checksum file:
+
+   ```bash
+   curl -fsSL https://keys.openpgp.org/vks/v1/by-email/alex%2Bstr2name%40drevops.com | gpg --dearmor > release-key.gpg
+   gpgv --keyring ./release-key.gpg "Str2Name-php-${VERSION}.sha256.asc" "Str2Name-php-${VERSION}.sha256"
+   ```
+
+   Confirm that the output includes `Good signature from "Str2Name releases <alex+str2name@drevops.com>"`.
+
+3. Check the file against the signed checksum:
+
+   ```bash
+   sha256sum --check --ignore-missing "Str2Name-php-${VERSION}.sha256"
+   ```
+
+   On macOS, run `shasum -a 256 --check --ignore-missing "Str2Name-php-${VERSION}.sha256"` instead. Confirm that the output reads `Str2NameUnicode.php: OK`.
+
+4. Check that the release workflow built the file from the release's tag:
+
+   ```bash
+   gh attestation verify Str2NameUnicode.php --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/Str2Name/.github/workflows/release-php.yml --source-ref "refs/tags/${VERSION}"
+   ```
+
+   The command exits with an error when the attestation doesn't match.
+
+</details>
+
+[Verify a PHP release asset](SECURITY.md#verify-a-php-release-asset) explains what each check proves.
+
+Load the file with `require_once`, or register its directory for the namespace in your project's `composer.json`:
 
 ```json
 {
