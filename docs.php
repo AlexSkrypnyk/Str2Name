@@ -40,27 +40,21 @@ $generic_formatters = [
 
 $generic_formatters_tokens = array_intersect_key($tokens, array_flip($generic_formatters));
 
-$markdown = "\n";
-$markdown .= tokens_to_markdown_table($generic_formatters_tokens);
-$markdown .= "\n";
+$markdown = tokens_to_markdown_tables($generic_formatters_tokens);
 
 $generic_converters_tokens = array_diff_key($tokens, array_flip($generic_formatters));
 $generic_converters_tokens = array_filter($generic_converters_tokens, static fn(string $method_name): bool => str_contains($method_name, '2'), ARRAY_FILTER_USE_KEY);
 
 $markdown .= "\n";
 $markdown .= "## Converters between generic formats\n";
-$markdown .= "\n";
-$markdown .= tokens_to_markdown_table($generic_converters_tokens);
-$markdown .= "\n";
+$markdown .= tokens_to_markdown_tables($generic_converters_tokens);
 
 $named_formatters_tokens = array_diff_key($tokens, array_flip($generic_formatters), $generic_converters_tokens);
 ksort($named_formatters_tokens);
 
 $markdown .= "\n";
 $markdown .= "## Named formatters\n";
-$markdown .= "\n";
-$markdown .= tokens_to_markdown_table($named_formatters_tokens);
-$markdown .= "\n";
+$markdown .= tokens_to_markdown_tables($named_formatters_tokens);
 
 $readme = file_get_contents(__DIR__ . '/README.md');
 
@@ -182,26 +176,41 @@ function merge_tokens(array $base, array $unicode): array {
 }
 
 /**
- * Convert tokens to markdown table.
+ * Convert tokens to 1 HTML table per method.
+ *
+ * Each table has an input row and 1 output row per class, with 1 column per
+ * documented @from/@to pair. HTML is used because a markdown table needs a
+ * header row, which renders bold.
  *
  * @param array<string, array{method: string, pairs: array<int, array{from: string, to: string, to_unicode: string}>}> $tokens
  *   Array of tokens keyed by method name, each with a 'method' key and a
  *   'pairs' list of the input and the output of each class.
  *
  * @return string
- *   Markdown table.
+ *   Markdown with a heading and a table per method.
  */
-function tokens_to_markdown_table(array $tokens): string {
-  $markdown = "| Method | Input | `Str2Name` | `Str2NameUnicode` |\n";
-  $markdown .= "| --- | --- | --- | --- |\n";
+function tokens_to_markdown_tables(array $tokens): string {
+  $markdown = '';
 
   foreach ($tokens as $token) {
-    foreach ($token['pairs'] as $pair) {
-      $markdown .= '| `' . $token['method'] . '` | `' . $pair['from'] . '` | `' . $pair['to'] . '` | `' . $pair['to_unicode'] . "` |\n";
+    $rows = [
+      'Input' => array_column($token['pairs'], 'from'),
+      'Str2Name' => array_column($token['pairs'], 'to'),
+      'Str2NameUnicode' => array_column($token['pairs'], 'to_unicode'),
+    ];
+
+    $markdown .= "\n### `" . $token['method'] . "`\n\n";
+    $markdown .= "<table>\n";
+
+    foreach ($rows as $label => $values) {
+      $cells = array_map(static fn(string $value): string => '<td><code>' . htmlspecialchars($value) . '</code></td>', $values);
+      $markdown .= '<tr><td>' . $label . '</td>' . implode('', $cells) . "</tr>\n";
     }
+
+    $markdown .= "</table>\n";
   }
 
-  return trim($markdown);
+  return $markdown;
 }
 
 /**
