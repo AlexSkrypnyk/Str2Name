@@ -36,20 +36,20 @@ $check = static function (string $label, string $expected, string $actual) use (
 // Strict and length-only formatters must be identical with or without
 // mbstring, because strict() reduces the input to ASCII before any case
 // folding.
-$check('machine', 'i_am_a__string_with_sp_ce_s_14_and___unicode_eleve', Str2NameUnicode::machine($standard));
-$check('constant', 'I_AM_A__STRING_WITH_SP_CE_S_14_AND___UNICODE_ELEVE', Str2NameUnicode::constant($standard));
-$check('phpFunction', 'i_am_a__string_with_sp_ce_s_14_and___unicode_eleve', Str2NameUnicode::phpFunction($standard));
-$check('phpClass', 'IamAStringWithSpCeS14AndUnicodeEleve', Str2NameUnicode::phpClass($standard));
-$check('phpMethod', 'iAmAStringWithSpCeS14AndUnicodeEleve', Str2NameUnicode::phpMethod($standard));
-$check('phpNamespace', 'IAmAStringWithSpCeS14AndUnicodeEleve', Str2NameUnicode::phpNamespace($standard));
-$check('filepath', 'i_am_a__string_with_sp_ce_s_14_and___unicode_eleve', Str2NameUnicode::filepath($standard));
-$check('httpHeader', 'I-Am-A--String-With-Sp-Ce-S-14-And---Unicode-Eleve', Str2NameUnicode::httpHeader($standard));
-$check('cssClass', 'i-am-a__string-with-sp-ce-s-14-and---unicode-eleve', Str2NameUnicode::cssClass($standard));
-$check('cssId', 'i-am-a-string-with-sp-ce-s-14-and-unicode-eleve', Str2NameUnicode::cssId($standard));
+$check('machine', 'i_am_a__string_with_spces_14_and__unicode_eleve', Str2NameUnicode::machine($standard));
+$check('constant', 'I_AM_A__STRING_WITH_SPCES_14_AND__UNICODE_ELEVE', Str2NameUnicode::constant($standard));
+$check('phpFunction', 'i_am_a__string_with_spces_14_and__unicode_eleve', Str2NameUnicode::phpFunction($standard));
+$check('phpClass', 'IamAStringWithSpces14AndUnicodeEleve', Str2NameUnicode::phpClass($standard));
+$check('phpMethod', 'iAmAStringWithSpces14AndUnicodeEleve', Str2NameUnicode::phpMethod($standard));
+$check('phpNamespace', 'IAmAStringWithSpces14AndUnicodeEleve', Str2NameUnicode::phpNamespace($standard));
+$check('filepath', 'i_am_a__string_with_spces_14_and__unicode_eleve', Str2NameUnicode::filepath($standard));
+$check('httpHeader', 'I-Am-A--String-With-Spces-14-And--Unicode-Eleve', Str2NameUnicode::httpHeader($standard));
+$check('cssClass', 'i-am-a__string-with-spces-14-and--unicode-eleve', Str2NameUnicode::cssClass($standard));
+$check('cssId', 'i-am-a-string-with-spces-14-and-unicode-eleve', Str2NameUnicode::cssId($standard));
 $check('id', 'iamastringwithspces14andunicodeeleve', Str2NameUnicode::id($standard));
 $check('idUpper', 'IAMASTRINGWITHSPCES14ANDUNICODEELEVE', Str2NameUnicode::idUpper($standard));
 $check('initials', 'iaas', Str2NameUnicode::initials($standard));
-$check('Str2Name::machine', 'i_am_a__string_with_sp_ce_s_14_and___unicode__l_ve', Str2Name::machine($standard));
+$check('Str2Name::machine', 'i_am_a__string_with_spces_14_and__unicode_lve', Str2Name::machine($standard));
 $check('abbreviation', 'Ia', Str2Name::abbreviation($standard));
 $check('abbreviation invalid UTF-8', 'ab', Str2Name::abbreviation("abcdef\xff"));
 $check('mbStrlen invalid UTF-8', '7', (string) Str2Name::mbStrlen("abcdef\xff"));

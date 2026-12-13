@@ -18,14 +18,15 @@ use PHPUnit\Framework\TestCase;
 final class ReplacementTest extends TestCase {
 
   protected function tearDown(): void {
-    Str2Name::replacement('-');
-    Str2NameUnicode::replacement('-');
+    $this->resetReplacement();
     parent::tearDown();
   }
 
   public function testDefault(): void {
-    $this->assertSame('-', Str2Name::replacement());
-    $this->assertSame('-', Str2NameUnicode::replacement());
+    $this->resetReplacement();
+
+    $this->assertSame('', Str2Name::replacement());
+    $this->assertSame('', Str2NameUnicode::replacement());
   }
 
   public function testSetsAcceptedValues(): void {
@@ -72,7 +73,7 @@ final class ReplacementTest extends TestCase {
   public function testClassesAreIndependent(): void {
     Str2Name::replacement('_');
 
-    $this->assertSame('-', Str2NameUnicode::replacement());
+    $this->assertSame('', Str2NameUnicode::replacement());
   }
 
   /**
@@ -107,6 +108,12 @@ final class ReplacementTest extends TestCase {
       yield [$class, 'host', 'a@b', ['-' => 'a-b', '' => 'ab', '_' => 'a-b', ' ' => 'a-b']];
       yield [$class, 'domain', 'a@b.com', ['-' => 'a-b.com', '' => 'ab.com', '_' => 'a-b.com', ' ' => 'a-b.com']];
       yield [$class, 'phpPackage', 'my@vendor/my@name', ['-' => 'my-vendor/my-name', '' => 'myvendor/myname', '_' => 'my_vendor/my_name', ' ' => 'my-vendor/my-name']];
+
+      // A stripped run holding a word separator stays a word boundary.
+      yield [$class, 'host', 'my site', ['-' => 'my-site', '' => 'my-site', '_' => 'my-site', ' ' => 'my-site']];
+      yield [$class, 'host', 'my_web-site', ['-' => 'my-web-site', '' => 'my-web-site']];
+      yield [$class, 'host', 'a @ b', ['-' => 'a-b', '' => 'a-b']];
+      yield [$class, 'phpPackage', 'my vendor/my name', ['-' => 'my-vendor/my-name', '' => 'my-vendor/my-name', '_' => 'my-vendor/my-name']];
     }
 
     // The base class has no emoji table, so emoji reach the final filter.
@@ -127,6 +134,14 @@ final class ReplacementTest extends TestCase {
         $this->assertSame('', $class::phpPackage('vendor/@@'), sprintf("%s with replacement '%s'", $class, $replacement));
       }
     }
+  }
+
+  /**
+   * Restore the default replacement of both classes.
+   */
+  protected function resetReplacement(): void {
+    Str2Name::replacement('');
+    Str2NameUnicode::replacement('');
   }
 
 }

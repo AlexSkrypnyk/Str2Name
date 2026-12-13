@@ -14,8 +14,8 @@ final class CssIdRawTest extends MethodTestCase {
 
   protected static array $cases = [
     ['abcdefghijklmnopqrstuvwxyz-0123456789', 'abcdefghijklmnopqrstuvwxyz-0123456789'],
-    ['invalid,./:@\\^`{Üidentifier', 'invalid-identifier'],
-    ['ID NAME_[1]', 'id-name-1-'],
+    ['invalid,./:@\\^`{Üidentifier', 'invalididentifier'],
+    ['ID NAME_[1]', 'id-name-1'],
     ['test-unique-id', 'test-unique-id'],
   ];
 

@@ -42,7 +42,7 @@ Many named formatters come in 2 variants. The plain variant (such as `machine`, 
 
 ### Stripped characters and `replacement()`
 
-Every strip point (`strict()`, `cssClassRaw()`, `cssIdRaw()`, `domain()`, `host()`, `phpPackageSegment()` and `emojiRemove()`) goes through the protected `strip()` helper, which replaces each run of matching characters with the value set by `replacement()` (`''`, `-`, `_` or a space; default `-`). Each call site passes the replacements its output format can contain, and any other value falls back to `-`. The value is a static property per class, so tests that change it must reset it.
+Every strip point (`strict()`, `cssClassRaw()`, `cssIdRaw()`, `domain()`, `host()`, `phpPackageSegment()` and `emojiRemove()`) goes through the protected `strip()` helper, which replaces each run of matching characters with the value set by `replacement()` (`''`, `-`, `_` or a space; default `''`). A run containing whitespace, `-` or `_` always becomes `-`, so `host()` and `phpPackageSegment()` keep word boundaries. Each call site passes the replacements its output format can contain, and any other value falls back to `-`. The value is a static property per class, so tests that change it must reset it.
 
 ### 2 hand-maintained classes
 

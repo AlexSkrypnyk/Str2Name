@@ -34,7 +34,7 @@ class Str2NameUnicode {
   /**
    * Replacement for each run of characters a formatter strips.
    */
-  protected static string $replacement = '-';
+  protected static string $replacement = '';
 
   // ===========================================================================
   // CONFIGURATION
@@ -486,7 +486,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i_am_a__string_with_sp_ce_s_14_and___unicode_eleve
+   * @to i_am_a__string_with_spces_14_and__unicode_eleve
    */
   public static function machine(string $string): string {
     $string = static::strict($string);
@@ -575,7 +575,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I_AM_A__STRING_WITH_SP_CE_S_14_AND___UNICODE_ELEVE
+   * @to I_AM_A__STRING_WITH_SPCES_14_AND__UNICODE_ELEVE
    */
   public static function constant(string $string): string {
     $string = static::strict($string);
@@ -593,7 +593,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i_am_a__string_with_sp_ce_s_14_and___unicode_eleve
+   * @to i_am_a__string_with_spces_14_and__unicode_eleve
    */
   public static function phpFunction(string $string): string {
     $string = static::strict($string);
@@ -611,7 +611,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to IAmAStringWithSpCeS14AndUnicodeEleve
+   * @to IAmAStringWithSpces14AndUnicodeEleve
    */
   public static function phpNamespace(string $string): string {
     $string = static::strict($string);
@@ -629,7 +629,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i_am_a__string_with_sp_ce_s_14_and___unicode_eleve
+   * @to i_am_a__string_with_spces_14_and__unicode_eleve
    */
   public static function filepath(string $string): string {
     return static::machine(trim($string));
@@ -645,7 +645,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to IamAStringWithSpCeS14AndUnicodeEleve
+   * @to IamAStringWithSpces14AndUnicodeEleve
    */
   public static function phpClass(string $string): string {
     $string = static::strict($string);
@@ -673,7 +673,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to iAmAStringWithSpCeS14AndUnicodeEleve
+   * @to iAmAStringWithSpces14AndUnicodeEleve
    */
   public static function phpMethod(string $string): string {
     $string = static::strict($string);
@@ -696,7 +696,7 @@ class Str2NameUnicode {
    * parts or when either part sanitises to only '-' and '_'.
    *
    * @from I am a__string-W/ith sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a__string-w/ith-sp-ce-s-14-and-unicode-l-ve
+   * @to i-am-a__string-w/ith-spces-14-and-unicode-lve
    */
   public static function phpPackage(string $string): string {
     $parts = explode('/', $string);
@@ -717,7 +717,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a__string-with-sp-ce-s-14-and-unicode-l-ve
+   * @to i-am-a__string-with-spces-14-and-unicode-lve
    */
   public static function phpPackageNamespace(string $string): string {
     return static::phpPackageSegment($string);
@@ -725,7 +725,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a__string-with-sp-ce-s-14-and-unicode-l-ve
+   * @to i-am-a__string-with-spces-14-and-unicode-lve
    */
   public static function phpPackageName(string $string): string {
     return static::phpPackageSegment($string);
@@ -733,7 +733,7 @@ class Str2NameUnicode {
 
   /**
    * @from https://www.I am a__string-With sp@ce¥s 14.and 😀 un/icode élève
-   * @to i-am-a--string-with-sp-ce-s-14.and---un
+   * @to i-am-a--string-with-spces-14.and--un
    */
   public static function domain(string $string): string {
     $string = trim($string);
@@ -756,7 +756,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a-string-with-sp-ce-s-14-and-unicode-l-ve
+   * @to i-am-a-string-with-spces-14-and-unicode-lve
    */
   public static function host(string $string): string {
     $string = static::strip(static::mbStrtolower($string), '[^a-z0-9.]', '-');
@@ -766,7 +766,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I-Am-A--String-With-Sp-Ce-S-14-And---Unicode-Eleve
+   * @to I-Am-A--String-With-Spces-14-And--Unicode-Eleve
    */
   public static function httpHeader(string $string): string {
     $string = static::strict($string);
@@ -784,7 +784,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a__string-with-sp-ce-s-14-and---unicode-eleve
+   * @to i-am-a__string-with-spces-14-and--unicode-eleve
    */
   public static function cssClass(string $string): string {
     $string = static::strict($string);
@@ -794,7 +794,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I-am-a__string-With-sp-ce¥s-14-and---unicode-élève
+   * @to I-am-a__string-With-spce¥s-14-and--unicode-élève
    *
    * @see http://www.w3.org/TR/CSS21/syndata.html#characters
    * @see https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Component%21Utility%21Html.php/function/Html%3A%3AcleanCssIdentifier/10
@@ -813,7 +813,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a-string-with-sp-ce-s-14-and-unicode-eleve
+   * @to i-am-a-string-with-spces-14-and-unicode-eleve
    *
    * @see http://www.w3.org/TR/html4/types.html#type-name
    * @see https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Component%21Utility%21Html.php/function/Html%3A%3AgetId/10
@@ -826,7 +826,7 @@ class Str2NameUnicode {
 
   /**
    * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a-string-with-sp-ce-s-14-and-unicode-l-ve
+   * @to i-am-a-string-with-spces-14-and-unicode-lve
    *
    * @see http://www.w3.org/TR/html4/types.html#type-name
    * @see https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Component%21Utility%21Html.php/function/Html%3A%3AgetId/10
@@ -1093,7 +1093,9 @@ class Str2NameUnicode {
    * Replace each run of characters matching a class with the replacement.
    *
    * An ASCII-only class matches a multibyte character as 1 run of bytes, so
-   * byte mode replaces it once and still handles invalid UTF-8.
+   * byte mode replaces it once and still handles invalid UTF-8. A run holding
+   * whitespace, '-' or '_' becomes '-', so a word boundary survives an empty
+   * replacement.
    *
    * @param string $string
    *   The string to filter.
@@ -1111,7 +1113,7 @@ class Str2NameUnicode {
   protected static function strip(string $string, string $class, string $allowed, string $modifiers = ''): string {
     $replacement = static::$replacement === '' || str_contains($allowed, static::$replacement) ? static::$replacement : '-';
 
-    return (string) preg_replace('/' . $class . '+/' . $modifiers, $replacement, $string);
+    return (string) preg_replace_callback('/' . $class . '+/' . $modifiers, static fn(array $matches): string => preg_match('/[\s_-]/', $matches[0]) === 1 ? '-' : $replacement, $string);
   }
 
 }
