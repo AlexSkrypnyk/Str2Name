@@ -67,7 +67,7 @@ if ($readme === FALSE) {
   exit(1);
 }
 
-$readme_replaced = replace_content($readme, '## Generic formatters', '## Maintenance', $markdown);
+$readme_replaced = replace_content($readme, '## Generic formatters', '## Contribute', $markdown);
 
 if ($readme_replaced === $readme) {
   echo "Documentation is up to date. No changes were made.\n";

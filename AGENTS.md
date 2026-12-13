@@ -4,7 +4,7 @@ This file provides guidance to AI agents when working with code in this reposito
 
 ## What this is
 
-A zero-dependency, single-file PHP library (`Str2Name.php`) that converts strings between naming formats (snake, camel, kebab, machine name, CSS class, PHP class, domain, etc.). Requires PHP >= 8.3. Distributed via Composer (`alexskrypnyk/str2name`) or direct download. Everything lives at the repo root - the PSR-4 namespace `AlexSkrypnyk\Str2Name\` maps to `""`, not a `src/` directory.
+A zero-dependency, single-file PHP library (`Str2Name.php`) that converts strings between naming formats (snake, camel, kebab, machine name, CSS class, PHP class, domain and more). Requires PHP >= 8.3. Distributed via Composer (`alexskrypnyk/str2name`) or direct download. Everything lives at the repo root - the PSR-4 namespace `AlexSkrypnyk\Str2Name\` maps to `""`, not a `src/` directory.
 
 ## Commands
 
@@ -12,12 +12,13 @@ A zero-dependency, single-file PHP library (`Str2Name.php`) that converts string
 - `composer test` - run PHPUnit without coverage (fast; use this while iterating).
 - `composer test-coverage` - run PHPUnit with coverage (writes `.logs/`; requires the `pcov` or `xdebug` extension).
 - `composer test -- --filter CssIdRawTest` - run a single test class (args after `--` pass through to PHPUnit). Also works with a method name or a path: `composer test -- tests/phpunit/Unit/BoolTest.php`.
-- `composer lint` - run `phpcs`, then `phpstan`, then `rector --dry-run`. All three must pass.
+- `composer lint` - run `phpcs`, then `phpstan`, then `rector --dry-run`. All 3 must pass.
 - `composer lint-fix` - auto-fix: runs `rector` then `phpcbf`.
 - `composer docs` - regenerate the README method tables from source docblocks (see below).
 - `composer docs-lint` - fail if the README is out of date with the docblocks (`php docs.php --fail-on-change`); this is a CI gate.
 - `composer benchmark` - run PHPBench once and report the timings.
-- `composer benchmark-compare -- --base=<dir> --head=<dir>` - measure two checkouts back to back and assert the head against the base (used by CI).
+- `composer benchmark-compare -- --base=<dir> --head=<dir>` - measure 2 checkouts back to back and assert the head against the base (used by CI).
+- `composer test-e2e` - run `tests/e2e/no-mbstring.php`, the PHPUnit-free check of the library in whichever `mbstring` mode PHP runs.
 
 CI (`.github/workflows/test-php.yml`) runs `composer lint`, `composer test-coverage`, and `composer docs-lint` across a PHP 8.3 / 8.4 / 8.5 / 8.6 matrix, with both `normal` and `lowest` dependency resolutions. A second job re-runs `tests/e2e/no-mbstring.php` on a PHP build with `mbstring` disabled. Every workflow starts from `permissions: {}` and grants each job only what it needs; give any new job its own `permissions` block. Composer installs in CI run with `--no-scripts`.
 
@@ -29,35 +30,35 @@ CI (`.github/workflows/test-php.yml`) runs `composer lint`, `composer test-cover
 
 ## Architecture
 
-`Str2Name` is a single class of stateless `public static` methods. Call them directly: `Str2Name::machine($input)`. Methods fall into three groups (mirrored by the README sections and the `docs.php` grouping logic):
+`Str2Name` is a single class of stateless `public static` methods. Call them directly: `Str2Name::machine($input)`. Methods fall into 3 groups (mirrored by the README sections and the `docs.php` grouping logic):
 
 1. **Generic formatters**: `lower`, `upper`, `snake`, `camel`, `pascal`, `kebab`, `train`, `flat`, `cobol`.
 2. **Generic converters**: a full `<from>2<to>` matrix (`snake2camel`, `camel2kebab`, `cobol2pascal`, ...). Most are thin wrappers that delegate to a generic formatter, because the formatters are already input-agnostic.
-3. **Named formatters**: the text formatters `sentence` and `label`, plus real-world identifiers - `machine`, `constant`, `cssClass`, `cssId`, `phpClass`, `phpMethod`, `phpNamespace`, `phpFunction`, `phpPackage`, `domain`, `httpHeader`, `id`, `idUpper`, `filepath`, `abbreviation`, `bool`, etc.
+3. **Named formatters**: the text formatters `sentence` and `label`, plus real-world identifiers - `machine`, `constant`, `cssClass`, `cssId`, `phpClass`, `phpMethod`, `phpNamespace`, `phpFunction`, `phpPackage`, `domain`, `httpHeader`, `id`, `idUpper`, `filepath`, `abbreviation`, `bool` and others.
 
 ### The `strict` vs `Raw` distinction
 
-Many named formatters come in two variants. The plain variant (e.g. `machine`, `cssClass`, `phpClass`) runs the input through `strict()` first; the `*Raw` variant (e.g. `machineRaw`, `cssClassRaw`, `phpClassRaw`) skips it and preserves unicode/emoji/special characters. `strict()` = `transliterate()` (accented characters to ASCII via the `MB_MAP` table) followed by stripping everything outside `[a-zA-Z0-9_\- ]`.
+Many named formatters come in 2 variants. The plain variant (such as `machine`, `cssClass`, `phpClass`) runs the input through `strict()` first; the `*Raw` variant (such as `machineRaw`, `cssClassRaw`, `phpClassRaw`) skips it, so unicode, emoji and special characters reach the formatter. `cssClassRaw` and `cssIdRaw` still strip the characters their format forbids. `strict()` = `transliterate()` (accented characters to ASCII via the `MB_MAP` table) followed by stripping everything outside `[a-zA-Z0-9_\- ]`.
 
 ### Internal helper pipeline
 
-Below the public API is a block of `protected static` building blocks that the formatters compose: `mbUcfirst`, `mbLcfirst`, `mbUcwords`, `mbAddSeparatorBeforeUpperCaseChar`, `transliterate` (uses the `MB_MAP` const), `phpPackageSegment`, `emojiRemove` (a very large generated emoji-matching regex - do not hand-edit it), and `strict`. The whole library is deliberately multibyte-safe: use the multibyte-aware helpers (for example `Str2Name::mbStrtolower()`) or `mb_*` functions, never the plain `str*` / `substr` equivalents, when adding or changing code. The `mbstring` extension is optional; the helpers fall back to ASCII behaviour when it is absent, and `tests/e2e/no-mbstring.php` guards that path.
+Below the public API is a block of `protected static` building blocks that the formatters compose: `mbUcfirst`, `mbLcfirst`, `mbUcwords`, `mbAddSeparatorBeforeUpperCaseChar`, `transliterate` (uses the `MB_MAP` const), `phpPackageSegment`, `emojiRemove` (a very large generated emoji-matching regex - do not hand-edit it), and `strict`. The whole library is deliberately multibyte-safe: use the multibyte-aware helpers (for example `Str2Name::mbStrtolower()`) or `mb_*` functions, never the plain `str*` / `substr` equivalents, when adding or changing code. The `mbstring` extension is optional; the helpers fall back to ASCII behavior when it is absent, and `tests/e2e/no-mbstring.php` guards that path.
 
 ### Docblock-driven docs AND tests (most important convention)
 
-Each formatter/converter method carries `@from` / `@to` annotations in its docblock giving an example input and its exact expected output. These annotations are the **single source of truth** consumed by two mechanisms:
+Each formatter/converter method carries `@from` / `@to` annotations in its docblock giving an example input and its exact expected output. These annotations are the **single source of truth** consumed by 2 mechanisms:
 
 - `docs.php` reflects over them to regenerate the README tables (`composer docs`).
 - `tests/phpunit/Unit/CommentsTest.php` reflects over them and asserts each method actually produces its documented `@to` output.
 
-Consequence: if you change a method's behavior, you MUST update its `@from`/`@to` docblock and run `composer docs`, or both `CommentsTest` and `composer docs-lint` will fail. A method may carry multiple `@from`/`@to` pairs (e.g. `bool`); the count of `@from` and `@to` lines must match.
+Consequence: if you change a method's behavior, you MUST update its `@from`/`@to` docblock and run `composer docs`, or both `CommentsTest` and `composer docs-lint` will fail. A method may carry multiple `@from`/`@to` pairs (such as `bool`); the count of `@from` and `@to` lines must match.
 
 ## Test patterns (`tests/phpunit/Unit/`)
 
-Three distinct styles - pick the one that fits:
+3 distinct styles - pick the one that fits:
 
-- **`CommentsTest`** - the doc-annotation test described above. Covers the one documented example per method automatically. You rarely edit this; it picks up new methods via reflection.
-- **`MethodTestCase` subclasses** - for extensive input/output cases on a single method. Name the class `<Method>Test` (e.g. `CssIdRawTest` -> `cssIdRaw`); the base maps class name to method name by reflection and runs a `protected static array $cases` of `[input, expected]` pairs. This also works for `protected` helpers (`MbUcfirstTest`, `MbAddSeparatorBeforeUpperCaseCharTest`, ...).
+- **`CommentsTest`** - the doc-annotation test described above. Covers the documented examples of each method automatically. You rarely edit this; it picks up new methods via reflection.
+- **`MethodTestCase` subclasses** - for extensive input/output cases on a single method. Name the class `<Method>Test` (such as `CssIdRawTest` -> `cssIdRaw`); the base maps class name to method name by reflection and runs a `protected static array $cases` of `[input, expected]` pairs. This also works for `protected` helpers (`MbUcfirstTest`, `MbAddSeparatorBeforeUpperCaseCharTest`, ...).
 - **Plain `TestCase` subclasses** - for methods with optional arguments or edge cases a single `@from`/`@to` can't express (`AbbreviationTest`, `BoolTest`, `FromListTest`, `ToListTest`).
 
 PHPUnit is configured with `requireCoverageMetadata="true"`, so every test class needs a coverage attribute or the suite errors: `#[CoversClass(Str2Name::class)]` or `#[CoversMethod(Str2Name::class, '<method>')]` for a test of the library.
@@ -68,7 +69,7 @@ PHPUnit is configured with `requireCoverageMetadata="true"`, so every test class
 
 PHPBench suites cover the generic formatters, the converters, the named formatters, and input scaling. `composer benchmark` runs them once and reports the timings; nothing is stored between runs.
 
-`.github/workflows/benchmark-php.yml` gates them in CI. On a pull request it checks out the base and head revisions into `base/` and `head/`, hands both to `.github/scripts/benchmark-compare.sh`, and fails when a subject gets slower by more than 15%. On a push to `main` the same script measures the merged revision alone and replaces the table on the `Performance benchmarks` issue. Both revisions are measured back to back on one runner with one toolchain, because the spread between two hosts is several times larger than the change most subjects are meant to detect. `tests/phpunit/Functional/BenchmarkComparisonTest.php` drives the script against throwaway checkouts to cover that behaviour.
+`.github/workflows/benchmark-php.yml` gates them in CI. On a pull request it checks out the base and head revisions into `base/` and `head/`, hands both to `.github/scripts/benchmark-compare.sh`, and fails when a subject gets slower by more than 15%. On a push to `main` the same script measures the merged revision alone and replaces the table on the `Performance benchmarks` issue. Both revisions are measured back to back on 1 runner with 1 toolchain, because the spread between 2 hosts is several times larger than the change most subjects are meant to detect. `tests/phpunit/Functional/BenchmarkComparisonTest.php` drives the script against throwaway checkouts to cover that behavior.
 
 ## Coding standards
 

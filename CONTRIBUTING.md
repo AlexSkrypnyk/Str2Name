@@ -23,32 +23,34 @@ composer lint          # phpcs, phpstan (level 9), rector --dry-run.
 composer lint-fix      # Auto-fix via rector and phpcbf.
 ```
 
+`composer test-e2e` runs `tests/e2e/no-mbstring.php`, which checks the library without PHPUnit in whichever `mbstring` mode PHP runs. CI also runs it on a PHP build with `mbstring` disabled.
+
 ## Documentation is generated from docblocks
 
-Each formatter and converter carries `@from` / `@to` annotations in its docblock, giving an example input and its exact expected output. These annotations are the single source of truth for two mechanisms:
+Each formatter and converter carries `@from` / `@to` annotations in its docblock, giving an example input and its exact expected output. These annotations are the single source of truth for 2 mechanisms:
 
 - `composer docs` regenerates the method tables in `README.md` from them.
 - `tests/phpunit/Unit/CommentsTest.php` asserts each method actually produces its documented `@to` output.
 
-If you change a method's behaviour, update its `@from` / `@to` docblock and run `composer docs`. Otherwise `CommentsTest` and the `composer docs-lint` CI gate will fail.
+If you change a method's behavior, update its `@from` / `@to` docblock and run `composer docs`. Otherwise `CommentsTest` and the `composer docs-lint` CI gate will fail.
 
 ## Tests
 
 Add or update tests under `tests/phpunit/Unit/` for any change:
 
 - Extend a `MethodTestCase` subclass named `<Method>Test` for input/output cases on a single method.
-- Use a plain `TestCase` subclass for methods with optional arguments or edge cases a single `@from` / `@to` cannot express.
+- Use a plain `TestCase` subclass for methods with optional arguments or edge cases a single `@from` / `@to` can't express.
 - Coverage metadata is required on every test class: `#[CoversClass(...)]` or `#[CoversMethod(...)]` for a test of the library, `#[CoversNothing]` for a test of the repository's own tooling under `tests/phpunit/Functional/`.
 
 The library is deliberately multibyte-safe: use the multibyte-aware helpers (for example `Str2Name::mbStrtolower()`) or `mb_*` functions, never the plain `str*` / `substr` equivalents, when adding or changing code.
 
 ## Benchmarking
 
-`composer benchmark` runs PHPBench once and reports the timings. There is no stored baseline: a comparison measures both revisions on the machine it runs on, because the spread between two hosts is several times larger than the change most benchmarks are meant to detect.
+`composer benchmark` runs PHPBench once and reports the timings. There's no stored baseline, so a comparison measures both revisions on the machine it runs on. The spread between 2 hosts is several times larger than the change most benchmarks are meant to detect.
 
-`composer benchmark-compare` measures two checkouts back to back and asserts that no subject in the head one got slower by more than the threshold, which defaults to 15%.
+`composer benchmark-compare` measures 2 checkouts back to back and asserts that no subject in the head one got slower by more than the threshold, which defaults to 15%.
 
-Give the two checkouts names of the same length and the same toolchain. A subject that resolves against the working directory pays for every character of that path, so a name 20 characters longer costs about as much as four extra directory levels, and the run would report that as a difference between the revisions. The script warns when the two paths differ in length.
+Give the 2 checkouts names of the same length and the same toolchain. A subject that resolves against the working directory costs more for every character of that path. A name 20 characters longer costs about as much as 4 extra directory levels, and the run reports that cost as a difference between the revisions. The script warns when the 2 paths differ in length.
 
 ```bash
 composer benchmark
@@ -73,7 +75,7 @@ composer benchmark-compare -- --base=.artifacts/bench/base --head=.artifacts/ben
 
 ## Reporting issues
 
-Report bugs and feature requests via the [issue tracker](https://github.com/AlexSkrypnyk/str2name/issues). For security issues, follow [`SECURITY.md`](SECURITY.md) instead of opening a public issue.
+Report bugs and feature requests in the [issue tracker](https://github.com/AlexSkrypnyk/str2name/issues). For security issues, follow [`SECURITY.md`](SECURITY.md) instead of opening a public issue.
 
 ## Maintain the project
 

@@ -80,7 +80,7 @@ To set up signing:
    gh secret set GPG_PASSPHRASE --env release --repo alexskrypnyk/str2name
    ```
 
-7. In [`SECURITY.md`](SECURITY.md), replace `SIGNING_ADDRESS` with the signing address, so verifiers fetch the key by an address that the secrets can't change.
+7. In [`SECURITY.md`](SECURITY.md), write the signing address everywhere the page names it, so verifiers fetch the key by an address that the secrets can't change.
 
 Replace `SIGNING_ADDRESS` with the project's signing address and `KEY_FINGERPRINT` with the fingerprint from step 1. Export only that key into `GPG_PRIVATE_KEY`, because the workflows stop on a secret that holds more than 1 key.
 
