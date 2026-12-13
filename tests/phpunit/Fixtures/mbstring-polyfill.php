@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace AlexSkrypnyk\Str2Name;
 
-use Symfony\Polyfill\Mbstring\Mbstring;
-
 /**
  * Reports the mbstring extension as absent.
  */
@@ -23,11 +21,18 @@ function extension_loaded(string $extension): bool {
 }
 
 /**
- * Splits a string with the mbstring polyfill.
+ * Splits a string as the UTF-8 branch of the polyfill's mb_str_split() does.
+ *
+ * Reproduced rather than called, because the polyfill gained mb_str_split()
+ * after the lowest version that the dependencies allow.
  *
  * @return array<int, string>|false
  *   The split string, or FALSE for invalid UTF-8.
  */
 function mb_str_split(string $string): array|false {
-  return Mbstring::mb_str_split($string);
+  if (strlen($string) <= 1) {
+    return $string === '' ? [] : [$string];
+  }
+
+  return preg_split('/(.{1})/Aus', $string, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
 }
