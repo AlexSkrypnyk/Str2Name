@@ -68,7 +68,7 @@ The tables after this section list every formatter and converter, each with an e
 
 ### Strict and raw variants
 
-Many named formatters come in 2 variants. The strict variant, such as `machine`, transliterates accented characters to ASCII first. Then it removes every character except letters, digits, `_`, `-` and the space. The `Raw` variant, such as `machineRaw`, skips that step:
+Many named formatters come in 2 variants. The strict variant, such as `machine`, transliterates accented characters to ASCII first. Then it removes every character except ASCII letters, digits, `_`, `-` and the space. The `Raw` variant, such as `machineRaw`, skips that step:
 
 ```php
 echo Str2Name::machine('Café menu');     // cafe_menu
