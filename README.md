@@ -45,7 +45,7 @@ To use `Str2Name` without Composer, download `Str2Name.php` from the [releases p
 <details>
 <summary>Download and verify <code>Str2Name.php</code></summary>
 
-The steps need `curl`, `gpg` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later. Run them in an empty directory, and set `VERSION` to the release you want.
+The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later, signed in with `gh auth login` or a `GH_TOKEN`. Run them in an empty directory, and set `VERSION` to the release you want.
 
 1. Download the file, the release's checksum file and its signature:
 
@@ -87,7 +87,7 @@ The steps need `curl`, `gpg` and [GitHub CLI](https://cli.github.com/) 2.102.0 o
 <details>
 <summary>Download and verify <code>Str2NameUnicode.php</code></summary>
 
-The steps need `curl`, `gpg` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later. Run them in an empty directory, and set `VERSION` to the release you want.
+The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later, signed in with `gh auth login` or a `GH_TOKEN`. Run them in an empty directory, and set `VERSION` to the release you want.
 
 1. Download the file, the release's checksum file and its signature:
 
