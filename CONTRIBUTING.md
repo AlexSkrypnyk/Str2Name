@@ -36,7 +36,7 @@ If you change a method's behavior, update its `@from` / `@to` docblock and run `
 
 ## Keep the 2 classes in step
 
-`Str2NameUnicode.php` is a copy of `Str2Name.php` with 3 additions: the `MB_MAP` table, `transliterate()` and `emojiRemove()`. Only `strict()` and `domain()` call them, and every other method is identical in both files. Make each change in both files.
+`Str2NameUnicode.php` is a copy of `Str2Name.php` with 3 additions: the `MB_MAP` table, `transliterate()` and `emojiRemove()`. Only `strict()`, `domain()`, `cssClass()` and `cssId()` call them, and every other method is identical in both files. Make each change in both files.
 
 Tests catch a change made in only 1 file:
 

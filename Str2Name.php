@@ -775,9 +775,7 @@ class Str2Name {
    * @to i-am-a__string-with-spces-14-and--unicode-lve
    */
   public static function cssClass(string $string): string {
-    $string = static::strict($string);
-
-    return static::mbStrtolower(static::cssClassRaw($string));
+    return static::mbStrtolower(static::cssClassFilter($string, '[^\-0-9A-Z_a-z]'));
   }
 
   /**
@@ -788,15 +786,7 @@ class Str2Name {
    * @see https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Component%21Utility%21Html.php/function/Html%3A%3AcleanCssIdentifier/10
    */
   public static function cssClassRaw(string $string): string {
-    // Each underscore run becomes "__" per pair plus "-" for an odd leftover,
-    // so a BEM-style "__" stays intact and a single "_" becomes "-". A
-    // placeholder round-trip would corrupt sentinel characters already in the
-    // input.
-    $string = (string) preg_replace_callback('/_+/', static fn(array $matches): string => str_repeat('__', intdiv(strlen($matches[0]), 2)) . str_repeat('-', strlen($matches[0]) % 2), $string);
-    $string = str_replace(' ', '-', $string);
-    $string = static::strip($string, '[^\x{002D}\x{0030}-\x{0039}\x{0041}-\x{005A}\x{005F}\x{0061}-\x{007A}\x{00A1}-\x{FFFF}]', '-_', 'u');
-
-    return (string) preg_replace(['/^\d/', '/^(-\d)|^(--)/'], ['_', '__'], $string);
+    return static::cssClassFilter($string, '[^\x{002D}\x{0030}-\x{0039}\x{0041}-\x{005A}\x{005F}\x{0061}-\x{007A}\x{00A1}-\x{FFFF}]', 'u');
   }
 
   /**
@@ -807,8 +797,6 @@ class Str2Name {
    * @see https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Component%21Utility%21Html.php/function/Html%3A%3AgetId/10
    */
   public static function cssId(string $string): string {
-    $string = static::strict($string);
-
     return static::cssIdRaw($string);
   }
 
@@ -1043,6 +1031,31 @@ class Str2Name {
    */
   protected static function phpPackageSegment(string $string): string {
     return static::strip(static::mbStrtolower($string), '[^a-z0-9_.-]', '-_');
+  }
+
+  /**
+   * Format a CSS class name, stripping the characters a class rejects.
+   *
+   * @param string $string
+   *   The string to format.
+   * @param string $class
+   *   A regex character class matching 1 character to strip.
+   * @param string $modifiers
+   *   Regex modifiers: 'u' for a class with code points above 0xFF.
+   *
+   * @return string
+   *   The class name.
+   */
+  protected static function cssClassFilter(string $string, string $class, string $modifiers = ''): string {
+    // Each underscore run becomes "__" per pair plus "-" for an odd leftover,
+    // so a BEM-style "__" stays intact and a single "_" becomes "-". A
+    // placeholder round-trip would corrupt sentinel characters already in the
+    // input.
+    $string = (string) preg_replace_callback('/_+/', static fn(array $matches): string => str_repeat('__', intdiv(strlen($matches[0]), 2)) . str_repeat('-', strlen($matches[0]) % 2), $string);
+    $string = str_replace(' ', '-', $string);
+    $string = static::strip($string, $class, '-_', $modifiers);
+
+    return (string) preg_replace(['/^\d/', '/^(-\d)|^(--)/'], ['_', '__'], $string);
   }
 
   /**

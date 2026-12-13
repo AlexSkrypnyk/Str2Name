@@ -114,7 +114,20 @@ final class ReplacementTest extends TestCase {
       yield [$class, 'host', 'my_web-site', ['-' => 'my-web-site', '' => 'my-web-site']];
       yield [$class, 'host', 'a @ b', ['-' => 'a-b', '' => 'a-b']];
       yield [$class, 'phpPackage', 'my vendor/my name', ['-' => 'my-vendor/my-name', '' => 'my-vendor/my-name', '_' => 'my-vendor/my-name']];
+
+      // The strict CSS formatters keep a configured underscore.
+      yield [$class, 'cssClass', 'a@b', ['_' => 'a_b', '-' => 'a-b', '' => 'ab']];
+      yield [$class, 'cssId', 'a@b', ['_' => 'a_b', '-' => 'a-b', '' => 'ab']];
+
+      // An emoji next to another stripped character takes 1 replacement.
+      yield [$class, 'domain', 'a😀@b.com', ['-' => 'a-b.com', '' => 'ab.com']];
+      yield [$class, 'domain', 'a🐻‍❄️b.com', ['-' => 'a-b.com', '' => 'ab.com']];
+      yield [$class, 'domain', 'a' . str_repeat('😀', 10000) . 'b.com', ['-' => 'a-b.com', '' => 'ab.com']];
     }
+
+    // Only Str2NameUnicode matches a keycap emoji as 1 sequence.
+    yield [Str2Name::class, 'domain', 'a1️⃣b.com', ['-' => 'a1-b.com', '' => 'a1b.com']];
+    yield [Str2NameUnicode::class, 'domain', 'a1️⃣b.com', ['-' => 'a-b.com', '' => 'ab.com']];
 
     // The base class has no emoji table, so emoji reach the final filter.
     yield [Str2Name::class, 'domain', 'a😀👍🏽b.com', ['-' => 'a-b.com', '' => 'ab.com']];
