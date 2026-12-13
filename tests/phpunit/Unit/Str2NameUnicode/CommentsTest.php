@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace AlexSkrypnyk\Str2Name\Tests\Unit;
+namespace AlexSkrypnyk\Str2Name\Tests\Unit\Str2NameUnicode;
 
-use AlexSkrypnyk\Str2Name\Str2Name;
+use AlexSkrypnyk\Str2Name\Str2NameUnicode;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(Str2Name::class)]
+#[CoversClass(Str2NameUnicode::class)]
 final class CommentsTest extends TestCase {
 
   #[DataProvider('dataProviderMethod')]
   public function testMethod(string $method, string $input, string $expected): void {
-    $this->assertSame($expected, Str2Name::{$method}($input), sprintf('> %s: %s', $method, $input));
+    $this->assertSame($expected, Str2NameUnicode::{$method}($input), sprintf('> %s: %s', $method, $input));
   }
 
   public static function dataProviderMethod(): array {
     $cases = [];
 
-    $reflection = new \ReflectionClass(Str2Name::class);
+    $reflection = new \ReflectionClass(Str2NameUnicode::class);
     foreach ($reflection->getMethods(\ReflectionMethod::IS_PUBLIC) as $reflection_method) {
       $method_name = $reflection_method->getName();
       $comment = $reflection_method->getDocComment();

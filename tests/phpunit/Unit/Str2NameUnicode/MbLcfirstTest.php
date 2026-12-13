@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace AlexSkrypnyk\Str2Name\Tests\Unit;
+namespace AlexSkrypnyk\Str2Name\Tests\Unit\Str2NameUnicode;
 
-use AlexSkrypnyk\Str2Name\Str2Name;
+use AlexSkrypnyk\Str2Name\Str2NameUnicode;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
-#[CoversMethod(Str2Name::class, 'mbLcfirst')]
+#[CoversMethod(Str2NameUnicode::class, 'mbLcfirst')]
 final class MbLcfirstTest extends MethodTestCase {
 
   protected static array $cases = [

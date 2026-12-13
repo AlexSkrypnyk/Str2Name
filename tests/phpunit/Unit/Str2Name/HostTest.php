@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AlexSkrypnyk\Str2Name\Tests\Unit;
+namespace AlexSkrypnyk\Str2Name\Tests\Unit\Str2Name;
 
 use AlexSkrypnyk\Str2Name\Str2Name;
 use PHPUnit\Framework\Attributes\CoversMethod;
@@ -13,7 +13,7 @@ final class HostTest extends MethodTestCase {
   protected static array $cases = [
     ['My Awesome Site', 'my-awesome-site'],
     ['my_site.com', 'my-site.com'],
-    ['  Sp@ce¥s 14.io ', 'sp-ce-s-14.io'],
+    ['  Sp@ce¥s 14.io ', 'spces-14.io'],
     ['', ''],
     ['---', ''],
     ['...', ''],
@@ -24,7 +24,7 @@ final class HostTest extends MethodTestCase {
     ['sub.domain.example.com', 'sub.domain.example.com'],
     ['@#$%', ''],
     ['UPPER.CASE', 'upper.case'],
-    ['élève', 'l-ve'],
+    ['élève', 'lve'],
     ['😀hi😀', 'hi'],
     ['a   b', 'a-b'],
   ];

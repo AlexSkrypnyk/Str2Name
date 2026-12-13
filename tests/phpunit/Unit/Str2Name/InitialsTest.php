@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AlexSkrypnyk\Str2Name\Tests\Unit;
+namespace AlexSkrypnyk\Str2Name\Tests\Unit\Str2Name;
 
 use AlexSkrypnyk\Str2Name\Str2Name;
 use PHPUnit\Framework\Attributes\CoversMethod;
@@ -16,7 +16,7 @@ final class InitialsTest extends MethodTestCase {
     ['One Two Three Four Five', 'ottf'],
     ['', ''],
     ['Single', 's'],
-    ['élan vital', 'ev'],
+    ['élan vital', 'lv'],
     ['0 cool', '0c'],
     ['a__b', 'ab'],
   ];

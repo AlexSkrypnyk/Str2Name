@@ -12,7 +12,7 @@ composer install
 
 ## Development workflow
 
-`Str2Name` is a single class of stateless `public static` methods in `Str2Name.php`, with the PSR-4 namespace `AlexSkrypnyk\Str2Name\` mapped to the repository root.
+`Str2Name` and `Str2NameUnicode` are classes of stateless `public static` methods in `Str2Name.php` and `Str2NameUnicode.php`, with the PSR-4 namespace `AlexSkrypnyk\Str2Name\` mapped to the repository root. The only state is the [replacement](README.md#replacement-for-stripped-characters) each class keeps.
 
 Run the checks locally before opening a pull request:
 
@@ -29,14 +29,20 @@ composer lint-fix      # Auto-fix via rector and phpcbf.
 
 Each formatter and converter carries `@from` / `@to` annotations in its docblock, giving an example input and its exact expected output. These annotations are the single source of truth for 2 mechanisms:
 
-- `composer docs` regenerates the method tables in `README.md` from them.
-- `tests/phpunit/Unit/CommentsTest.php` asserts each method actually produces its documented `@to` output.
+- `composer docs` regenerates the method tables in `README.md` from them, with 1 output column per class. Give each method the same `@from` values in both classes, or `composer docs` fails.
+- `CommentsTest` asserts each method actually produces its documented `@to` output.
 
 If you change a method's behavior, update its `@from` / `@to` docblock and run `composer docs`. Otherwise `CommentsTest` and the `composer docs-lint` CI gate will fail.
 
+## Keep the 2 classes in step
+
+`Str2NameUnicode.php` is a copy of `Str2Name.php` with 3 additions: the `MB_MAP` table, `transliterate()` and `emojiRemove()`. Only `strict()`, `domain()`, `cssClass()` and `cssId()` call them, and every other method is identical in both files. Make each change in both files.
+
+Each class has its own test suite: `tests/phpunit/Unit/Str2Name/` and `tests/phpunit/Unit/Str2NameUnicode/`. The 2 suites hold the same test files with each class's own expected output. Update both when you change both classes.
+
 ## Tests
 
-Add or update tests under `tests/phpunit/Unit/` for any change:
+Add or update tests in the suite of each class you change:
 
 - Extend a `MethodTestCase` subclass named `<Method>Test` for input/output cases on a single method.
 - Use a plain `TestCase` subclass for methods with optional arguments or edge cases a single `@from` / `@to` can't express.

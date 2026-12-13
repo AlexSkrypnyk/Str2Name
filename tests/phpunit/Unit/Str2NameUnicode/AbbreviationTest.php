@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace AlexSkrypnyk\Str2Name\Tests\Unit;
+namespace AlexSkrypnyk\Str2Name\Tests\Unit\Str2NameUnicode;
 
-use AlexSkrypnyk\Str2Name\Str2Name;
+use AlexSkrypnyk\Str2Name\Str2NameUnicode;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-#[CoversMethod(Str2Name::class, 'abbreviation')]
+#[CoversMethod(Str2NameUnicode::class, 'abbreviation')]
 final class AbbreviationTest extends TestCase {
 
   #[DataProvider('dataProviderAbbreviation')]
   public function testAbbreviation(string $input, string $expected): void {
-    $this->assertSame($expected, Str2Name::abbreviation($input));
+    $this->assertSame($expected, Str2NameUnicode::abbreviation($input));
   }
 
   public static function dataProviderAbbreviation(): \Iterator {
@@ -35,7 +35,7 @@ final class AbbreviationTest extends TestCase {
 
   #[DataProvider('dataProviderAbbreviationCustom')]
   public function testAbbreviationCustom(string $input, int $length, array $delimiters, string $expected): void {
-    $this->assertSame($expected, Str2Name::abbreviation($input, $length, $delimiters));
+    $this->assertSame($expected, Str2NameUnicode::abbreviation($input, $length, $delimiters));
   }
 
   public static function dataProviderAbbreviationCustom(): \Iterator {
@@ -53,7 +53,7 @@ final class AbbreviationTest extends TestCase {
 
   #[DataProvider('dataProviderAbbreviationWithoutDelimiters')]
   public function testAbbreviationWithoutDelimiters(string $input, int $length, array $delimiters, string $expected): void {
-    $this->assertSame($expected, Str2Name::abbreviation($input, $length, $delimiters));
+    $this->assertSame($expected, Str2NameUnicode::abbreviation($input, $length, $delimiters));
   }
 
   public static function dataProviderAbbreviationWithoutDelimiters(): \Iterator {

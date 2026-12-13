@@ -90,7 +90,7 @@ To have a reviewer approve each release before a workflow reads the key, add **R
 
 ### PHP release asset
 
-`Release PHP` attaches `Str2Name.php` to the release. Its checksum and attestation go in `Str2Name-php-TAG.sha256` and `Str2Name-php-TAG.intoto.jsonl`.
+`Release PHP` attaches `Str2Name.php` and `Str2NameUnicode.php` to the release. The checksums and attestation of both files go in `Str2Name-php-TAG.sha256` and `Str2Name-php-TAG.intoto.jsonl`.
 
 Then the workflow publishes the release.
 

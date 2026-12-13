@@ -15,6 +15,7 @@
     <arg name="colors"/>
 
     <file>Str2Name.php</file>
+    <file>Str2NameUnicode.php</file>
     <file>docs.php</file>
     <file>tests/phpunit</file>
 
