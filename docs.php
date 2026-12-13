@@ -8,11 +8,13 @@
 declare(strict_types=1);
 
 use AlexSkrypnyk\Str2Name\Str2Name;
+use AlexSkrypnyk\Str2Name\Str2NameUnicode;
 
 require_once __DIR__ . '/Str2Name.php';
+require_once __DIR__ . '/Str2NameUnicode.php';
 
 try {
-  $tokens = parse_tokens(Str2Name::class);
+  $tokens = merge_tokens(parse_tokens(Str2Name::class), parse_tokens(Str2NameUnicode::class));
 }
 catch (\RuntimeException $exception) {
   fwrite(STDERR, $exception->getMessage() . "\n");
@@ -142,22 +144,60 @@ function parse_tokens(string $class_name): array {
 }
 
 /**
+ * Merge the tokens of the base class and the Unicode class.
+ *
+ * @param array<string, array{method: string, pairs: array<int, array{from: string, to: string}>}> $base
+ *   Tokens of Str2Name.
+ * @param array<string, array{method: string, pairs: array<int, array{from: string, to: string}>}> $unicode
+ *   Tokens of Str2NameUnicode.
+ *
+ * @return array<string, array{method: string, pairs: array<int, array{from: string, to: string, to_unicode: string}>}>
+ *   Tokens of Str2Name, each pair extended with the Str2NameUnicode output.
+ *
+ * @throws \RuntimeException
+ *   When the 2 classes document different methods or inputs.
+ */
+function merge_tokens(array $base, array $unicode): array {
+  if (array_keys($base) !== array_keys($unicode)) {
+    throw new \RuntimeException('Str2Name and Str2NameUnicode must document the same methods.');
+  }
+
+  $result = [];
+
+  foreach ($base as $method_name => $token) {
+    if (array_column($token['pairs'], 'from') !== array_column($unicode[$method_name]['pairs'], 'from')) {
+      throw new \RuntimeException(sprintf('Str2Name and Str2NameUnicode must document the same @from values for method %s', $method_name));
+    }
+
+    $pairs = [];
+
+    foreach ($token['pairs'] as $i => $pair) {
+      $pairs[] = $pair + ['to_unicode' => $unicode[$method_name]['pairs'][$i]['to']];
+    }
+
+    $result[$method_name] = ['method' => $method_name, 'pairs' => $pairs];
+  }
+
+  return $result;
+}
+
+/**
  * Convert tokens to markdown table.
  *
- * @param array<string, array{method: string, pairs: array<int, array{from: string, to: string}>}> $tokens
+ * @param array<string, array{method: string, pairs: array<int, array{from: string, to: string, to_unicode: string}>}> $tokens
  *   Array of tokens keyed by method name, each with a 'method' key and a
- *   'pairs' list of 'from'/'to' annotation values.
+ *   'pairs' list of the input and the output of each class.
  *
  * @return string
  *   Markdown table.
  */
 function tokens_to_markdown_table(array $tokens): string {
-  $markdown = "| Method | Conversion|\n";
-  $markdown .= "| --- | --- |\n";
+  $markdown = "| Method | Input | `Str2Name` | `Str2NameUnicode` |\n";
+  $markdown .= "| --- | --- | --- | --- |\n";
 
   foreach ($tokens as $token) {
     foreach ($token['pairs'] as $pair) {
-      $markdown .= '| `' . $token['method'] . '` | `' . $pair['from'] . '` <br/> `' . $pair['to'] . "` |\n";
+      $markdown .= '| `' . $token['method'] . '` | `' . $pair['from'] . '` | `' . $pair['to'] . '` | `' . $pair['to_unicode'] . "` |\n";
     }
   }
 

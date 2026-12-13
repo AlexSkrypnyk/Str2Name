@@ -74,32 +74,32 @@ class Str2NameUnicode {
   // ===========================================================================
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i am a__string-with sp@ce¥s 14 and 😀 unicode élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i am a__dog-cat sp@ce¥s 14 😀 élève
    */
   public static function lower(string $string): string {
     return static::mbStrtolower($string);
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I AM A__STRING-WITH SP@CE¥S 14 AND 😀 UNICODE ÉLÈVE
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to I AM A__DOG-CAT SP@CE¥S 14 😀 ÉLÈVE
    */
   public static function upper(string $string): string {
     return static::mbStrtoupper($string);
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i_am_a__dog_cat_sp@ce¥s_14_😀_élève
    */
   public static function snake(string $string): string {
     return static::mbStrtolower(str_replace([' ', '-'], '_', $string));
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to iAmADogCatSp@ce¥s14😀Élève
    */
   public static function camel(string $string): string {
     $string = str_replace(['-', '_'], ' ', $string);
@@ -109,8 +109,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to IAmADogCatSp@ce¥s14😀Élève
    */
   public static function pascal(string $string): string {
     $string = str_replace(['-', '_'], ' ', $string);
@@ -119,16 +119,16 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i-am-a--dog-cat-sp@ce¥s-14-😀-élève
    */
   public static function kebab(string $string): string {
     return static::mbStrtolower(str_replace([' ', '_'], '-', $string));
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
    */
   public static function train(string $string): string {
     $string = static::mbStrtolower(str_replace([' ', '_'], '-', $string));
@@ -137,16 +137,16 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to iamastringwithsp@ce¥s14and😀unicodeélève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to iamadogcatsp@ce¥s14😀élève
    */
   public static function flat(string $string): string {
     return static::mbStrtolower(str_replace([' ', '-', '_'], '', $string));
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE
    */
   public static function cobol(string $string): string {
     return static::mbStrtoupper(str_replace([' ', '_'], '-', $string));
@@ -157,56 +157,56 @@ class Str2NameUnicode {
   // ===========================================================================
 
   /**
-   * @from i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
-   * @to iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from i_am_a__dog_cat_sp@ce¥s_14_😀_élève
+   * @to iAmADogCatSp@ce¥s14😀Élève
    */
   public static function snake2camel(string $string): string {
     return static::camel($string);
   }
 
   /**
-   * @from i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
-   * @to IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from i_am_a__dog_cat_sp@ce¥s_14_😀_élève
+   * @to IAmADogCatSp@ce¥s14😀Élève
    */
   public static function snake2pascal(string $string): string {
     return static::pascal($string);
   }
 
   /**
-   * @from i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
-   * @to i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève
+   * @from i_am_a__dog_cat_sp@ce¥s_14_😀_élève
+   * @to i-am-a--dog-cat-sp@ce¥s-14-😀-élève
    */
   public static function snake2kebab(string $string): string {
     return static::kebab($string);
   }
 
   /**
-   * @from i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
-   * @to I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
+   * @from i_am_a__dog_cat_sp@ce¥s_14_😀_élève
+   * @to I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
    */
   public static function snake2train(string $string): string {
     return static::train($string);
   }
 
   /**
-   * @from i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
-   * @to iamastringwithsp@ce¥s14and😀unicodeélève
+   * @from i_am_a__dog_cat_sp@ce¥s_14_😀_élève
+   * @to iamadogcatsp@ce¥s14😀élève
    */
   public static function snake2flat(string $string): string {
     return static::flat($string);
   }
 
   /**
-   * @from i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
-   * @to I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE
+   * @from i_am_a__dog_cat_sp@ce¥s_14_😀_élève
+   * @to I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE
    */
   public static function snake2cobol(string $string): string {
     return static::cobol($string);
   }
 
   /**
-   * @from iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to i_am_a_string_with_sp@ce¥s_14_and😀_unicode_élève
+   * @from iAmADogCatSp@ce¥s14😀Élève
+   * @to i_am_a_dog_cat_sp@ce¥s_14😀_élève
    */
   public static function camel2snake(string $string): string {
     $string = static::mbAddSeparatorBeforeUpperCaseChar($string, '_');
@@ -215,16 +215,16 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from iAmADogCatSp@ce¥s14😀Élève
+   * @to IAmADogCatSp@ce¥s14😀Élève
    */
   public static function camel2pascal(string $string): string {
     return static::mbUcfirst($string);
   }
 
   /**
-   * @from iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to i-am-a-string-with-sp@ce¥s-14-and😀-unicode-élève
+   * @from iAmADogCatSp@ce¥s14😀Élève
+   * @to i-am-a-dog-cat-sp@ce¥s-14😀-élève
    */
   public static function camel2kebab(string $string): string {
     $string = static::mbAddSeparatorBeforeUpperCaseChar($string, '-');
@@ -233,8 +233,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to I-Am-A-String-With-Sp@ce¥s-14-And😀-Unicode-Élève
+   * @from iAmADogCatSp@ce¥s14😀Élève
+   * @to I-Am-A-Dog-Cat-Sp@ce¥s-14😀-Élève
    */
   public static function camel2train(string $string): string {
     $string = static::mbAddSeparatorBeforeUpperCaseChar($string, '-');
@@ -243,16 +243,16 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to iamastringwithsp@ce¥s14and😀unicodeélève
+   * @from iAmADogCatSp@ce¥s14😀Élève
+   * @to iamadogcatsp@ce¥s14😀élève
    */
   public static function camel2flat(string $string): string {
     return static::flat($string);
   }
 
   /**
-   * @from iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to I-AM-A-STRING-WITH-SP@CE¥S-14-AND😀-UNICODE-ÉLÈVE
+   * @from iAmADogCatSp@ce¥s14😀Élève
+   * @to I-AM-A-DOG-CAT-SP@CE¥S-14😀-ÉLÈVE
    */
   public static function camel2cobol(string $string): string {
     $string = static::mbAddSeparatorBeforeUpperCaseChar($string, '-');
@@ -261,8 +261,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to i_am_a_string_with_sp@ce¥s_14_and😀_unicode_élève
+   * @from IAmADogCatSp@ce¥s14😀Élève
+   * @to i_am_a_dog_cat_sp@ce¥s_14😀_élève
    */
   public static function pascal2snake(string $string): string {
     $string = static::mbAddSeparatorBeforeUpperCaseChar($string, '_');
@@ -271,16 +271,16 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from IAmADogCatSp@ce¥s14😀Élève
+   * @to iAmADogCatSp@ce¥s14😀Élève
    */
   public static function pascal2camel(string $string): string {
     return static::mbLcfirst($string);
   }
 
   /**
-   * @from IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to i-am-a-string-with-sp@ce¥s-14-and😀-unicode-élève
+   * @from IAmADogCatSp@ce¥s14😀Élève
+   * @to i-am-a-dog-cat-sp@ce¥s-14😀-élève
    */
   public static function pascal2kebab(string $string): string {
     $string = static::mbAddSeparatorBeforeUpperCaseChar($string, '-');
@@ -289,24 +289,24 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to I-Am-A-String-With-Sp@ce¥s-14-And😀-Unicode-Élève
+   * @from IAmADogCatSp@ce¥s14😀Élève
+   * @to I-Am-A-Dog-Cat-Sp@ce¥s-14😀-Élève
    */
   public static function pascal2train(string $string): string {
     return static::mbAddSeparatorBeforeUpperCaseChar($string, '-');
   }
 
   /**
-   * @from IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to iamastringwithsp@ce¥s14and😀unicodeélève
+   * @from IAmADogCatSp@ce¥s14😀Élève
+   * @to iamadogcatsp@ce¥s14😀élève
    */
   public static function pascal2flat(string $string): string {
     return static::flat($string);
   }
 
   /**
-   * @from IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
-   * @to I-AM-A-STRING-WITH-SP@CE¥S-14-AND😀-UNICODE-ÉLÈVE
+   * @from IAmADogCatSp@ce¥s14😀Élève
+   * @to I-AM-A-DOG-CAT-SP@CE¥S-14😀-ÉLÈVE
    */
   public static function pascal2cobol(string $string): string {
     $string = static::mbAddSeparatorBeforeUpperCaseChar($string, '-');
@@ -315,112 +315,112 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève
-   * @to i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
+   * @from i-am-a--dog-cat-sp@ce¥s-14-😀-élève
+   * @to i_am_a__dog_cat_sp@ce¥s_14_😀_élève
    */
   public static function kebab2snake(string $string): string {
     return static::snake($string);
   }
 
   /**
-   * @from i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève
-   * @to iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from i-am-a--dog-cat-sp@ce¥s-14-😀-élève
+   * @to iAmADogCatSp@ce¥s14😀Élève
    */
   public static function kebab2camel(string $string): string {
     return static::camel($string);
   }
 
   /**
-   * @from i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève
-   * @to IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from i-am-a--dog-cat-sp@ce¥s-14-😀-élève
+   * @to IAmADogCatSp@ce¥s14😀Élève
    */
   public static function kebab2pascal(string $string): string {
     return static::pascal($string);
   }
 
   /**
-   * @from i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève
-   * @to I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
+   * @from i-am-a--dog-cat-sp@ce¥s-14-😀-élève
+   * @to I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
    */
   public static function kebab2train(string $string): string {
     return static::train($string);
   }
 
   /**
-   * @from i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève
-   * @to iamastringwithsp@ce¥s14and😀unicodeélève
+   * @from i-am-a--dog-cat-sp@ce¥s-14-😀-élève
+   * @to iamadogcatsp@ce¥s14😀élève
    */
   public static function kebab2flat(string $string): string {
     return static::flat($string);
   }
 
   /**
-   * @from i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève
-   * @to I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE
+   * @from i-am-a--dog-cat-sp@ce¥s-14-😀-élève
+   * @to I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE
    */
   public static function kebab2cobol(string $string): string {
     return static::cobol($string);
   }
 
   /**
-   * @from I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
-   * @to i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
+   * @from I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
+   * @to i_am_a__dog_cat_sp@ce¥s_14_😀_élève
    */
   public static function train2snake(string $string): string {
     return static::snake($string);
   }
 
   /**
-   * @from I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
-   * @to iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
+   * @to iAmADogCatSp@ce¥s14😀Élève
    */
   public static function train2camel(string $string): string {
     return static::camel($string);
   }
 
   /**
-   * @from I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
-   * @to IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
+   * @to IAmADogCatSp@ce¥s14😀Élève
    */
   public static function train2pascal(string $string): string {
     return static::pascal($string);
   }
 
   /**
-   * @from I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
-   * @to i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève
+   * @from I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
+   * @to i-am-a--dog-cat-sp@ce¥s-14-😀-élève
    */
   public static function train2kebab(string $string): string {
     return static::kebab($string);
   }
 
   /**
-   * @from I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
-   * @to iamastringwithsp@ce¥s14and😀unicodeélève
+   * @from I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
+   * @to iamadogcatsp@ce¥s14😀élève
    */
   public static function train2flat(string $string): string {
     return static::flat($string);
   }
 
   /**
-   * @from I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
-   * @to I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE
+   * @from I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
+   * @to I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE
    */
   public static function train2cobol(string $string): string {
     return static::cobol($string);
   }
 
   /**
-   * @from I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE
-   * @to i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
+   * @from I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE
+   * @to i_am_a__dog_cat_sp@ce¥s_14_😀_élève
    */
   public static function cobol2snake(string $string): string {
     return static::snake($string);
   }
 
   /**
-   * @from I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE
-   * @to iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE
+   * @to iAmADogCatSp@ce¥s14😀Élève
    */
   public static function cobol2camel(string $string): string {
     $string = static::kebab($string);
@@ -429,8 +429,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE
-   * @to IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE
+   * @to IAmADogCatSp@ce¥s14😀Élève
    */
   public static function cobol2pascal(string $string): string {
     $string = static::kebab($string);
@@ -439,24 +439,24 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE
-   * @to i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève
+   * @from I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE
+   * @to i-am-a--dog-cat-sp@ce¥s-14-😀-élève
    */
   public static function cobol2kebab(string $string): string {
     return static::kebab($string);
   }
 
   /**
-   * @from I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE
-   * @to I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
+   * @from I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE
+   * @to I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
    */
   public static function cobol2train(string $string): string {
     return static::train($string);
   }
 
   /**
-   * @from I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE
-   * @to iamastringwithsp@ce¥s14and😀unicodeélève
+   * @from I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE
+   * @to iamadogcatsp@ce¥s14😀élève
    */
   public static function cobol2flat(string $string): string {
     return static::flat($string);
@@ -467,8 +467,8 @@ class Str2NameUnicode {
   // ===========================================================================
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I am a string-with sp@ce¥s 14 and 😀 unicode élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to I am a dog-cat sp@ce¥s 14 😀 élève
    */
   public static function sentence(string $string): string {
     $string = (string) preg_replace('/[\s]{2,}/', ' ', str_replace(['_'], ' ', static::mbStrtolower($string)));
@@ -477,16 +477,16 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I am a string With sp@ce¥s 14 and 😀 unicode élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to I am a dog Cat sp@ce¥s 14 😀 élève
    */
   public static function label(string $string): string {
     return (string) preg_replace('/[\s]{2,}/', ' ', str_replace(['_', '-'], ' ', $string));
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i_am_a__string_with_spces_14_and__unicode_eleve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i_am_a__dog_cat_spces_14__eleve
    */
   public static function machine(string $string): string {
     $string = static::strict($string);
@@ -495,8 +495,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i_am_a__dog_cat_sp@ce¥s_14_😀_élève
    */
   public static function machineRaw(string $string): string {
     return static::snake(str_replace(['-'], ' ', $string));
@@ -516,7 +516,7 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
    * @to Ia
    *
    * @throws \RuntimeException
@@ -558,8 +558,8 @@ class Str2NameUnicode {
   /**
    * The result is capped at the first 4 initials.
    *
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to iaas
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to iaad
    */
   public static function initials(string $string): string {
     $result = '';
@@ -574,8 +574,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I_AM_A__STRING_WITH_SPCES_14_AND__UNICODE_ELEVE
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to I_AM_A__DOG_CAT_SPCES_14__ELEVE
    */
   public static function constant(string $string): string {
     $string = static::strict($string);
@@ -584,16 +584,16 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I_AM_A__STRING_WITH_SP@CE¥S_14_AND_😀_UNICODE_ÉLÈVE
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to I_AM_A__DOG_CAT_SP@CE¥S_14_😀_ÉLÈVE
    */
   public static function constantRaw(string $string): string {
     return static::mbStrtoupper(static::snake($string));
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i_am_a__string_with_spces_14_and__unicode_eleve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i_am_a__dog_cat_spces_14__eleve
    */
   public static function phpFunction(string $string): string {
     $string = static::strict($string);
@@ -602,16 +602,16 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i_am_a__dog_cat_sp@ce¥s_14_😀_élève
    */
   public static function phpFunctionRaw(string $string): string {
     return static::snake($string);
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to IAmAStringWithSpces14AndUnicodeEleve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to IAmADogCatSpces14Eleve
    */
   public static function phpNamespace(string $string): string {
     $string = static::strict($string);
@@ -620,32 +620,32 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to IAmADogCatSp@ce¥s14😀Élève
    */
   public static function phpNamespaceRaw(string $string): string {
     return static::pascal($string);
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i_am_a__string_with_spces_14_and__unicode_eleve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i_am_a__dog_cat_spces_14__eleve
    */
   public static function filepath(string $string): string {
     return static::machine(trim($string));
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i_am_a__dog_cat_sp@ce¥s_14_😀_élève
    */
   public static function filepathRaw(string $string): string {
     return static::machineRaw(trim($string));
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to IamAStringWithSpces14AndUnicodeEleve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to IamADogCatSpces14Eleve
    */
   public static function phpClass(string $string): string {
     $string = static::strict($string);
@@ -664,16 +664,16 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to IAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to IAmADogCatSp@ce¥s14😀Élève
    */
   public static function phpClassRaw(string $string): string {
     return static::pascal($string);
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to iAmAStringWithSpces14AndUnicodeEleve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to iAmADogCatSpces14Eleve
    */
   public static function phpMethod(string $string): string {
     $string = static::strict($string);
@@ -682,8 +682,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to iAmAStringWithSp@ce¥s14And😀UnicodeÉlève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to iAmADogCatSp@ce¥s14😀Élève
    */
   public static function phpMethodRaw(string $string): string {
     return static::camel($string);
@@ -695,8 +695,8 @@ class Str2NameUnicode {
    * Returns an empty string when the input does not split into exactly 2
    * parts or when either part sanitises to only '-' and '_'.
    *
-   * @from I am a__string-W/ith sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a__string-w/ith-spces-14-and-unicode-lve
+   * @from I am a__dog/Cat sp@ce¥s 14 😀 élève
+   * @to i-am-a__dog/cat-spces-14-lve
    */
   public static function phpPackage(string $string): string {
     $parts = explode('/', $string);
@@ -716,24 +716,24 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a__string-with-spces-14-and-unicode-lve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i-am-a__dog-cat-spces-14-lve
    */
   public static function phpPackageNamespace(string $string): string {
     return static::phpPackageSegment($string);
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a__string-with-spces-14-and-unicode-lve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i-am-a__dog-cat-spces-14-lve
    */
   public static function phpPackageName(string $string): string {
     return static::phpPackageSegment($string);
   }
 
   /**
-   * @from https://www.I am a__string-With sp@ce¥s 14.and 😀 un/icode élève
-   * @to i-am-a--string-with-spces-14.and--un
+   * @from https://www.Élève a__b sp@ce¥s 😀.io/path
+   * @to eleve-a--b-spces-.io
    */
   public static function domain(string $string): string {
     $string = trim($string);
@@ -755,8 +755,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a-string-with-spces-14-and-unicode-lve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i-am-a-dog-cat-spces-14-lve
    */
   public static function host(string $string): string {
     $string = static::strip(static::mbStrtolower($string), '[^a-z0-9.]', '-');
@@ -765,8 +765,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I-Am-A--String-With-Spces-14-And--Unicode-Eleve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to I-Am-A--Dog-Cat-Spces-14--Eleve
    */
   public static function httpHeader(string $string): string {
     $string = static::strict($string);
@@ -775,24 +775,24 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève
    */
   public static function httpHeaderRaw(string $string): string {
     return static::train($string);
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a__string-with-spces-14-and--unicode-eleve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i-am-a__dog-cat-spces-14--eleve
    */
   public static function cssClass(string $string): string {
     return static::mbStrtolower(static::cssClassFilter(static::transliterate($string), '[^\-0-9A-Z_a-z]'));
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to I-am-a__string-With-spce¥s-14-and--unicode-élève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to I-am-a__dog-Cat-spce¥s-14--élève
    *
    * @see http://www.w3.org/TR/CSS21/syndata.html#characters
    * @see https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Component%21Utility%21Html.php/function/Html%3A%3AcleanCssIdentifier/10
@@ -802,8 +802,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a-string-with-spces-14-and-unicode-eleve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i-am-a-dog-cat-spces-14-eleve
    *
    * @see http://www.w3.org/TR/html4/types.html#type-name
    * @see https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Component%21Utility%21Html.php/function/Html%3A%3AgetId/10
@@ -813,8 +813,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to i-am-a-string-with-spces-14-and-unicode-lve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to i-am-a-dog-cat-spces-14-lve
    *
    * @see http://www.w3.org/TR/html4/types.html#type-name
    * @see https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Component%21Utility%21Html.php/function/Html%3A%3AgetId/10
@@ -827,8 +827,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to iamastringwithspces14andunicodeeleve
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to iamadogcatspces14eleve
    */
   public static function id(string $string): string {
     $string = static::strict($string);
@@ -837,16 +837,16 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to iamastringwithsp@ce¥s14and😀unicodeélève
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to iamadogcatsp@ce¥s14😀élève
    */
   public static function idRaw(string $string): string {
     return static::flat($string);
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to IAMASTRINGWITHSPCES14ANDUNICODEELEVE
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to IAMADOGCATSPCES14ELEVE
    */
   public static function idUpper(string $string): string {
     $string = static::strict($string);
@@ -855,8 +855,8 @@ class Str2NameUnicode {
   }
 
   /**
-   * @from I am a__string-With sp@ce¥s 14 and 😀 unicode élève
-   * @to IAMASTRINGWITHSP@CE¥S14AND😀UNICODEÉLÈVE
+   * @from I am a__dog-Cat sp@ce¥s 14 😀 élève
+   * @to IAMADOGCATSP@CE¥S14😀ÉLÈVE
    */
   public static function idUpperRaw(string $string): string {
     return static::mbStrtoupper(static::flat($string));

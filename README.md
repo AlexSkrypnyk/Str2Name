@@ -65,7 +65,7 @@ echo Str2Name::phpClass('user profile form');  // UserProfileForm
 echo Str2Name::snake2camel('user_profile');    // userProfile
 ```
 
-The tables after this section list every formatter and converter of `Str2Name`, each with an example input and its output.
+The tables after this section list every formatter and converter with an example input and the output of each class.
 
 ### Strict and raw variants
 
@@ -135,98 +135,98 @@ A stripped run that contains a space, `-` or `_` keeps a word boundary, so it be
 
 ## Generic formatters
 
-| Method | Conversion|
-| --- | --- |
-| `lower` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i am a__string-with sp@ce¥s 14 and 😀 unicode élève` |
-| `upper` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I AM A__STRING-WITH SP@CE¥S 14 AND 😀 UNICODE ÉLÈVE` |
-| `snake` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` |
-| `camel` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `pascal` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `kebab` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève` |
-| `train` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` |
-| `flat` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iamastringwithsp@ce¥s14and😀unicodeélève` |
-| `cobol` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE` |
+| Method | Input | `Str2Name` | `Str2NameUnicode` |
+| --- | --- | --- | --- |
+| `lower` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i am a__dog-cat sp@ce¥s 14 😀 élève` | `i am a__dog-cat sp@ce¥s 14 😀 élève` |
+| `upper` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `I AM A__DOG-CAT SP@CE¥S 14 😀 ÉLÈVE` | `I AM A__DOG-CAT SP@CE¥S 14 😀 ÉLÈVE` |
+| `snake` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` |
+| `camel` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `iAmADogCatSp@ce¥s14😀Élève` | `iAmADogCatSp@ce¥s14😀Élève` |
+| `pascal` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `IAmADogCatSp@ce¥s14😀Élève` | `IAmADogCatSp@ce¥s14😀Élève` |
+| `kebab` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` |
+| `train` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` |
+| `flat` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `iamadogcatsp@ce¥s14😀élève` | `iamadogcatsp@ce¥s14😀élève` |
+| `cobol` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` |
 
 ## Converters between generic formats
 
-| Method | Conversion|
-| --- | --- |
-| `snake2camel` | `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` <br/> `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `snake2pascal` | `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` <br/> `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `snake2kebab` | `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` <br/> `i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève` |
-| `snake2train` | `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` <br/> `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` |
-| `snake2flat` | `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` <br/> `iamastringwithsp@ce¥s14and😀unicodeélève` |
-| `snake2cobol` | `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` <br/> `I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE` |
-| `camel2snake` | `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `i_am_a_string_with_sp@ce¥s_14_and😀_unicode_élève` |
-| `camel2pascal` | `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `camel2kebab` | `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `i-am-a-string-with-sp@ce¥s-14-and😀-unicode-élève` |
-| `camel2train` | `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `I-Am-A-String-With-Sp@ce¥s-14-And😀-Unicode-Élève` |
-| `camel2flat` | `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `iamastringwithsp@ce¥s14and😀unicodeélève` |
-| `camel2cobol` | `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `I-AM-A-STRING-WITH-SP@CE¥S-14-AND😀-UNICODE-ÉLÈVE` |
-| `pascal2snake` | `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `i_am_a_string_with_sp@ce¥s_14_and😀_unicode_élève` |
-| `pascal2camel` | `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `pascal2kebab` | `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `i-am-a-string-with-sp@ce¥s-14-and😀-unicode-élève` |
-| `pascal2train` | `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `I-Am-A-String-With-Sp@ce¥s-14-And😀-Unicode-Élève` |
-| `pascal2flat` | `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `iamastringwithsp@ce¥s14and😀unicodeélève` |
-| `pascal2cobol` | `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` <br/> `I-AM-A-STRING-WITH-SP@CE¥S-14-AND😀-UNICODE-ÉLÈVE` |
-| `kebab2snake` | `i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève` <br/> `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` |
-| `kebab2camel` | `i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève` <br/> `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `kebab2pascal` | `i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève` <br/> `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `kebab2train` | `i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève` <br/> `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` |
-| `kebab2flat` | `i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève` <br/> `iamastringwithsp@ce¥s14and😀unicodeélève` |
-| `kebab2cobol` | `i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève` <br/> `I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE` |
-| `train2snake` | `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` <br/> `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` |
-| `train2camel` | `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` <br/> `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `train2pascal` | `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` <br/> `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `train2kebab` | `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` <br/> `i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève` |
-| `train2flat` | `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` <br/> `iamastringwithsp@ce¥s14and😀unicodeélève` |
-| `train2cobol` | `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` <br/> `I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE` |
-| `cobol2snake` | `I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE` <br/> `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` |
-| `cobol2camel` | `I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE` <br/> `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `cobol2pascal` | `I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE` <br/> `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `cobol2kebab` | `I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE` <br/> `i-am-a--string-with-sp@ce¥s-14-and-😀-unicode-élève` |
-| `cobol2train` | `I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE` <br/> `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` |
-| `cobol2flat` | `I-AM-A--STRING-WITH-SP@CE¥S-14-AND-😀-UNICODE-ÉLÈVE` <br/> `iamastringwithsp@ce¥s14and😀unicodeélève` |
+| Method | Input | `Str2Name` | `Str2NameUnicode` |
+| --- | --- | --- | --- |
+| `snake2camel` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `iAmADogCatSp@ce¥s14😀Élève` | `iAmADogCatSp@ce¥s14😀Élève` |
+| `snake2pascal` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `IAmADogCatSp@ce¥s14😀Élève` | `IAmADogCatSp@ce¥s14😀Élève` |
+| `snake2kebab` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` |
+| `snake2train` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` |
+| `snake2flat` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `iamadogcatsp@ce¥s14😀élève` | `iamadogcatsp@ce¥s14😀élève` |
+| `snake2cobol` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` |
+| `camel2snake` | `iAmADogCatSp@ce¥s14😀Élève` | `i_am_a_dog_cat_sp@ce¥s_14😀_élève` | `i_am_a_dog_cat_sp@ce¥s_14😀_élève` |
+| `camel2pascal` | `iAmADogCatSp@ce¥s14😀Élève` | `IAmADogCatSp@ce¥s14😀Élève` | `IAmADogCatSp@ce¥s14😀Élève` |
+| `camel2kebab` | `iAmADogCatSp@ce¥s14😀Élève` | `i-am-a-dog-cat-sp@ce¥s-14😀-élève` | `i-am-a-dog-cat-sp@ce¥s-14😀-élève` |
+| `camel2train` | `iAmADogCatSp@ce¥s14😀Élève` | `I-Am-A-Dog-Cat-Sp@ce¥s-14😀-Élève` | `I-Am-A-Dog-Cat-Sp@ce¥s-14😀-Élève` |
+| `camel2flat` | `iAmADogCatSp@ce¥s14😀Élève` | `iamadogcatsp@ce¥s14😀élève` | `iamadogcatsp@ce¥s14😀élève` |
+| `camel2cobol` | `iAmADogCatSp@ce¥s14😀Élève` | `I-AM-A-DOG-CAT-SP@CE¥S-14😀-ÉLÈVE` | `I-AM-A-DOG-CAT-SP@CE¥S-14😀-ÉLÈVE` |
+| `pascal2snake` | `IAmADogCatSp@ce¥s14😀Élève` | `i_am_a_dog_cat_sp@ce¥s_14😀_élève` | `i_am_a_dog_cat_sp@ce¥s_14😀_élève` |
+| `pascal2camel` | `IAmADogCatSp@ce¥s14😀Élève` | `iAmADogCatSp@ce¥s14😀Élève` | `iAmADogCatSp@ce¥s14😀Élève` |
+| `pascal2kebab` | `IAmADogCatSp@ce¥s14😀Élève` | `i-am-a-dog-cat-sp@ce¥s-14😀-élève` | `i-am-a-dog-cat-sp@ce¥s-14😀-élève` |
+| `pascal2train` | `IAmADogCatSp@ce¥s14😀Élève` | `I-Am-A-Dog-Cat-Sp@ce¥s-14😀-Élève` | `I-Am-A-Dog-Cat-Sp@ce¥s-14😀-Élève` |
+| `pascal2flat` | `IAmADogCatSp@ce¥s14😀Élève` | `iamadogcatsp@ce¥s14😀élève` | `iamadogcatsp@ce¥s14😀élève` |
+| `pascal2cobol` | `IAmADogCatSp@ce¥s14😀Élève` | `I-AM-A-DOG-CAT-SP@CE¥S-14😀-ÉLÈVE` | `I-AM-A-DOG-CAT-SP@CE¥S-14😀-ÉLÈVE` |
+| `kebab2snake` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` |
+| `kebab2camel` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` | `iAmADogCatSp@ce¥s14😀Élève` | `iAmADogCatSp@ce¥s14😀Élève` |
+| `kebab2pascal` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` | `IAmADogCatSp@ce¥s14😀Élève` | `IAmADogCatSp@ce¥s14😀Élève` |
+| `kebab2train` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` |
+| `kebab2flat` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` | `iamadogcatsp@ce¥s14😀élève` | `iamadogcatsp@ce¥s14😀élève` |
+| `kebab2cobol` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` |
+| `train2snake` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` |
+| `train2camel` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `iAmADogCatSp@ce¥s14😀Élève` | `iAmADogCatSp@ce¥s14😀Élève` |
+| `train2pascal` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `IAmADogCatSp@ce¥s14😀Élève` | `IAmADogCatSp@ce¥s14😀Élève` |
+| `train2kebab` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` |
+| `train2flat` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `iamadogcatsp@ce¥s14😀élève` | `iamadogcatsp@ce¥s14😀élève` |
+| `train2cobol` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` |
+| `cobol2snake` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` |
+| `cobol2camel` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` | `iAmADogCatSp@ce¥s14😀Élève` | `iAmADogCatSp@ce¥s14😀Élève` |
+| `cobol2pascal` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` | `IAmADogCatSp@ce¥s14😀Élève` | `IAmADogCatSp@ce¥s14😀Élève` |
+| `cobol2kebab` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` | `i-am-a--dog-cat-sp@ce¥s-14-😀-élève` |
+| `cobol2train` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` |
+| `cobol2flat` | `I-AM-A--DOG-CAT-SP@CE¥S-14-😀-ÉLÈVE` | `iamadogcatsp@ce¥s14😀élève` | `iamadogcatsp@ce¥s14😀élève` |
 
 ## Named formatters
 
-| Method | Conversion|
-| --- | --- |
-| `abbreviation` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `Ia` |
-| `bool` | `yes` <br/> `Yes` |
-| `bool` | `false` <br/> `No` |
-| `constant` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I_AM_A__STRING_WITH_SPCES_14_AND__UNICODE_LVE` |
-| `constantRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I_AM_A__STRING_WITH_SP@CE¥S_14_AND_😀_UNICODE_ÉLÈVE` |
-| `cssClass` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a__string-with-spces-14-and--unicode-lve` |
-| `cssClassRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I-am-a__string-With-spce¥s-14-and--unicode-élève` |
-| `cssId` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a-string-with-spces-14-and-unicode-lve` |
-| `cssIdRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a-string-with-spces-14-and-unicode-lve` |
-| `domain` | `https://www.I am a__string-With sp@ce¥s 14.and 😀 un/icode élève` <br/> `i-am-a--string-with-spces-14.and--un` |
-| `filepath` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_spces_14_and__unicode_lve` |
-| `filepathRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` |
-| `host` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a-string-with-spces-14-and-unicode-lve` |
-| `httpHeader` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I-Am-A--String-With-Spces-14-And--Unicode-Lve` |
-| `httpHeaderRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` |
-| `id` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iamastringwithspces14andunicodelve` |
-| `idRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iamastringwithsp@ce¥s14and😀unicodeélève` |
-| `idUpper` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAMASTRINGWITHSPCES14ANDUNICODELVE` |
-| `idUpperRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAMASTRINGWITHSP@CE¥S14AND😀UNICODEÉLÈVE` |
-| `initials` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iaas` |
-| `label` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I am a string With sp@ce¥s 14 and 😀 unicode élève` |
-| `machine` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_spces_14_and__unicode_lve` |
-| `machineRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` |
-| `phpClass` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IamAStringWithSpces14AndUnicodeLve` |
-| `phpClassRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `phpFunction` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_spces_14_and__unicode_lve` |
-| `phpFunctionRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` |
-| `phpMethod` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iAmAStringWithSpces14AndUnicodeLve` |
-| `phpMethodRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `phpNamespace` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAmAStringWithSpces14AndUnicodeLve` |
-| `phpNamespaceRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `phpPackage` | `I am a__string-W/ith sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a__string-w/ith-spces-14-and-unicode-lve` |
-| `phpPackageName` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a__string-with-spces-14-and-unicode-lve` |
-| `phpPackageNamespace` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a__string-with-spces-14-and-unicode-lve` |
-| `sentence` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I am a string-with sp@ce¥s 14 and 😀 unicode élève` |
+| Method | Input | `Str2Name` | `Str2NameUnicode` |
+| --- | --- | --- | --- |
+| `abbreviation` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `Ia` | `Ia` |
+| `bool` | `yes` | `Yes` | `Yes` |
+| `bool` | `false` | `No` | `No` |
+| `constant` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `I_AM_A__DOG_CAT_SPCES_14__LVE` | `I_AM_A__DOG_CAT_SPCES_14__ELEVE` |
+| `constantRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `I_AM_A__DOG_CAT_SP@CE¥S_14_😀_ÉLÈVE` | `I_AM_A__DOG_CAT_SP@CE¥S_14_😀_ÉLÈVE` |
+| `cssClass` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i-am-a__dog-cat-spces-14--lve` | `i-am-a__dog-cat-spces-14--eleve` |
+| `cssClassRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `I-am-a__dog-Cat-spce¥s-14--élève` | `I-am-a__dog-Cat-spce¥s-14--élève` |
+| `cssId` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i-am-a-dog-cat-spces-14-lve` | `i-am-a-dog-cat-spces-14-eleve` |
+| `cssIdRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i-am-a-dog-cat-spces-14-lve` | `i-am-a-dog-cat-spces-14-lve` |
+| `domain` | `https://www.Élève a__b sp@ce¥s 😀.io/path` | `lve-a--b-spces-.io` | `eleve-a--b-spces-.io` |
+| `filepath` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i_am_a__dog_cat_spces_14__lve` | `i_am_a__dog_cat_spces_14__eleve` |
+| `filepathRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` |
+| `host` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i-am-a-dog-cat-spces-14-lve` | `i-am-a-dog-cat-spces-14-lve` |
+| `httpHeader` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `I-Am-A--Dog-Cat-Spces-14--Lve` | `I-Am-A--Dog-Cat-Spces-14--Eleve` |
+| `httpHeaderRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` | `I-Am-A--Dog-Cat-Sp@ce¥s-14-😀-Élève` |
+| `id` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `iamadogcatspces14lve` | `iamadogcatspces14eleve` |
+| `idRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `iamadogcatsp@ce¥s14😀élève` | `iamadogcatsp@ce¥s14😀élève` |
+| `idUpper` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `IAMADOGCATSPCES14LVE` | `IAMADOGCATSPCES14ELEVE` |
+| `idUpperRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `IAMADOGCATSP@CE¥S14😀ÉLÈVE` | `IAMADOGCATSP@CE¥S14😀ÉLÈVE` |
+| `initials` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `iaad` | `iaad` |
+| `label` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `I am a dog Cat sp@ce¥s 14 😀 élève` | `I am a dog Cat sp@ce¥s 14 😀 élève` |
+| `machine` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i_am_a__dog_cat_spces_14__lve` | `i_am_a__dog_cat_spces_14__eleve` |
+| `machineRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` |
+| `phpClass` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `IamADogCatSpces14Lve` | `IamADogCatSpces14Eleve` |
+| `phpClassRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `IAmADogCatSp@ce¥s14😀Élève` | `IAmADogCatSp@ce¥s14😀Élève` |
+| `phpFunction` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i_am_a__dog_cat_spces_14__lve` | `i_am_a__dog_cat_spces_14__eleve` |
+| `phpFunctionRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` | `i_am_a__dog_cat_sp@ce¥s_14_😀_élève` |
+| `phpMethod` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `iAmADogCatSpces14Lve` | `iAmADogCatSpces14Eleve` |
+| `phpMethodRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `iAmADogCatSp@ce¥s14😀Élève` | `iAmADogCatSp@ce¥s14😀Élève` |
+| `phpNamespace` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `IAmADogCatSpces14Lve` | `IAmADogCatSpces14Eleve` |
+| `phpNamespaceRaw` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `IAmADogCatSp@ce¥s14😀Élève` | `IAmADogCatSp@ce¥s14😀Élève` |
+| `phpPackage` | `I am a__dog/Cat sp@ce¥s 14 😀 élève` | `i-am-a__dog/cat-spces-14-lve` | `i-am-a__dog/cat-spces-14-lve` |
+| `phpPackageName` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i-am-a__dog-cat-spces-14-lve` | `i-am-a__dog-cat-spces-14-lve` |
+| `phpPackageNamespace` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `i-am-a__dog-cat-spces-14-lve` | `i-am-a__dog-cat-spces-14-lve` |
+| `sentence` | `I am a__dog-Cat sp@ce¥s 14 😀 élève` | `I am a dog-cat sp@ce¥s 14 😀 élève` | `I am a dog-cat sp@ce¥s 14 😀 élève` |
 
 ## Contribute
 
