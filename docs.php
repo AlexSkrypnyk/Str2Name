@@ -176,10 +176,11 @@ function merge_tokens(array $base, array $unicode): array {
 }
 
 /**
- * Convert tokens to 1 transposed markdown table per method.
+ * Convert tokens to 1 HTML table per method.
  *
  * Each table has an input row and 1 output row per class, with 1 column per
- * documented @from/@to pair.
+ * documented @from/@to pair. HTML is used because a markdown table needs a
+ * header row, which renders bold.
  *
  * @param array<string, array{method: string, pairs: array<int, array{from: string, to: string, to_unicode: string}>}> $tokens
  *   Array of tokens keyed by method name, each with a 'method' key and a
@@ -194,19 +195,19 @@ function tokens_to_markdown_tables(array $tokens): string {
   foreach ($tokens as $token) {
     $rows = [
       'Input' => array_column($token['pairs'], 'from'),
-      '`Str2Name`' => array_column($token['pairs'], 'to'),
-      '`Str2NameUnicode`' => array_column($token['pairs'], 'to_unicode'),
+      'Str2Name' => array_column($token['pairs'], 'to'),
+      'Str2NameUnicode' => array_column($token['pairs'], 'to_unicode'),
     ];
 
     $markdown .= "\n### `" . $token['method'] . "`\n\n";
+    $markdown .= "<table>\n";
 
     foreach ($rows as $label => $values) {
-      $markdown .= '| ' . $label . ' | `' . implode('` | `', $values) . "` |\n";
-
-      if ($label === 'Input') {
-        $markdown .= '|' . str_repeat(' --- |', count($values) + 1) . "\n";
-      }
+      $cells = array_map(static fn(string $value): string => '<td><code>' . htmlspecialchars($value) . '</code></td>', $values);
+      $markdown .= '<tr><td>' . $label . '</td>' . implode('', $cells) . "</tr>\n";
     }
+
+    $markdown .= "</table>\n";
   }
 
   return $markdown;
