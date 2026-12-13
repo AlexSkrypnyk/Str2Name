@@ -838,6 +838,8 @@ class Str2Name {
   /**
    * Convert a string to an array using a delimiter.
    *
+   * Each item is trimmed, and empty items are dropped.
+   *
    * @param string $string
    *   The string to convert to an array.
    * @param string $delimiter
@@ -849,7 +851,7 @@ class Str2Name {
    */
   public static function fromList(string $string, string $delimiter = ','): array {
     // explode() rejects an empty delimiter, so an empty string means comma.
-    return array_values(array_filter(array_map(trim(...), explode($delimiter !== '' ? $delimiter : ',', $string))));
+    return array_values(array_filter(array_map(trim(...), explode($delimiter !== '' ? $delimiter : ',', $string)), static fn(string $item): bool => $item !== ''));
   }
 
   /**

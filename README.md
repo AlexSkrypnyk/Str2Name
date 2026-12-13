@@ -96,7 +96,7 @@ echo Str2Name::bool('si', 'Yes', 'No', ['si']);  // Yes
 
 ### Lists
 
-`fromList` splits a string into an array and trims each item. Then it drops every item that's empty or `'0'`, so `fromList('x, 0, y')` returns `['x', 'y']`. `toList` joins an array into a string, and its third argument adds a trailing delimiter. Both use a comma by default:
+`fromList` splits a string into an array, trims each item and drops the empty ones. `toList` joins an array into a string, and its third argument adds a trailing delimiter. Both use a comma by default:
 
 ```php
 Str2Name::fromList('a, b,,c');            // ['a', 'b', 'c']

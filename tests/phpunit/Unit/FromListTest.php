@@ -27,6 +27,10 @@ final class FromListTest extends TestCase {
     yield [', ,', []];
     yield ['a,,b,,,c', ['a', 'b', 'c']];
     yield ['ä,ö,ü', ['ä', 'ö', 'ü']];
+    yield ['0,1', ['0', '1']];
+    yield ['x, 0, y', ['x', '0', 'y']];
+    yield [' 0 ', ['0']];
+    yield ['0, ,0', ['0', '0']];
   }
 
   #[DataProvider('dataProviderFromListCustom')]
