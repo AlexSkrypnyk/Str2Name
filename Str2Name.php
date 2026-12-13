@@ -491,7 +491,7 @@ class Str2Name {
       $parts = [$string];
     }
     else {
-      $parts = preg_split('/[' . implode('', array_map(preg_quote(...), $delimiters)) . ']/', $string);
+      $parts = preg_split('/[' . implode('', array_map(static fn(string $delim): string => preg_quote($delim, '/'), $delimiters)) . ']/', $string);
 
       if ($parts === FALSE) {
         // @codeCoverageIgnoreStart
