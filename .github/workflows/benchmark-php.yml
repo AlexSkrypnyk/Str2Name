@@ -98,13 +98,15 @@ jobs:
       - name: Measure the merged revision
         run: .github/scripts/benchmark-compare.sh -- --output csv
 
+      # Anyone can open an issue, so only the owner's issue is trusted.
       - name: Find performance benchmarks issue
         id: find-issue
         run: |
-          ISSUE_NUMBER=$(gh issue list --state open --search "Performance benchmarks" --json number --jq '.[0].number')
+          ISSUE_NUMBER=$(gh issue list --state open --author "${REPOSITORY_OWNER}" --search 'in:title "Performance benchmarks"' --json number,title --jq '[.[] | select(.title | endswith("Performance benchmarks"))][0].number // empty')
           echo "issue-number=${ISSUE_NUMBER}" >> "${GITHUB_OUTPUT}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
 
       - name: Format performance results for issue comment
         run: |
