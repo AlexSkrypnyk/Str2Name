@@ -4,7 +4,7 @@ This file provides guidance to AI agents when working with code in this reposito
 
 ## What this is
 
-A zero-dependency, single-file PHP library (`Str2Name.php`) that converts strings between naming formats (snake, camel, kebab, machine name, CSS class, PHP class, domain and more). Requires PHP >= 8.3. Distributed via Composer (`alexskrypnyk/str2name`) or direct download. Releases also ship a lite build, `Str2NameLite.php`, generated from `Str2Name.php` (see "The lite build" below). Everything lives at the repo root - the PSR-4 namespace `AlexSkrypnyk\Str2Name\` maps to `""`, not a `src/` directory.
+A zero-dependency PHP library that converts strings between naming formats (snake, camel, kebab, machine name, CSS class, PHP class, domain and more), shipped as 2 standalone single-file classes with the same public methods: `Str2Name.php` (base) and `Str2NameUnicode.php` (adds transliteration and emoji removal). Requires PHP >= 8.3. Distributed via Composer (`alexskrypnyk/str2name`) or direct download. Everything lives at the repo root - the PSR-4 namespace `AlexSkrypnyk\Str2Name\` maps to `""`, not a `src/` directory.
 
 ## Commands
 
@@ -16,23 +16,21 @@ A zero-dependency, single-file PHP library (`Str2Name.php`) that converts string
 - `composer lint-fix` - auto-fix: runs `rector` then `phpcbf`.
 - `composer docs` - regenerate the README method tables from source docblocks (see below).
 - `composer docs-lint` - fail if the README is out of date with the docblocks (`php docs.php --fail-on-change`); this is a CI gate.
-- `composer build-lite` - regenerate `Str2NameLite.php` from `Str2Name.php` (`php build-lite.php`).
-- `composer build-lite-lint` - fail if `Str2NameLite.php` is out of date with `Str2Name.php` (`php build-lite.php --fail-on-change`); this is a CI gate.
 - `composer benchmark` - run PHPBench once and report the timings.
 - `composer benchmark-compare -- --base=<dir> --head=<dir>` - measure 2 checkouts back to back and assert the head against the base (used by CI).
 - `composer test-e2e` - run `tests/e2e/no-mbstring.php`, the PHPUnit-free check of the library in whichever `mbstring` mode PHP runs.
 
-CI (`.github/workflows/test-php.yml`) runs `composer lint`, `composer test-coverage`, `composer docs-lint`, and `composer build-lite-lint` across a PHP 8.3 / 8.4 / 8.5 / 8.6 matrix, with both `normal` and `lowest` dependency resolutions. A second job re-runs `tests/e2e/no-mbstring.php` on a PHP build with `mbstring` disabled. Every workflow starts from `permissions: {}` and grants each job only what it needs; give any new job its own `permissions` block. Composer installs in CI run with `--no-scripts`.
+CI (`.github/workflows/test-php.yml`) runs `composer lint`, `composer test-coverage`, and `composer docs-lint` across a PHP 8.3 / 8.4 / 8.5 / 8.6 matrix, with both `normal` and `lowest` dependency resolutions. A second job re-runs `tests/e2e/no-mbstring.php` on a PHP build with `mbstring` disabled. Every workflow starts from `permissions: {}` and grants each job only what it needs; give any new job its own `permissions` block. Composer installs in CI run with `--no-scripts`.
 
 `.github/workflows/audit.yml` runs OpenSSF Scorecard, CodeQL and Semgrep (`p/php`); the results appear under **Security > Code scanning**.
 
 ## Release a version
 
-`RELEASING.md` describes how to release: the maintainer pushes a bare version tag (`1.2.3` or `1.2.3-rc.1`) on `main` or on a maintenance branch such as `1.x`, and `.github/workflows/release-php.yml` attaches `Str2Name.php` and `Str2NameLite.php` with their `.sha256` checksums, GPG signature and `.intoto.jsonl` provenance attestation to the draft release, then publishes it. When asked to release a version, follow it. Update it in the same change as any release workflow.
+`RELEASING.md` describes how to release: the maintainer pushes a bare version tag (`1.2.3` or `1.2.3-rc.1`) on `main` or on a maintenance branch such as `1.x`, and `.github/workflows/release-php.yml` attaches `Str2Name.php` and `Str2NameUnicode.php` with their `.sha256` checksums, GPG signature and `.intoto.jsonl` provenance attestation to the draft release, then publishes it. When asked to release a version, follow it. Update it in the same change as any release workflow.
 
 ## Architecture
 
-`Str2Name` is a single class of stateless `public static` methods. Call them directly: `Str2Name::machine($input)`. Methods fall into 3 groups (mirrored by the README sections and the `docs.php` grouping logic):
+`Str2Name` and `Str2NameUnicode` are classes of `public static` methods. Call them directly: `Str2Name::machine($input)`. The only state is the per-class `replacement()` value (see below). Methods fall into 3 groups (mirrored by the README sections and the `docs.php` grouping logic):
 
 1. **Generic formatters**: `lower`, `upper`, `snake`, `camel`, `pascal`, `kebab`, `train`, `flat`, `cobol`.
 2. **Generic converters**: a full `<from>2<to>` matrix (`snake2camel`, `camel2kebab`, `cobol2pascal`, ...). Most are thin wrappers that delegate to a generic formatter, because the formatters are already input-agnostic.
@@ -40,11 +38,19 @@ CI (`.github/workflows/test-php.yml`) runs `composer lint`, `composer test-cover
 
 ### The `strict` vs `Raw` distinction
 
-Many named formatters come in 2 variants. The plain variant (such as `machine`, `cssClass`, `phpClass`) runs the input through `strict()` first; the `*Raw` variant (such as `machineRaw`, `cssClassRaw`, `phpClassRaw`) skips it, so unicode, emoji and special characters reach the formatter. `cssClassRaw` and `cssIdRaw` still strip the characters their format forbids. `strict()` = `transliterate()` (accented characters to ASCII via the `MB_MAP` table) followed by stripping everything outside `[a-zA-Z0-9_\- ]`.
+Many named formatters come in 2 variants. The plain variant (such as `machine`, `cssClass`, `phpClass`) runs the input through `strict()` first; the `*Raw` variant (such as `machineRaw`, `cssClassRaw`, `phpClassRaw`) skips it, so unicode, emoji and special characters reach the formatter. `cssClassRaw` and `cssIdRaw` still strip the characters their format forbids. `strict()` replaces each run of characters outside `[a-zA-Z0-9_\- ]`; in `Str2NameUnicode` it runs `transliterate()` (accented characters to ASCII via the `MB_MAP` table) first.
+
+### Stripped characters and `replacement()`
+
+Every strip point (`strict()`, `cssClassRaw()`, `cssIdRaw()`, `domain()`, `host()`, `phpPackageSegment()` and `emojiRemove()`) goes through the protected `strip()` helper, which replaces each run of matching characters with the value set by `replacement()` (`''`, `-`, `_` or a space; default `-`). Each call site passes the replacements its output format can contain, and any other value falls back to `-`. The value is a static property per class, so tests that change it must reset it.
+
+### 2 hand-maintained classes
+
+`Str2NameUnicode.php` is `Str2Name.php` plus the `MB_MAP` constant, `transliterate()` and `emojiRemove()`; only `strict()` and `domain()` differ in their bodies. There is no generator and no inheritance by design - apply every other change to both files. `ParityTest` asserts identical public method signatures and identical output for ASCII input (with `mbstring` forced on and off); `CommentsTest`, the `MethodTestCase` subclasses and `BothClassesTestCase` subclasses run against both classes.
 
 ### Internal helper pipeline
 
-Below the public API is a block of `protected static` building blocks that the formatters compose: `mbUcfirst`, `mbLcfirst`, `mbUcwords`, `mbAddSeparatorBeforeUpperCaseChar`, `transliterate` (uses the `MB_MAP` const), `phpPackageSegment`, `emojiRemove` (a very large generated emoji-matching regex - do not hand-edit it), and `strict`. The whole library is deliberately multibyte-safe: use the multibyte-aware helpers (for example `Str2Name::mbStrtolower()`) or `mb_*` functions, never the plain `str*` / `substr` equivalents, when adding or changing code. The `mbstring` extension is optional; the helpers fall back to ASCII behavior when it is absent, and `tests/e2e/no-mbstring.php` guards that path.
+Below the public API is a block of `protected static` building blocks that the formatters compose: `mbUcfirst`, `mbLcfirst`, `mbUcwords`, `mbAddSeparatorBeforeUpperCaseChar`, `phpPackageSegment`, `strip` and `strict`, plus `transliterate` (uses the `MB_MAP` const) and `emojiRemove` (a very large generated emoji-matching regex - do not hand-edit it) in `Str2NameUnicode` only. The whole library is deliberately multibyte-safe: use the multibyte-aware helpers (for example `Str2Name::mbStrtolower()`) or `mb_*` functions, never the plain `str*` / `substr` equivalents, when adding or changing code. The `mbstring` extension is optional; the helpers fall back to ASCII behavior when it is absent, and `tests/e2e/no-mbstring.php` guards that path.
 
 ### Docblock-driven docs AND tests (most important convention)
 
@@ -55,21 +61,15 @@ Each formatter/converter method carries `@from` / `@to` annotations in its docbl
 
 Consequence: if you change a method's behavior, you MUST update its `@from`/`@to` docblock and run `composer docs`, or both `CommentsTest` and `composer docs-lint` will fail. A method may carry multiple `@from`/`@to` pairs (such as `bool`); the count of `@from` and `@to` lines must match.
 
-### The lite build
-
-`Str2NameLite.php` (class `Str2NameLite`) is generated - never edit it by hand. `build-lite.php` copies the `GENERIC FORMATTERS`, `CONVERTERS BETWEEN GENERIC FORMATS` and `MULTIBYTE STRING PROXIES` sections of `Str2Name.php` (found by their `// ===` banners), then follows `static::`/`self::` calls and property references to pull in only the internal helpers and properties those methods need. It aborts if a kept method references a constant (so `MB_MAP` can never leak in) or calls a method `Str2Name` does not declare.
-
-Consequence: after any change to `Str2Name.php`, run `composer build-lite` and commit the regenerated file, or `composer build-lite-lint` will fail. Keep the section banners intact and keep every method's docblock directly above its declaration; the generator relies on both. A new section is not copied unless it is added to the `$sections` list in `build-lite.php`. `LiteTest` pins the exact lite API and asserts every lite method matches its `Str2Name` namesake with `mbstring` forced on and off; `CommentsTest` runs the docblock examples against both classes.
-
 ## Test patterns (`tests/phpunit/Unit/`)
 
 3 distinct styles - pick the one that fits:
 
 - **`CommentsTest`** - the doc-annotation test described above. Covers the documented examples of each method automatically. You rarely edit this; it picks up new methods via reflection.
-- **`MethodTestCase` subclasses** - for extensive input/output cases on a single method. Name the class `<Method>Test` (such as `CssIdRawTest` -> `cssIdRaw`); the base maps class name to method name by reflection and runs a `protected static array $cases` of `[input, expected]` pairs. This also works for `protected` helpers (`MbUcfirstTest`, `MbAddSeparatorBeforeUpperCaseCharTest`, ...).
-- **Plain `TestCase` subclasses** - for methods with optional arguments or edge cases a single `@from`/`@to` can't express (`AbbreviationTest`, `BoolTest`, `FromListTest`, `ToListTest`).
+- **`MethodTestCase` subclasses** - for extensive input/output cases on a single method. Name the class `<Method>Test` (such as `CssIdRawTest` -> `cssIdRaw`); the base maps class name to method name by reflection and runs a `protected static array $cases` of `[input, expected]` pairs against both classes; `protected static array $overrides` (`[class => [input => expected]]`) holds per-class expectations where they differ. This also works for `protected` helpers (`MbUcfirstTest`, `MbAddSeparatorBeforeUpperCaseCharTest`, ...).
+- **`BothClassesTestCase` subclasses** - for methods with optional arguments or edge cases a single `@from`/`@to` can't express (`AbbreviationTest`, `BoolTest`, `FromListTest`, `ToListTest`); `assertBothClasses()` checks 1 expectation against both classes.
 
-PHPUnit is configured with `requireCoverageMetadata="true"`, so every test class needs a coverage attribute or the suite errors: `#[CoversClass(Str2Name::class)]` or `#[CoversMethod(Str2Name::class, '<method>')]` for a test of the library.
+PHPUnit is configured with `requireCoverageMetadata="true"`, so every test class needs a coverage attribute or the suite errors: `#[CoversClass(...)]` or `#[CoversMethod(..., '<method>')]` for each class a test of the library exercises.
 
 `tests/phpunit/Functional/` holds tests that drive the repository's own tooling rather than the library, so they carry `#[CoversNothing]` - attributing them to `Str2Name` would credit coverage to code they never execute. They run under the same `composer test` suite.
 
@@ -82,7 +82,7 @@ PHPBench suites cover the generic formatters, the converters, the named formatte
 ## Coding standards
 
 - `declare(strict_types=1);` is mandatory in every PHP file (enforced by PHPCS `RequireStrictTypes` and Rector).
-- PHPCS ruleset (`phpcs.xml`) = Drupal + DrevOps standards. This implies Drupal conventions: 2-space indentation, uppercase `TRUE`/`FALSE`/`NULL`, snake_case local variables, camelCase method names, and full docblocks. Scanned paths: `Str2Name.php`, `Str2NameLite.php`, `build-lite.php`, `docs.php`, `tests/phpunit`.
+- PHPCS ruleset (`phpcs.xml`) = Drupal + DrevOps standards. This implies Drupal conventions: 2-space indentation, uppercase `TRUE`/`FALSE`/`NULL`, snake_case local variables, camelCase method names, and full docblocks. Scanned paths: `Str2Name.php`, `Str2NameUnicode.php`, `docs.php`, `tests/phpunit`.
 - PHPStan runs at **level 9** (`phpstan.neon`).
 - Rector (`rector.php`) enforces PHP 8.3 + dead-code/code-quality/coding-style/type-declaration/naming sets, with a specific skip list - check it before assuming a refactor rule applies.
 

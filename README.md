@@ -20,7 +20,7 @@
 
 ---
 
-`Str2Name` is a PHP class that converts a string into a naming format, such as a machine name, a CSS class or a PHP class name. It's a single file with no dependencies.
+`Str2Name` is a PHP class that converts a string into a naming format, such as a machine name, a CSS class or a PHP class name. It's a single file with no dependencies. `Str2NameUnicode` has the same methods and also transliterates accented letters, such as `é` to `e`.
 
 ## Features
 
@@ -29,7 +29,8 @@
 - Named formatters for real-world identifiers: machine names, constants, CSS classes and IDs, PHP names, domains and HTTP headers
 - A strict and a raw variant for many named formatters
 - Multibyte-safe, with the `mbstring` extension optional
-- A [lite build](#lite-build) with only the generic formatters and converters, at a third of the size
+- A configurable [replacement](#replacement-for-stripped-characters) for the characters a formatter strips
+- [2 classes](#str2name-or-str2nameunicode) with the same methods: the smaller `Str2Name` and the transliterating `Str2NameUnicode`
 
 ## Installation
 
@@ -39,7 +40,7 @@
 composer require alexskrypnyk/str2name
 ```
 
-To use `Str2Name` without Composer, download `Str2Name.php` from the [releases page](https://github.com/AlexSkrypnyk/str2name/releases). For the [lite build](#lite-build), download `Str2NameLite.php` instead. Each file works on its own. [Verify a PHP release asset](SECURITY.md#verify-a-php-release-asset) shows how to check the download. Load the file with `require_once`, or register its directory for the namespace in your project's `composer.json`:
+To use `Str2Name` without Composer, download `Str2Name.php` from the [releases page](https://github.com/AlexSkrypnyk/str2name/releases). For transliteration, download `Str2NameUnicode.php` instead. Each file works on its own. [Verify a PHP release asset](SECURITY.md#verify-a-php-release-asset) shows how to check the download. Load the file with `require_once`, or register its directory for the namespace in your project's `composer.json`:
 
 ```json
 {
@@ -58,24 +59,25 @@ Call each method statically on `Str2Name`:
 ```php
 use AlexSkrypnyk\Str2Name\Str2Name;
 
-echo Str2Name::machine('Hello World élève');  // hello_world_eleve
+echo Str2Name::machine('Hello World');        // hello_world
 echo Str2Name::cssClass('Hero Banner');        // hero-banner
 echo Str2Name::phpClass('user profile form');  // UserProfileForm
 echo Str2Name::snake2camel('user_profile');    // userProfile
 ```
 
-The tables after this section list every formatter and converter, each with an example input and its output.
+The tables after this section list every formatter and converter of `Str2Name`, each with an example input and its output.
 
 ### Strict and raw variants
 
-Many named formatters come in 2 variants. The strict variant, such as `machine`, transliterates accented characters to ASCII first. Then it removes every character except ASCII letters, digits, `_`, `-` and the space. The `Raw` variant, such as `machineRaw`, skips that step:
+Many named formatters come in 2 variants. The strict variant, such as `machine`, keeps ASCII letters, digits, `_`, `-` and the space. It writes the [replacement](#replacement-for-stripped-characters) in place of every other run of characters. `Str2NameUnicode` transliterates accented letters to ASCII before that step. The `Raw` variant, such as `machineRaw`, skips the step:
 
 ```php
-echo Str2Name::machine('Café menu');     // cafe_menu
-echo Str2Name::machineRaw('Café menu');  // café_menu
+echo Str2Name::machine('Café menu');         // caf__menu
+echo Str2NameUnicode::machine('Café menu');  // cafe_menu
+echo Str2Name::machineRaw('Café menu');      // café_menu
 ```
 
-A `Raw` variant still removes the characters its own format forbids. `cssClassRaw` and `cssIdRaw` both do.
+A `Raw` variant still replaces the characters its own format forbids. `cssClassRaw` and `cssIdRaw` both do.
 
 ### Optional arguments
 
@@ -105,24 +107,31 @@ Str2Name::toList(['a', 'b'], ';', TRUE);  // 'a;b;'
 
 ### Multibyte text
 
-`Str2Name` uses the `mbstring` extension when it's available. Without `mbstring`, case conversion covers ASCII letters only, so `Str2Name::upper('élève')` returns `éLèVE`. The strict variants return the same result with or without `mbstring`, because their input is ASCII before its case changes. Install `mbstring` for full Unicode case conversion.
+Both classes use the `mbstring` extension when it's available. Without `mbstring`, case conversion covers ASCII letters only, so `Str2Name::upper('élève')` returns `éLèVE`. The strict variants return the same result with or without `mbstring`, because their input is ASCII before its case changes. Install `mbstring` for full Unicode case conversion.
 
 The helpers `mbStrtolower`, `mbStrtoupper`, `mbStrlen`, `mbSubstr` and `mbStrSplit` are public, so your own code can use the same `mbstring` detection.
 
-### Lite build
+### Replacement for stripped characters
 
-`Str2NameLite` is a smaller copy of `Str2Name` for code that only converts between the generic formats. It holds the 9 generic formatters, the converters between them and the 5 public `mb*` helpers. Each of those methods returns exactly what its `Str2Name` namesake returns.
-
-The lite build leaves out the named formatters, the list helpers and the transliteration and emoji tables they use. That makes `Str2NameLite.php` about a third of the size of `Str2Name.php`.
+A formatter writes a replacement in place of each run of characters it strips. The replacement is `-` by default. Set it with `replacement()`, which accepts `''`, `-`, `_` or a space. Any other value throws an `InvalidArgumentException`. Call `replacement()` without an argument to read the current value:
 
 ```php
-use AlexSkrypnyk\Str2Name\Str2NameLite;
-
-echo Str2NameLite::snake2camel('user_profile');  // userProfile
-echo Str2NameLite::kebab('Hero Banner');          // hero-banner
+Str2Name::replacement('');
+echo Str2Name::machine('Café menu');  // caf_menu
 ```
 
-Composer installs both classes. To move from the lite build to the full one, replace `Str2NameLite` with `Str2Name`.
+The value applies to every later call on that class in the PHP process. `Str2Name` and `Str2NameUnicode` each keep their own.
+
+A format that can't contain the replacement writes `-` instead:
+
+- With a space: `cssClassRaw`, `cssIdRaw`, `domain`, `host` and the `phpPackage*` formatters
+- With `_`: `domain` and `host`
+
+### Str2Name or Str2NameUnicode
+
+`Str2Name` and `Str2NameUnicode` have the same methods, and they return the same output for ASCII input. `Str2NameUnicode` transliterates accented letters before the strict formatters and `domain` strip characters, so `Café` becomes `cafe` instead of `caf-`. It also matches whole emoji sequences in `domain`.
+
+`Str2Name.php` is about 35 KB and `Str2NameUnicode.php` about 58 KB, because the larger file holds the transliteration table and the emoji pattern. To switch between them, change the class name. Every call stays the same.
 
 ## Generic formatters
 
@@ -186,33 +195,33 @@ Composer installs both classes. To move from the lite build to the full one, rep
 | `abbreviation` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `Ia` |
 | `bool` | `yes` <br/> `Yes` |
 | `bool` | `false` <br/> `No` |
-| `constant` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I_AM_A__STRING_WITH_SPCES_14_AND__UNICODE_ELEVE` |
+| `constant` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I_AM_A__STRING_WITH_SP_CE_S_14_AND___UNICODE__L_VE` |
 | `constantRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I_AM_A__STRING_WITH_SP@CE¥S_14_AND_😀_UNICODE_ÉLÈVE` |
-| `cssClass` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a__string-with-spces-14-and--unicode-eleve` |
-| `cssClassRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I-am-a__string-With-spce¥s-14-and--unicode-élève` |
-| `cssId` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a-string-with-spces-14-and-unicode-eleve` |
-| `cssIdRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a-string-with-spces-14-and-unicode-lve` |
-| `domain` | `https://www.I am a__string-With sp@ce¥s 14.and 😀 un/icode élève` <br/> `i-am-a--string-with-sp-ce--s-14.and--un` |
-| `filepath` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_spces_14_and__unicode_eleve` |
+| `cssClass` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a__string-with-sp-ce-s-14-and---unicode--l-ve` |
+| `cssClassRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I-am-a__string-With-sp-ce¥s-14-and---unicode-élève` |
+| `cssId` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a-string-with-sp-ce-s-14-and-unicode-l-ve` |
+| `cssIdRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a-string-with-sp-ce-s-14-and-unicode-l-ve` |
+| `domain` | `https://www.I am a__string-With sp@ce¥s 14.and 😀 un/icode élève` <br/> `i-am-a--string-with-sp-ce-s-14.and---un` |
+| `filepath` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_sp_ce_s_14_and___unicode__l_ve` |
 | `filepathRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` |
 | `host` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a-string-with-sp-ce-s-14-and-unicode-l-ve` |
-| `httpHeader` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I-Am-A--String-With-Spces-14-And--Unicode-Eleve` |
+| `httpHeader` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I-Am-A--String-With-Sp-Ce-S-14-And---Unicode--L-Ve` |
 | `httpHeaderRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I-Am-A--String-With-Sp@ce¥s-14-And-😀-Unicode-Élève` |
-| `id` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iamastringwithspces14andunicodeeleve` |
+| `id` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iamastringwithspces14andunicodelve` |
 | `idRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iamastringwithsp@ce¥s14and😀unicodeélève` |
-| `idUpper` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAMASTRINGWITHSPCES14ANDUNICODEELEVE` |
+| `idUpper` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAMASTRINGWITHSPCES14ANDUNICODELVE` |
 | `idUpperRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAMASTRINGWITHSP@CE¥S14AND😀UNICODEÉLÈVE` |
 | `initials` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iaas` |
 | `label` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I am a string With sp@ce¥s 14 and 😀 unicode élève` |
-| `machine` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_spces_14_and__unicode_eleve` |
+| `machine` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_sp_ce_s_14_and___unicode__l_ve` |
 | `machineRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` |
-| `phpClass` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IamAStringWithSpces14AndUnicodeEleve` |
+| `phpClass` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IamAStringWithSpCeS14AndUnicodeLve` |
 | `phpClassRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `phpFunction` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_spces_14_and__unicode_eleve` |
+| `phpFunction` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_sp_ce_s_14_and___unicode__l_ve` |
 | `phpFunctionRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i_am_a__string_with_sp@ce¥s_14_and_😀_unicode_élève` |
-| `phpMethod` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iAmAStringWithSpces14AndUnicodeEleve` |
+| `phpMethod` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iAmAStringWithSpCeS14AndUnicodeLVe` |
 | `phpMethodRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `iAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
-| `phpNamespace` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAmAStringWithSpces14AndUnicodeEleve` |
+| `phpNamespace` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAmAStringWithSpCeS14AndUnicodeLVe` |
 | `phpNamespaceRaw` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `IAmAStringWithSp@ce¥s14And😀UnicodeÉlève` |
 | `phpPackage` | `I am a__string-W/ith sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a__string-w/ith-sp-ce-s-14-and-unicode-l-ve` |
 | `phpPackageName` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a__string-with-sp-ce-s-14-and-unicode-l-ve` |

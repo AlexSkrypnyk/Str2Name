@@ -12,7 +12,7 @@ composer install
 
 ## Development workflow
 
-`Str2Name` is a single class of stateless `public static` methods in `Str2Name.php`, with the PSR-4 namespace `AlexSkrypnyk\Str2Name\` mapped to the repository root. `Str2NameLite.php` holds the [lite build](#the-lite-build-is-generated), generated from `Str2Name.php`.
+`Str2Name` and `Str2NameUnicode` are classes of stateless `public static` methods in `Str2Name.php` and `Str2NameUnicode.php`, with the PSR-4 namespace `AlexSkrypnyk\Str2Name\` mapped to the repository root. The only state is the [replacement](README.md#replacement-for-stripped-characters) each class keeps.
 
 Run the checks locally before opening a pull request:
 
@@ -34,24 +34,22 @@ Each formatter and converter carries `@from` / `@to` annotations in its docblock
 
 If you change a method's behavior, update its `@from` / `@to` docblock and run `composer docs`. Otherwise `CommentsTest` and the `composer docs-lint` CI gate will fail.
 
-## The lite build is generated
+## Keep the 2 classes in step
 
-`build-lite.php` writes `Str2NameLite.php` from `Str2Name.php`, so make every change in `Str2Name.php`. The script copies the generic formatter, converter and multibyte proxy sections. Then it adds the helpers and properties those methods call. It stops with an error when 1 of those methods references a constant, because the lite build carries none.
+`Str2NameUnicode.php` is a copy of `Str2Name.php` with 3 additions: the `MB_MAP` table, `transliterate()` and `emojiRemove()`. Only `strict()` and `domain()` call them, and every other method is identical in both files. Make each change in both files.
 
-After you change `Str2Name.php`, regenerate the lite build:
+Tests catch a change made in only 1 file:
 
-```bash
-composer build-lite
-```
-
-The `composer build-lite-lint` CI gate fails when the committed `Str2NameLite.php` is out of date. `tests/phpunit/Unit/LiteTest.php` checks that every lite method returns what its `Str2Name` namesake returns.
+- `ParityTest` fails when the 2 classes differ in their public methods, or when they return different output for ASCII input.
+- `CommentsTest` checks the `@from` / `@to` examples of both classes.
+- Each `MethodTestCase` subclass runs its cases against both classes. When the classes differ for an input, put the expected output of each class in `$overrides`.
 
 ## Tests
 
 Add or update tests under `tests/phpunit/Unit/` for any change:
 
 - Extend a `MethodTestCase` subclass named `<Method>Test` for input/output cases on a single method.
-- Use a plain `TestCase` subclass for methods with optional arguments or edge cases a single `@from` / `@to` can't express.
+- Extend `BothClassesTestCase` for methods with optional arguments or edge cases a single `@from` / `@to` can't express. Its `assertBothClasses()` checks both classes.
 - Coverage metadata is required on every test class: `#[CoversClass(...)]` or `#[CoversMethod(...)]` for a test of the library, `#[CoversNothing]` for a test of the repository's own tooling under `tests/phpunit/Functional/`.
 
 The library is deliberately multibyte-safe: use the multibyte-aware helpers (for example `Str2Name::mbStrtolower()`) or `mb_*` functions, never the plain `str*` / `substr` equivalents, when adding or changing code.
@@ -82,7 +80,7 @@ composer benchmark-compare -- --base=.artifacts/bench/base --head=.artifacts/ben
 
 1. Fork the repository and create a feature branch.
 2. Make your change, keeping the diff focused.
-3. Run `composer test`, `composer lint`, `composer docs-lint` and `composer build-lite-lint`. Fix every failure.
+3. Run `composer test`, `composer lint` and `composer docs-lint`. Fix every failure.
 4. Open a pull request against `main` describing what changed and why. A maintainer merges it after its checks pass: the `Test PHP` and `Benchmark PHP` workflows, the `Security` job of the `Audit` workflow and Codecov.
 
 ## Reporting issues
