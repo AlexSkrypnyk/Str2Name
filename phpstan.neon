@@ -14,6 +14,9 @@ parameters:
   excludePaths:
     - vendor/*
     - node_modules/*
+    # Declares functions in the library namespace that would shadow the global
+    # ones for the whole analysis.
+    - tests/phpunit/Fixtures/*
 
   ignoreErrors:
     -

@@ -7,6 +7,8 @@ namespace AlexSkrypnyk\Str2Name\Tests\Unit;
 use AlexSkrypnyk\Str2Name\Str2Name;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -135,6 +137,79 @@ final class FallbackTest extends TestCase {
     // Fallback of mbAddSeparatorBeforeUpperCaseChar(): the ASCII "A" is
     // separated, but the non-ASCII uppercase is not detected as uppercase.
     $this->assertSame('i_amÉlève', Str2Name::camel2snake('iAmÉlève'));
+  }
+
+  /**
+   * Invalid UTF-8 splits as the native mb_str_split() splits it, in both modes.
+   *
+   * The native extension is the reference, because the mbstring polyfill
+   * returns FALSE for invalid UTF-8. The expected length is the size of the
+   * split, because mb_strlen() counts a truncated sequence differently.
+   */
+  #[DataProvider('dataProviderInvalidUtf8')]
+  #[RequiresPhpExtension('mbstring')]
+  public function testInvalidUtf8(bool $mbstring, string $input): void {
+    $expected = mb_str_split($input);
+    $this->forceMbstring($mbstring);
+
+    $this->assertSame($expected, Str2Name::mbStrSplit($input));
+
+    if (!$mbstring) {
+      $this->assertSame(count($expected), Str2Name::mbStrlen($input));
+    }
+  }
+
+  public static function dataProviderInvalidUtf8(): \Iterator {
+    foreach ([TRUE, FALSE] as $mbstring) {
+      yield [$mbstring, "abcdef\xff"];
+      yield [$mbstring, "\xc3\xa9\xffb"];
+      yield [$mbstring, "\xff\xfe"];
+      yield [$mbstring, "a\xe3\x81b"];
+      yield [$mbstring, "x\xc0\xafy"];
+      yield [$mbstring, "a\xe3"];
+      yield [$mbstring, "\xf0\x9f\x98"];
+    }
+  }
+
+  /**
+   * Invalid UTF-8 never reaches the mb_str_split() of the mbstring polyfill.
+   *
+   * The polyfill returns FALSE for invalid UTF-8.
+   */
+  #[RunInSeparateProcess]
+  #[RequiresPhpExtension('mbstring')]
+  public function testInvalidUtf8WithPolyfill(): void {
+    require_once __DIR__ . '/../Fixtures/mbstring-polyfill.php';
+    $this->forceMbstring(TRUE);
+
+    $this->assertSame(mb_str_split("abcdef\xff"), Str2Name::mbStrSplit("abcdef\xff"));
+    $this->assertSame(['é', 'a'], Str2Name::mbStrSplit('éa'));
+  }
+
+  /**
+   * The native extension splits by the internal encoding, not only UTF-8.
+   */
+  #[RequiresPhpExtension('mbstring')]
+  public function testNativeSplitFollowsInternalEncoding(): void {
+    $this->forceMbstring(TRUE);
+    $encoding = mb_internal_encoding();
+    mb_internal_encoding('ISO-8859-1');
+
+    try {
+      $this->assertSame(["\xe9", 'a', 'b'], Str2Name::mbStrSplit("\xe9ab"));
+    }
+    finally {
+      mb_internal_encoding($encoding);
+    }
+  }
+
+  /**
+   * Invalid UTF-8 input is still capped at the requested length.
+   */
+  public function testAbbreviationCapsInvalidUtf8UnderFallback(): void {
+    $this->forceMbstring(FALSE);
+
+    $this->assertSame('ab', Str2Name::abbreviation("abcdef\xff"));
   }
 
   protected function forceMbstring(?bool $value): void {

@@ -45,6 +45,10 @@ final class AbbreviationTest extends TestCase {
     yield ['word_Word', 2, ['_'], 'wW'];
     yield ['word-Word_proper.Test', 4, ['-', '_', '.'], 'wWpT'];
     yield ['alpha 0 beta', 3, [' '], 'a0b'];
+    yield ['a/b c', 2, ['/'], 'ab'];
+    yield ['vendor/package name', 3, ['/', ' '], 'vpn'];
+    yield ['one]two#three', 3, [']', '#'], 'ott'];
+    yield ['one\\two', 2, ['\\'], 'ot'];
   }
 
   #[DataProvider('dataProviderAbbreviationWithoutDelimiters')]
