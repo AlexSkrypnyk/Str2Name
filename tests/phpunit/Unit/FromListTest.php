@@ -5,16 +5,17 @@ declare(strict_types=1);
 namespace AlexSkrypnyk\Str2Name\Tests\Unit;
 
 use AlexSkrypnyk\Str2Name\Str2Name;
+use AlexSkrypnyk\Str2Name\Str2NameUnicode;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
 #[CoversMethod(Str2Name::class, 'fromList')]
-final class FromListTest extends TestCase {
+#[CoversMethod(Str2NameUnicode::class, 'fromList')]
+final class FromListTest extends BothClassesTestCase {
 
   #[DataProvider('dataProviderFromList')]
   public function testFromList(string $input, array $expected): void {
-    $this->assertSame($expected, Str2Name::fromList($input));
+    $this->assertBothClasses($expected, 'fromList', [$input]);
   }
 
   public static function dataProviderFromList(): \Iterator {
@@ -35,7 +36,7 @@ final class FromListTest extends TestCase {
 
   #[DataProvider('dataProviderFromListCustom')]
   public function testFromListCustom(string $input, string $delimiter, array $expected): void {
-    $this->assertSame($expected, Str2Name::fromList($input, $delimiter));
+    $this->assertBothClasses($expected, 'fromList', [$input, $delimiter]);
   }
 
   public static function dataProviderFromListCustom(): \Iterator {

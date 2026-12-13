@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace AlexSkrypnyk\Str2Name\Tests\Unit;
 
 use AlexSkrypnyk\Str2Name\Str2Name;
-use AlexSkrypnyk\Str2Name\Str2NameLite;
+use AlexSkrypnyk\Str2Name\Str2NameUnicode;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Str2Name::class)]
-#[CoversClass(Str2NameLite::class)]
+#[CoversClass(Str2NameUnicode::class)]
 final class CommentsTest extends TestCase {
 
   /**
@@ -34,7 +34,7 @@ final class CommentsTest extends TestCase {
   public static function dataProviderMethod(): array {
     $cases = [];
 
-    foreach ([Str2Name::class, Str2NameLite::class] as $class) {
+    foreach ([Str2Name::class, Str2NameUnicode::class] as $class) {
       $reflection = new \ReflectionClass($class);
       foreach ($reflection->getMethods(\ReflectionMethod::IS_PUBLIC) as $reflection_method) {
         $method_name = $reflection_method->getName();

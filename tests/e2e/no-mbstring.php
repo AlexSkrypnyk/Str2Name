@@ -8,7 +8,7 @@
  * sebastian/comparator dependencies require it. This dependency-free script
  * verifies the library when the extension is absent.
  *
- * The script requires only Str2Name.php and Str2NameLite.php, never the
+ * The script requires only Str2Name.php and Str2NameUnicode.php, never the
  * Composer autoloader, so the dev-only mbstring polyfill is never loaded.
  * Without the polyfill and the extension, function_exists('mb_strtolower') is
  * FALSE and MB_CASE_* is undefined.
@@ -17,10 +17,10 @@
 declare(strict_types=1);
 
 use AlexSkrypnyk\Str2Name\Str2Name;
-use AlexSkrypnyk\Str2Name\Str2NameLite;
+use AlexSkrypnyk\Str2Name\Str2NameUnicode;
 
 require_once __DIR__ . '/../../Str2Name.php';
-require_once __DIR__ . '/../../Str2NameLite.php';
+require_once __DIR__ . '/../../Str2NameUnicode.php';
 
 $mbstring = function_exists('mb_strtolower');
 $standard = 'I am a__string-With sp@ce¥s 14 and 😀 unicode élève';
@@ -34,20 +34,22 @@ $check = static function (string $label, string $expected, string $actual) use (
 };
 
 // Strict and length-only formatters must be identical with or without
-// mbstring, because strict() transliterates to ASCII before any case folding.
-$check('machine', 'i_am_a__string_with_spces_14_and__unicode_eleve', Str2Name::machine($standard));
-$check('constant', 'I_AM_A__STRING_WITH_SPCES_14_AND__UNICODE_ELEVE', Str2Name::constant($standard));
-$check('phpFunction', 'i_am_a__string_with_spces_14_and__unicode_eleve', Str2Name::phpFunction($standard));
-$check('phpClass', 'IamAStringWithSpces14AndUnicodeEleve', Str2Name::phpClass($standard));
-$check('phpMethod', 'iAmAStringWithSpces14AndUnicodeEleve', Str2Name::phpMethod($standard));
-$check('phpNamespace', 'IAmAStringWithSpces14AndUnicodeEleve', Str2Name::phpNamespace($standard));
-$check('filepath', 'i_am_a__string_with_spces_14_and__unicode_eleve', Str2Name::filepath($standard));
-$check('httpHeader', 'I-Am-A--String-With-Spces-14-And--Unicode-Eleve', Str2Name::httpHeader($standard));
-$check('cssClass', 'i-am-a__string-with-spces-14-and--unicode-eleve', Str2Name::cssClass($standard));
-$check('cssId', 'i-am-a-string-with-spces-14-and-unicode-eleve', Str2Name::cssId($standard));
-$check('id', 'iamastringwithspces14andunicodeeleve', Str2Name::id($standard));
-$check('idUpper', 'IAMASTRINGWITHSPCES14ANDUNICODEELEVE', Str2Name::idUpper($standard));
-$check('initials', 'iaas', Str2Name::initials($standard));
+// mbstring, because strict() reduces the input to ASCII before any case
+// folding.
+$check('machine', 'i_am_a__string_with_sp_ce_s_14_and___unicode_eleve', Str2NameUnicode::machine($standard));
+$check('constant', 'I_AM_A__STRING_WITH_SP_CE_S_14_AND___UNICODE_ELEVE', Str2NameUnicode::constant($standard));
+$check('phpFunction', 'i_am_a__string_with_sp_ce_s_14_and___unicode_eleve', Str2NameUnicode::phpFunction($standard));
+$check('phpClass', 'IamAStringWithSpCeS14AndUnicodeEleve', Str2NameUnicode::phpClass($standard));
+$check('phpMethod', 'iAmAStringWithSpCeS14AndUnicodeEleve', Str2NameUnicode::phpMethod($standard));
+$check('phpNamespace', 'IAmAStringWithSpCeS14AndUnicodeEleve', Str2NameUnicode::phpNamespace($standard));
+$check('filepath', 'i_am_a__string_with_sp_ce_s_14_and___unicode_eleve', Str2NameUnicode::filepath($standard));
+$check('httpHeader', 'I-Am-A--String-With-Sp-Ce-S-14-And---Unicode-Eleve', Str2NameUnicode::httpHeader($standard));
+$check('cssClass', 'i-am-a__string-with-sp-ce-s-14-and---unicode-eleve', Str2NameUnicode::cssClass($standard));
+$check('cssId', 'i-am-a-string-with-sp-ce-s-14-and-unicode-eleve', Str2NameUnicode::cssId($standard));
+$check('id', 'iamastringwithspces14andunicodeeleve', Str2NameUnicode::id($standard));
+$check('idUpper', 'IAMASTRINGWITHSPCES14ANDUNICODEELEVE', Str2NameUnicode::idUpper($standard));
+$check('initials', 'iaas', Str2NameUnicode::initials($standard));
+$check('Str2Name::machine', 'i_am_a__string_with_sp_ce_s_14_and___unicode__l_ve', Str2Name::machine($standard));
 $check('abbreviation', 'Ia', Str2Name::abbreviation($standard));
 $check('abbreviation invalid UTF-8', 'ab', Str2Name::abbreviation("abcdef\xff"));
 $check('mbStrlen invalid UTF-8', '7', (string) Str2Name::mbStrlen("abcdef\xff"));
@@ -67,11 +69,17 @@ else {
   $check('sentence', 'ÉlÈve café', Str2Name::sentence('ÉLÈVE café'));
 }
 
-// Every method of the lite build must match the library in this environment.
-foreach (get_class_methods(Str2NameLite::class) as $method) {
-  foreach ([$standard, 'ÉLÈVE café', 'iAmÉlève', "abcdef\xff"] as $input) {
-    $args = $method === 'mbSubstr' ? [$input, 1, 2] : [$input];
-    $check('Str2NameLite::' . $method . ' ' . $input, var_export(Str2Name::$method(...$args), TRUE), var_export(Str2NameLite::$method(...$args), TRUE));
+// ASCII input must give the same output from both classes in this
+// environment.
+foreach (get_class_methods(Str2Name::class) as $method) {
+  foreach (['I am a__string-With sp@ce$s 14', 'getHTTPResponseCode', 'my vendor/My Package', "abcdef\xff"] as $input) {
+    $args = match ($method) {
+      'mbSubstr' => [$input, 1, 2],
+      'toList' => [[$input]],
+      'replacement' => [],
+      default => [$input],
+    };
+    $check('Str2NameUnicode::' . $method . ' ' . $input, var_export(Str2Name::$method(...$args), TRUE), var_export(Str2NameUnicode::$method(...$args), TRUE));
   }
 }
 
@@ -82,5 +90,5 @@ if ($failures !== []) {
   exit(1);
 }
 
-fwrite(STDOUT, "OK: Str2Name and Str2NameLite behave correctly in this environment.\n");
+fwrite(STDOUT, "OK: Str2Name and Str2NameUnicode behave correctly in this environment.\n");
 exit(0);
