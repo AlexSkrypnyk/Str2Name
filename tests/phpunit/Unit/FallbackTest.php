@@ -174,13 +174,12 @@ final class FallbackTest extends TestCase {
   /**
    * Invalid UTF-8 never reaches the mb_str_split() of the mbstring polyfill.
    *
-   * The polyfill returns FALSE for invalid UTF-8. Namespaced functions shadow
-   * the global ones, so Str2Name sees the polyfill and no extension.
+   * The polyfill returns FALSE for invalid UTF-8.
    */
   #[RunInSeparateProcess]
   #[RequiresPhpExtension('mbstring')]
   public function testInvalidUtf8WithPolyfill(): void {
-    eval('namespace AlexSkrypnyk\Str2Name; function extension_loaded(string $extension): bool { return $extension !== "mbstring"; } function mb_str_split(string $string): array|false { return \Symfony\Polyfill\Mbstring\Mbstring::mb_str_split($string); }');
+    require_once __DIR__ . '/../Fixtures/mbstring-polyfill.php';
     $this->forceMbstring(TRUE);
 
     $this->assertSame(mb_str_split("abcdef\xff"), Str2Name::mbStrSplit("abcdef\xff"));
