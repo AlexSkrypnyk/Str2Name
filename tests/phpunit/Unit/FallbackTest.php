@@ -137,6 +137,42 @@ final class FallbackTest extends TestCase {
     $this->assertSame('i_amÉlève', Str2Name::camel2snake('iAmÉlève'));
   }
 
+  /**
+   * Invalid UTF-8 splits the same way with and without mbstring.
+   *
+   * The expected length is the size of the mb_str_split() result, because
+   * mb_strlen() counts a truncated sequence differently from mb_str_split().
+   */
+  #[DataProvider('dataProviderInvalidUtf8UnderFallback')]
+  public function testInvalidUtf8UnderFallback(string $input): void {
+    $this->forceMbstring(TRUE);
+    $split = Str2Name::mbStrSplit($input);
+
+    $this->forceMbstring(FALSE);
+
+    $this->assertSame($split, Str2Name::mbStrSplit($input));
+    $this->assertSame(count($split), Str2Name::mbStrlen($input));
+  }
+
+  public static function dataProviderInvalidUtf8UnderFallback(): \Iterator {
+    yield ["abcdef\xff"];
+    yield ["\xc3\xa9\xffb"];
+    yield ["\xff\xfe"];
+    yield ["a\xe3\x81b"];
+    yield ["x\xc0\xafy"];
+    yield ["a\xe3"];
+    yield ["\xf0\x9f\x98"];
+  }
+
+  /**
+   * Invalid UTF-8 input is still capped at the requested length.
+   */
+  public function testAbbreviationCapsInvalidUtf8UnderFallback(): void {
+    $this->forceMbstring(FALSE);
+
+    $this->assertSame('ab', Str2Name::abbreviation("abcdef\xff"));
+  }
+
   protected function forceMbstring(?bool $value): void {
     (new \ReflectionProperty(Str2Name::class, 'mbstring'))->setValue(NULL, $value);
   }

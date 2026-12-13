@@ -46,6 +46,8 @@ $check('id', 'iamastringwithspces14andunicodeeleve', Str2Name::id($standard));
 $check('idUpper', 'IAMASTRINGWITHSPCES14ANDUNICODEELEVE', Str2Name::idUpper($standard));
 $check('initials', 'iaas', Str2Name::initials($standard));
 $check('abbreviation', 'Ia', Str2Name::abbreviation($standard));
+$check('abbreviation invalid UTF-8', 'ab', Str2Name::abbreviation("abcdef\xff"));
+$check('mbStrlen invalid UTF-8', '7', (string) Str2Name::mbStrlen("abcdef\xff"));
 
 // Case folding is a deliberate trade-off: full Unicode with mbstring, ASCII
 // without it. Assert the exact output for the detected mode so the fallback

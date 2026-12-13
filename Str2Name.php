@@ -906,22 +906,18 @@ class Str2Name {
    * Multibyte-aware str_split into single characters with a fallback.
    *
    * @return array<int, string>
-   *   The string split into individual characters, or an empty array when
-   *   splitting fails.
+   *   The string split into individual characters.
    */
   public static function mbStrSplit(string $string): array {
     if (static::hasMbstring()) {
       return mb_str_split($string);
     }
 
-    $chars = preg_split('//u', $string, -1, PREG_SPLIT_NO_EMPTY);
+    // Take as many bytes as the lead byte declares and pass any other byte
+    // through alone, as mb_str_split() does, so invalid UTF-8 still splits.
+    preg_match_all('/[\xC2-\xDF].?|[\xE0-\xEF].{0,2}|[\xF0-\xF4].{0,3}|./s', $string, $matches);
 
-    // @codeCoverageIgnoreStart
-    if ($chars === FALSE) {
-      return [];
-    }
-    // @codeCoverageIgnoreEnd
-    return $chars;
+    return $matches[0];
   }
 
   // ===========================================================================
