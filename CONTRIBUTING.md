@@ -29,7 +29,7 @@ composer lint-fix      # Auto-fix via rector and phpcbf.
 
 Each formatter and converter carries `@from` / `@to` annotations in its docblock, giving an example input and its exact expected output. These annotations are the single source of truth for 2 mechanisms:
 
-- `composer docs` regenerates the method tables in `README.md` from them, with 1 output column per class. Give each method the same `@from` values in both classes, or `composer docs` fails.
+- `composer docs` regenerates the method tables in `README.md` from them. Each method gets its own table, with an input row and 1 output row per class. Give each method the same `@from` values in both classes, or `composer docs` fails.
 - `CommentsTest` asserts each method actually produces its documented `@to` output.
 
 If you change a method's behavior, update its `@from` / `@to` docblock and run `composer docs`. Otherwise `CommentsTest` and the `composer docs-lint` CI gate will fail.

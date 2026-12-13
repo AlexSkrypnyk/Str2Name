@@ -135,137 +135,562 @@ A stripped run that contains a space, `-` or `_` keeps a word boundary, so it be
 
 ## Generic formatters
 
-| Method | Input | `Str2Name` | `Str2NameUnicode` |
-| --- | --- | --- | --- |
-| `lower` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i am a__dog-cat s@c¥s 14 😀 été` | `i am a__dog-cat s@c¥s 14 😀 été` |
-| `upper` | `I am a__dog-Cat s@c¥s 14 😀 été` | `I AM A__DOG-CAT S@C¥S 14 😀 ÉTÉ` | `I AM A__DOG-CAT S@C¥S 14 😀 ÉTÉ` |
-| `snake` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
-| `camel` | `I am a__dog-Cat s@c¥s 14 😀 été` | `iAmADogCatS@c¥s14😀Été` | `iAmADogCatS@c¥s14😀Été` |
-| `pascal` | `I am a__dog-Cat s@c¥s 14 😀 été` | `IAmADogCatS@c¥s14😀Été` | `IAmADogCatS@c¥s14😀Été` |
-| `kebab` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i-am-a--dog-cat-s@c¥s-14-😀-été` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
-| `train` | `I am a__dog-Cat s@c¥s 14 😀 été` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
-| `flat` | `I am a__dog-Cat s@c¥s 14 😀 été` | `iamadogcats@c¥s14😀été` | `iamadogcats@c¥s14😀été` |
-| `cobol` | `I am a__dog-Cat s@c¥s 14 😀 été` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+### `lower`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i am a__dog-cat s@c¥s 14 😀 été` |
+| `Str2NameUnicode` | `i am a__dog-cat s@c¥s 14 😀 été` |
+
+### `upper`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `I AM A__DOG-CAT S@C¥S 14 😀 ÉTÉ` |
+| `Str2NameUnicode` | `I AM A__DOG-CAT S@C¥S 14 😀 ÉTÉ` |
+
+### `snake`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| `Str2NameUnicode` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+
+### `camel`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `iAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `iAmADogCatS@c¥s14😀Été` |
+
+### `pascal`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `IAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `IAmADogCatS@c¥s14😀Été` |
+
+### `kebab`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+| `Str2NameUnicode` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+
+### `train`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| `Str2NameUnicode` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+
+### `flat`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `iamadogcats@c¥s14😀été` |
+| `Str2NameUnicode` | `iamadogcats@c¥s14😀été` |
+
+### `cobol`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| `Str2NameUnicode` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
 
 ## Converters between generic formats
 
-### From snake
+### `snake2camel`
 
-Input: `i_am_a__dog_cat_s@c¥s_14_😀_été`
+| Input | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| --- | --- |
+| `Str2Name` | `iAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `iAmADogCatS@c¥s14😀Été` |
 
-| Method | `Str2Name` | `Str2NameUnicode` |
-| --- | --- | --- |
-| `snake2camel` | `iAmADogCatS@c¥s14😀Été` | `iAmADogCatS@c¥s14😀Été` |
-| `snake2pascal` | `IAmADogCatS@c¥s14😀Été` | `IAmADogCatS@c¥s14😀Été` |
-| `snake2kebab` | `i-am-a--dog-cat-s@c¥s-14-😀-été` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
-| `snake2train` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
-| `snake2flat` | `iamadogcats@c¥s14😀été` | `iamadogcats@c¥s14😀été` |
-| `snake2cobol` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+### `snake2pascal`
 
-### From camel
+| Input | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| --- | --- |
+| `Str2Name` | `IAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `IAmADogCatS@c¥s14😀Été` |
 
-Input: `iAmADogCatS@c¥s14😀Été`
+### `snake2kebab`
 
-| Method | `Str2Name` | `Str2NameUnicode` |
-| --- | --- | --- |
-| `camel2snake` | `i_am_a_dog_cat_s@c¥s_14😀_été` | `i_am_a_dog_cat_s@c¥s_14😀_été` |
-| `camel2pascal` | `IAmADogCatS@c¥s14😀Été` | `IAmADogCatS@c¥s14😀Été` |
-| `camel2kebab` | `i-am-a-dog-cat-s@c¥s-14😀-été` | `i-am-a-dog-cat-s@c¥s-14😀-été` |
-| `camel2train` | `I-Am-A-Dog-Cat-S@c¥s-14😀-Été` | `I-Am-A-Dog-Cat-S@c¥s-14😀-Été` |
-| `camel2flat` | `iamadogcats@c¥s14😀été` | `iamadogcats@c¥s14😀été` |
-| `camel2cobol` | `I-AM-A-DOG-CAT-S@C¥S-14😀-ÉTÉ` | `I-AM-A-DOG-CAT-S@C¥S-14😀-ÉTÉ` |
+| Input | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| --- | --- |
+| `Str2Name` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+| `Str2NameUnicode` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
 
-### From pascal
+### `snake2train`
 
-Input: `IAmADogCatS@c¥s14😀Été`
+| Input | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| --- | --- |
+| `Str2Name` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| `Str2NameUnicode` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
 
-| Method | `Str2Name` | `Str2NameUnicode` |
-| --- | --- | --- |
-| `pascal2snake` | `i_am_a_dog_cat_s@c¥s_14😀_été` | `i_am_a_dog_cat_s@c¥s_14😀_été` |
-| `pascal2camel` | `iAmADogCatS@c¥s14😀Été` | `iAmADogCatS@c¥s14😀Été` |
-| `pascal2kebab` | `i-am-a-dog-cat-s@c¥s-14😀-été` | `i-am-a-dog-cat-s@c¥s-14😀-été` |
-| `pascal2train` | `I-Am-A-Dog-Cat-S@c¥s-14😀-Été` | `I-Am-A-Dog-Cat-S@c¥s-14😀-Été` |
-| `pascal2flat` | `iamadogcats@c¥s14😀été` | `iamadogcats@c¥s14😀été` |
-| `pascal2cobol` | `I-AM-A-DOG-CAT-S@C¥S-14😀-ÉTÉ` | `I-AM-A-DOG-CAT-S@C¥S-14😀-ÉTÉ` |
+### `snake2flat`
 
-### From kebab
+| Input | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| --- | --- |
+| `Str2Name` | `iamadogcats@c¥s14😀été` |
+| `Str2NameUnicode` | `iamadogcats@c¥s14😀été` |
 
-Input: `i-am-a--dog-cat-s@c¥s-14-😀-été`
+### `snake2cobol`
 
-| Method | `Str2Name` | `Str2NameUnicode` |
-| --- | --- | --- |
-| `kebab2snake` | `i_am_a__dog_cat_s@c¥s_14_😀_été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
-| `kebab2camel` | `iAmADogCatS@c¥s14😀Été` | `iAmADogCatS@c¥s14😀Été` |
-| `kebab2pascal` | `IAmADogCatS@c¥s14😀Été` | `IAmADogCatS@c¥s14😀Été` |
-| `kebab2train` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
-| `kebab2flat` | `iamadogcats@c¥s14😀été` | `iamadogcats@c¥s14😀été` |
-| `kebab2cobol` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| Input | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| --- | --- |
+| `Str2Name` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| `Str2NameUnicode` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
 
-### From train
+### `camel2snake`
 
-Input: `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été`
+| Input | `iAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `i_am_a_dog_cat_s@c¥s_14😀_été` |
+| `Str2NameUnicode` | `i_am_a_dog_cat_s@c¥s_14😀_été` |
 
-| Method | `Str2Name` | `Str2NameUnicode` |
-| --- | --- | --- |
-| `train2snake` | `i_am_a__dog_cat_s@c¥s_14_😀_été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
-| `train2camel` | `iAmADogCatS@c¥s14😀Été` | `iAmADogCatS@c¥s14😀Été` |
-| `train2pascal` | `IAmADogCatS@c¥s14😀Été` | `IAmADogCatS@c¥s14😀Été` |
-| `train2kebab` | `i-am-a--dog-cat-s@c¥s-14-😀-été` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
-| `train2flat` | `iamadogcats@c¥s14😀été` | `iamadogcats@c¥s14😀été` |
-| `train2cobol` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+### `camel2pascal`
 
-### From cobol
+| Input | `iAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `IAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `IAmADogCatS@c¥s14😀Été` |
 
-Input: `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ`
+### `camel2kebab`
 
-| Method | `Str2Name` | `Str2NameUnicode` |
-| --- | --- | --- |
-| `cobol2snake` | `i_am_a__dog_cat_s@c¥s_14_😀_été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
-| `cobol2camel` | `iAmADogCatS@c¥s14😀Été` | `iAmADogCatS@c¥s14😀Été` |
-| `cobol2pascal` | `IAmADogCatS@c¥s14😀Été` | `IAmADogCatS@c¥s14😀Été` |
-| `cobol2kebab` | `i-am-a--dog-cat-s@c¥s-14-😀-été` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
-| `cobol2train` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
-| `cobol2flat` | `iamadogcats@c¥s14😀été` | `iamadogcats@c¥s14😀été` |
+| Input | `iAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `i-am-a-dog-cat-s@c¥s-14😀-été` |
+| `Str2NameUnicode` | `i-am-a-dog-cat-s@c¥s-14😀-été` |
+
+### `camel2train`
+
+| Input | `iAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `I-Am-A-Dog-Cat-S@c¥s-14😀-Été` |
+| `Str2NameUnicode` | `I-Am-A-Dog-Cat-S@c¥s-14😀-Été` |
+
+### `camel2flat`
+
+| Input | `iAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `iamadogcats@c¥s14😀été` |
+| `Str2NameUnicode` | `iamadogcats@c¥s14😀été` |
+
+### `camel2cobol`
+
+| Input | `iAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `I-AM-A-DOG-CAT-S@C¥S-14😀-ÉTÉ` |
+| `Str2NameUnicode` | `I-AM-A-DOG-CAT-S@C¥S-14😀-ÉTÉ` |
+
+### `pascal2snake`
+
+| Input | `IAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `i_am_a_dog_cat_s@c¥s_14😀_été` |
+| `Str2NameUnicode` | `i_am_a_dog_cat_s@c¥s_14😀_été` |
+
+### `pascal2camel`
+
+| Input | `IAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `iAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `iAmADogCatS@c¥s14😀Été` |
+
+### `pascal2kebab`
+
+| Input | `IAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `i-am-a-dog-cat-s@c¥s-14😀-été` |
+| `Str2NameUnicode` | `i-am-a-dog-cat-s@c¥s-14😀-été` |
+
+### `pascal2train`
+
+| Input | `IAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `I-Am-A-Dog-Cat-S@c¥s-14😀-Été` |
+| `Str2NameUnicode` | `I-Am-A-Dog-Cat-S@c¥s-14😀-Été` |
+
+### `pascal2flat`
+
+| Input | `IAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `iamadogcats@c¥s14😀été` |
+| `Str2NameUnicode` | `iamadogcats@c¥s14😀été` |
+
+### `pascal2cobol`
+
+| Input | `IAmADogCatS@c¥s14😀Été` |
+| --- | --- |
+| `Str2Name` | `I-AM-A-DOG-CAT-S@C¥S-14😀-ÉTÉ` |
+| `Str2NameUnicode` | `I-AM-A-DOG-CAT-S@C¥S-14😀-ÉTÉ` |
+
+### `kebab2snake`
+
+| Input | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+| --- | --- |
+| `Str2Name` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| `Str2NameUnicode` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+
+### `kebab2camel`
+
+| Input | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+| --- | --- |
+| `Str2Name` | `iAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `iAmADogCatS@c¥s14😀Été` |
+
+### `kebab2pascal`
+
+| Input | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+| --- | --- |
+| `Str2Name` | `IAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `IAmADogCatS@c¥s14😀Été` |
+
+### `kebab2train`
+
+| Input | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+| --- | --- |
+| `Str2Name` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| `Str2NameUnicode` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+
+### `kebab2flat`
+
+| Input | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+| --- | --- |
+| `Str2Name` | `iamadogcats@c¥s14😀été` |
+| `Str2NameUnicode` | `iamadogcats@c¥s14😀été` |
+
+### `kebab2cobol`
+
+| Input | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+| --- | --- |
+| `Str2Name` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| `Str2NameUnicode` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+
+### `train2snake`
+
+| Input | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| --- | --- |
+| `Str2Name` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| `Str2NameUnicode` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+
+### `train2camel`
+
+| Input | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| --- | --- |
+| `Str2Name` | `iAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `iAmADogCatS@c¥s14😀Été` |
+
+### `train2pascal`
+
+| Input | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| --- | --- |
+| `Str2Name` | `IAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `IAmADogCatS@c¥s14😀Été` |
+
+### `train2kebab`
+
+| Input | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| --- | --- |
+| `Str2Name` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+| `Str2NameUnicode` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+
+### `train2flat`
+
+| Input | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| --- | --- |
+| `Str2Name` | `iamadogcats@c¥s14😀été` |
+| `Str2NameUnicode` | `iamadogcats@c¥s14😀été` |
+
+### `train2cobol`
+
+| Input | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| --- | --- |
+| `Str2Name` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| `Str2NameUnicode` | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+
+### `cobol2snake`
+
+| Input | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| --- | --- |
+| `Str2Name` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| `Str2NameUnicode` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+
+### `cobol2camel`
+
+| Input | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| --- | --- |
+| `Str2Name` | `iAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `iAmADogCatS@c¥s14😀Été` |
+
+### `cobol2pascal`
+
+| Input | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| --- | --- |
+| `Str2Name` | `IAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `IAmADogCatS@c¥s14😀Été` |
+
+### `cobol2kebab`
+
+| Input | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| --- | --- |
+| `Str2Name` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+| `Str2NameUnicode` | `i-am-a--dog-cat-s@c¥s-14-😀-été` |
+
+### `cobol2train`
+
+| Input | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| --- | --- |
+| `Str2Name` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| `Str2NameUnicode` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+
+### `cobol2flat`
+
+| Input | `I-AM-A--DOG-CAT-S@C¥S-14-😀-ÉTÉ` |
+| --- | --- |
+| `Str2Name` | `iamadogcats@c¥s14😀été` |
+| `Str2NameUnicode` | `iamadogcats@c¥s14😀été` |
 
 ## Named formatters
 
-| Method | Input | `Str2Name` | `Str2NameUnicode` |
-| --- | --- | --- | --- |
-| `abbreviation` | `I am a__dog-Cat s@c¥s 14 😀 été` | `Ia` | `Ia` |
-| `bool` | `yes` | `Yes` | `Yes` |
-| `bool` | `false` | `No` | `No` |
-| `constant` | `I am a__dog-Cat s@c¥s 14 😀 été` | `I_AM_A__DOG_CAT_SCS_14__T` | `I_AM_A__DOG_CAT_SCS_14__ETE` |
-| `constantRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `I_AM_A__DOG_CAT_S@C¥S_14_😀_ÉTÉ` | `I_AM_A__DOG_CAT_S@C¥S_14_😀_ÉTÉ` |
-| `cssClass` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i-am-a__dog-cat-scs-14--t` | `i-am-a__dog-cat-scs-14--ete` |
-| `cssClassRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `I-am-a__dog-Cat-sc¥s-14--été` | `I-am-a__dog-Cat-sc¥s-14--été` |
-| `cssId` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i-am-a-dog-cat-scs-14-t` | `i-am-a-dog-cat-scs-14-ete` |
-| `cssIdRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i-am-a-dog-cat-scs-14-t` | `i-am-a-dog-cat-scs-14-t` |
-| `domain` | `https://www.Été a__b s@c¥s 😀.io/path` | `t-a--b-scs-.io` | `ete-a--b-scs-.io` |
-| `filepath` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i_am_a__dog_cat_scs_14__t` | `i_am_a__dog_cat_scs_14__ete` |
-| `filepathRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
-| `host` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i-am-a-dog-cat-scs-14-t` | `i-am-a-dog-cat-scs-14-t` |
-| `httpHeader` | `I am a__dog-Cat s@c¥s 14 😀 été` | `I-Am-A--Dog-Cat-Scs-14--T` | `I-Am-A--Dog-Cat-Scs-14--Ete` |
-| `httpHeaderRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
-| `id` | `I am a__dog-Cat s@c¥s 14 😀 été` | `iamadogcatscs14t` | `iamadogcatscs14ete` |
-| `idRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `iamadogcats@c¥s14😀été` | `iamadogcats@c¥s14😀été` |
-| `idUpper` | `I am a__dog-Cat s@c¥s 14 😀 été` | `IAMADOGCATSCS14T` | `IAMADOGCATSCS14ETE` |
-| `idUpperRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `IAMADOGCATS@C¥S14😀ÉTÉ` | `IAMADOGCATS@C¥S14😀ÉTÉ` |
-| `initials` | `I am a__dog-Cat s@c¥s 14 😀 été` | `iaad` | `iaad` |
-| `label` | `I am a__dog-Cat s@c¥s 14 😀 été` | `I am a dog Cat s@c¥s 14 😀 été` | `I am a dog Cat s@c¥s 14 😀 été` |
-| `machine` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i_am_a__dog_cat_scs_14__t` | `i_am_a__dog_cat_scs_14__ete` |
-| `machineRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
-| `phpClass` | `I am a__dog-Cat s@c¥s 14 😀 été` | `IamADogCatScs14T` | `IamADogCatScs14Ete` |
-| `phpClassRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `IAmADogCatS@c¥s14😀Été` | `IAmADogCatS@c¥s14😀Été` |
-| `phpFunction` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i_am_a__dog_cat_scs_14__t` | `i_am_a__dog_cat_scs_14__ete` |
-| `phpFunctionRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
-| `phpMethod` | `I am a__dog-Cat s@c¥s 14 😀 été` | `iAmADogCatScs14T` | `iAmADogCatScs14Ete` |
-| `phpMethodRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `iAmADogCatS@c¥s14😀Été` | `iAmADogCatS@c¥s14😀Été` |
-| `phpNamespace` | `I am a__dog-Cat s@c¥s 14 😀 été` | `IAmADogCatScs14T` | `IAmADogCatScs14Ete` |
-| `phpNamespaceRaw` | `I am a__dog-Cat s@c¥s 14 😀 été` | `IAmADogCatS@c¥s14😀Été` | `IAmADogCatS@c¥s14😀Été` |
-| `phpPackage` | `I am a__dog/Cat s@c¥s 14 😀 été` | `i-am-a__dog/cat-scs-14-t` | `i-am-a__dog/cat-scs-14-t` |
-| `phpPackageName` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i-am-a__dog-cat-scs-14-t` | `i-am-a__dog-cat-scs-14-t` |
-| `phpPackageNamespace` | `I am a__dog-Cat s@c¥s 14 😀 été` | `i-am-a__dog-cat-scs-14-t` | `i-am-a__dog-cat-scs-14-t` |
-| `sentence` | `I am a__dog-Cat s@c¥s 14 😀 été` | `I am a dog-cat s@c¥s 14 😀 été` | `I am a dog-cat s@c¥s 14 😀 été` |
+### `abbreviation`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `Ia` |
+| `Str2NameUnicode` | `Ia` |
+
+### `bool`
+
+| Input | `yes` | `false` |
+| --- | --- | --- |
+| `Str2Name` | `Yes` | `No` |
+| `Str2NameUnicode` | `Yes` | `No` |
+
+### `constant`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `I_AM_A__DOG_CAT_SCS_14__T` |
+| `Str2NameUnicode` | `I_AM_A__DOG_CAT_SCS_14__ETE` |
+
+### `constantRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `I_AM_A__DOG_CAT_S@C¥S_14_😀_ÉTÉ` |
+| `Str2NameUnicode` | `I_AM_A__DOG_CAT_S@C¥S_14_😀_ÉTÉ` |
+
+### `cssClass`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i-am-a__dog-cat-scs-14--t` |
+| `Str2NameUnicode` | `i-am-a__dog-cat-scs-14--ete` |
+
+### `cssClassRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `I-am-a__dog-Cat-sc¥s-14--été` |
+| `Str2NameUnicode` | `I-am-a__dog-Cat-sc¥s-14--été` |
+
+### `cssId`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i-am-a-dog-cat-scs-14-t` |
+| `Str2NameUnicode` | `i-am-a-dog-cat-scs-14-ete` |
+
+### `cssIdRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i-am-a-dog-cat-scs-14-t` |
+| `Str2NameUnicode` | `i-am-a-dog-cat-scs-14-t` |
+
+### `domain`
+
+| Input | `https://www.Été a__b s@c¥s 😀.io/path` |
+| --- | --- |
+| `Str2Name` | `t-a--b-scs-.io` |
+| `Str2NameUnicode` | `ete-a--b-scs-.io` |
+
+### `filepath`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i_am_a__dog_cat_scs_14__t` |
+| `Str2NameUnicode` | `i_am_a__dog_cat_scs_14__ete` |
+
+### `filepathRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| `Str2NameUnicode` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+
+### `host`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i-am-a-dog-cat-scs-14-t` |
+| `Str2NameUnicode` | `i-am-a-dog-cat-scs-14-t` |
+
+### `httpHeader`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `I-Am-A--Dog-Cat-Scs-14--T` |
+| `Str2NameUnicode` | `I-Am-A--Dog-Cat-Scs-14--Ete` |
+
+### `httpHeaderRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+| `Str2NameUnicode` | `I-Am-A--Dog-Cat-S@c¥s-14-😀-Été` |
+
+### `id`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `iamadogcatscs14t` |
+| `Str2NameUnicode` | `iamadogcatscs14ete` |
+
+### `idRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `iamadogcats@c¥s14😀été` |
+| `Str2NameUnicode` | `iamadogcats@c¥s14😀été` |
+
+### `idUpper`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `IAMADOGCATSCS14T` |
+| `Str2NameUnicode` | `IAMADOGCATSCS14ETE` |
+
+### `idUpperRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `IAMADOGCATS@C¥S14😀ÉTÉ` |
+| `Str2NameUnicode` | `IAMADOGCATS@C¥S14😀ÉTÉ` |
+
+### `initials`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `iaad` |
+| `Str2NameUnicode` | `iaad` |
+
+### `label`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `I am a dog Cat s@c¥s 14 😀 été` |
+| `Str2NameUnicode` | `I am a dog Cat s@c¥s 14 😀 été` |
+
+### `machine`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i_am_a__dog_cat_scs_14__t` |
+| `Str2NameUnicode` | `i_am_a__dog_cat_scs_14__ete` |
+
+### `machineRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| `Str2NameUnicode` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+
+### `phpClass`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `IamADogCatScs14T` |
+| `Str2NameUnicode` | `IamADogCatScs14Ete` |
+
+### `phpClassRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `IAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `IAmADogCatS@c¥s14😀Été` |
+
+### `phpFunction`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i_am_a__dog_cat_scs_14__t` |
+| `Str2NameUnicode` | `i_am_a__dog_cat_scs_14__ete` |
+
+### `phpFunctionRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+| `Str2NameUnicode` | `i_am_a__dog_cat_s@c¥s_14_😀_été` |
+
+### `phpMethod`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `iAmADogCatScs14T` |
+| `Str2NameUnicode` | `iAmADogCatScs14Ete` |
+
+### `phpMethodRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `iAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `iAmADogCatS@c¥s14😀Été` |
+
+### `phpNamespace`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `IAmADogCatScs14T` |
+| `Str2NameUnicode` | `IAmADogCatScs14Ete` |
+
+### `phpNamespaceRaw`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `IAmADogCatS@c¥s14😀Été` |
+| `Str2NameUnicode` | `IAmADogCatS@c¥s14😀Été` |
+
+### `phpPackage`
+
+| Input | `I am a__dog/Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i-am-a__dog/cat-scs-14-t` |
+| `Str2NameUnicode` | `i-am-a__dog/cat-scs-14-t` |
+
+### `phpPackageName`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i-am-a__dog-cat-scs-14-t` |
+| `Str2NameUnicode` | `i-am-a__dog-cat-scs-14-t` |
+
+### `phpPackageNamespace`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `i-am-a__dog-cat-scs-14-t` |
+| `Str2NameUnicode` | `i-am-a__dog-cat-scs-14-t` |
+
+### `sentence`
+
+| Input | `I am a__dog-Cat s@c¥s 14 😀 été` |
+| --- | --- |
+| `Str2Name` | `I am a dog-cat s@c¥s 14 😀 été` |
+| `Str2NameUnicode` | `I am a dog-cat s@c¥s 14 😀 été` |
 
 ## Contribute
 

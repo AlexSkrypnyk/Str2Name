@@ -56,7 +56,7 @@ Below the public API is a block of `protected static` building blocks that the f
 
 Each formatter/converter method carries `@from` / `@to` annotations in its docblock giving an example input and its exact expected output. These annotations are the **single source of truth** consumed by 2 mechanisms:
 
-- `docs.php` reflects over both classes to regenerate the README tables (`composer docs`), with 1 output column per class. Every method must carry the same `@from` values in both classes, or `docs.php` fails; only the `@to` values differ.
+- `docs.php` reflects over both classes to regenerate the README tables (`composer docs`): 1 table per method, with an input row, 1 output row per class and 1 column per `@from`/`@to` pair. Every method must carry the same `@from` values in both classes, or `docs.php` fails; only the `@to` values differ.
 - `CommentsTest` (1 per suite) reflects over them and asserts each method actually produces its documented `@to` output.
 
 Consequence: if you change a method's behavior, you MUST update its `@from`/`@to` docblock and run `composer docs`, or both `CommentsTest` and `composer docs-lint` will fail. A method may carry multiple `@from`/`@to` pairs (such as `bool`); the count of `@from` and `@to` lines must match.
