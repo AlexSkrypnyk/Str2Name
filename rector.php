@@ -29,9 +29,6 @@ return RectorConfig::configure()
     codeQuality: TRUE,
     codingStyle: TRUE,
     typeDeclarations: TRUE,
-    naming: TRUE,
-    instanceOf: TRUE,
-    earlyReturn: TRUE,
     phpunitCodeQuality: TRUE,
   )
   ->withComposerBased(phpunit: TRUE)

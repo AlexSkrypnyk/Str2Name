@@ -4,13 +4,14 @@
  * @file
  * Standalone extension-less end-to-end check for Str2Name.
  *
- * PHPUnit cannot run without ext-mbstring (its sebastian/exporter and
- * sebastian/comparator dependencies require it), so this dependency-free
- * script verifies the library when the extension is absent. It requires only
- * Str2Name.php, never the Composer autoloader, so the dev-only mbstring
- * polyfill is never loaded. Without the polyfill,
- * function_exists('mb_strtolower') is FALSE and MB_CASE_* is undefined when
- * the extension is disabled.
+ * PHPUnit cannot run without ext-mbstring, because its sebastian/exporter and
+ * sebastian/comparator dependencies require it. This dependency-free script
+ * verifies the library when the extension is absent.
+ *
+ * The script requires only Str2Name.php, never the Composer autoloader, so
+ * the dev-only mbstring polyfill is never loaded. Without the polyfill and the
+ * extension, function_exists('mb_strtolower') is FALSE and MB_CASE_* is
+ * undefined.
  */
 
 declare(strict_types=1);
@@ -49,9 +50,8 @@ $check('abbreviation', 'Ia', Str2Name::abbreviation($standard));
 $check('abbreviation invalid UTF-8', 'ab', Str2Name::abbreviation("abcdef\xff"));
 $check('mbStrlen invalid UTF-8', '7', (string) Str2Name::mbStrlen("abcdef\xff"));
 
-// Case folding is a deliberate trade-off: full Unicode with mbstring, ASCII
-// without it. Assert the exact output for the detected mode so the fallback
-// is verified.
+// Case folding is full Unicode with mbstring and ASCII without it, by design,
+// so the expected output depends on the detected mode.
 if ($mbstring) {
   $check('lower', 'élève', Str2Name::lower('ÉLÈVE'));
   $check('upper', 'ÉLÈVE', Str2Name::upper('élève'));

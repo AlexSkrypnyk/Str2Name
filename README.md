@@ -1,6 +1,5 @@
 <p align="center">
-  <a href="" rel="noopener">
-  <img width=200px height=200px src="https://placehold.jp/000000/ffffff/200x200.png?text=Str2Name&css=%7B%22border-radius%22%3A%22%20100px%22%7D" alt="Str2Name logo"></a>
+  <img width=200px height=200px src="logo.svg" alt="Str2Name logo">
 </p>
 
 <h1 align="center">Convert strings to named formats</h1>
@@ -21,32 +20,27 @@
 
 ---
 
-## Installation and usage
+`Str2Name` is a PHP class that converts a string into a naming format, such as a machine name, a CSS class or a PHP class name. It's a single file with no dependencies.
 
-`Str2Name` is a self-contained class that can be included in any PHP
-project directly or via Composer. It does not have any dependencies.
+## Features
 
-The `mbstring` extension is recommended but not required: `Str2Name`
-uses it when it is available and transparently falls back to
-extension-free implementations when it is not. Without `mbstring`,
-non-ASCII case conversion in the generic formatters and `*Raw` methods
-degrades to ASCII; the strict named formatters (`machine`, `cssClass`,
-`constant`, ...) are unaffected.
+- 9 generic formatters, such as `snake`, `camel` and `kebab`
+- Converters between the generic formats, such as `snake2camel` and `cobol2pascal`
+- Named formatters for real-world identifiers: machine names, constants, CSS classes and IDs, PHP names, domains and HTTP headers
+- A strict and a raw variant for many named formatters
+- Multibyte-safe, with the `mbstring` extension optional
 
-There are two ways to include `Str2Name` in your project:
+## Installation
 
-- [Direct download](#direct-download)
-- [Composer](#composer)
+`Str2Name` needs PHP 8.3 or later. Install it with Composer:
 
-### Direct download
+```bash
+composer require alexskrypnyk/str2name
+```
 
-1. Download the file from
-   the [releases page](https://github.com/AlexSkrypnyk/str2name/releases)
+To use `Str2Name` without Composer, download `Str2Name.php` from the [releases page](https://github.com/AlexSkrypnyk/str2name/releases). [Verify a PHP release asset](SECURITY.md#verify-a-php-release-asset) shows how to check the download. Load the file with `require_once`, or register its directory for the namespace in your project's `composer.json`:
 
-2. Place `Str2Name.php` in a directory and register the namespace against
-   that directory in `composer.json` of your project:
-
-```composer.json
+```json
 {
     "autoload": {
         "psr-4": {
@@ -56,49 +50,63 @@ There are two ways to include `Str2Name` in your project:
 }
 ```
 
-3. Use it in your project:
+## Usage
+
+Call each method statically on `Str2Name`:
 
 ```php
-<?php
-
 use AlexSkrypnyk\Str2Name\Str2Name;
 
-class MyClass {
-
-    public function myMethod() {
-        $string = 'string to convert';
-        // Convert string to machine name.
-        $string = Str2Name::machine($string);
-    }
-
-}
+echo Str2Name::machine('Hello World élève');  // hello_world_eleve
+echo Str2Name::cssClass('Hero Banner');        // hero-banner
+echo Str2Name::phpClass('user profile form');  // UserProfileForm
+echo Str2Name::snake2camel('user_profile');    // userProfile
 ```
 
-### Composer
+The tables after this section list every formatter and converter, each with an example input and its output.
 
-1. Require the package via Composer:
+### Strict and raw variants
 
-```bash
- composer require alexskrypnyk/str2name
-```
-
-2. Use it in your project:
+Many named formatters come in 2 variants. The strict variant, such as `machine`, transliterates accented characters to ASCII first. Then it removes every character except ASCII letters, digits, `_`, `-` and the space. The `Raw` variant, such as `machineRaw`, skips that step:
 
 ```php
-<?php
-
-use AlexSkrypnyk\Str2Name\Str2Name;
-
-class MyClass {
-
-    public function myMethod() {
-        $string = 'string to convert';
-        // Convert string to machine name.
-        $string = Str2Name::machine($string);
-    }
-
-}
+echo Str2Name::machine('Café menu');     // cafe_menu
+echo Str2Name::machineRaw('Café menu');  // café_menu
 ```
+
+A `Raw` variant still removes the characters its own format forbids. `cssClassRaw` and `cssIdRaw` both do.
+
+### Optional arguments
+
+`abbreviation` joins the first letter of each word, up to `$length` letters with a default of `2`. When splitting the input produces exactly 1 part, it returns the first `$length` characters of that part instead. Pass `$delimiters` to split words on characters other than the space:
+
+```php
+echo Str2Name::abbreviation('Hello Big World', 3);         // HBW
+echo Str2Name::abbreviation('hello-big-world', 3, ['-']);  // hbw
+```
+
+`bool` returns `Yes` when the value is in its list of true values, and `No` otherwise. The default list is `'yes'`, `'true'`, `'1'`, `1`, `TRUE`, `'on'`, `'ok'`, `'y'` and `'Y'`. The match is exact, so `'YES'` returns `No`. Pass your own labels and list:
+
+```php
+echo Str2Name::bool('on');                       // Yes
+echo Str2Name::bool(0, 'Enabled', 'Disabled');   // Disabled
+echo Str2Name::bool('si', 'Yes', 'No', ['si']);  // Yes
+```
+
+### Lists
+
+`fromList` splits a string into an array, trims each item and drops the empty ones. `toList` joins an array into a string, and its third argument adds a trailing delimiter. Both use a comma by default:
+
+```php
+Str2Name::fromList('a, b,,c');            // ['a', 'b', 'c']
+Str2Name::toList(['a', 'b'], ';', TRUE);  // 'a;b;'
+```
+
+### Multibyte text
+
+`Str2Name` uses the `mbstring` extension when it's available. Without `mbstring`, case conversion covers ASCII letters only, so `Str2Name::upper('élève')` returns `éLèVE`. The strict variants return the same result with or without `mbstring`, because their input is ASCII before its case changes. Install `mbstring` for full Unicode case conversion.
+
+The helpers `mbStrtolower`, `mbStrtoupper`, `mbStrlen`, `mbSubstr` and `mbStrSplit` are public, so your own code can use the same `mbstring` detection.
 
 ## Generic formatters
 
@@ -195,12 +203,9 @@ class MyClass {
 | `phpPackageNamespace` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `i-am-a__string-with-sp-ce-s-14-and-unicode-l-ve` |
 | `sentence` | `I am a__string-With sp@ce¥s 14 and 😀 unicode élève` <br/> `I am a string-with sp@ce¥s 14 and 😀 unicode élève` |
 
-## Maintenance
+## Contribute
 
-    composer install
-    composer lint
-    composer test
-    composer docs
+[`CONTRIBUTING.md`](CONTRIBUTING.md) lists the commands that install the dependencies and run the linters, tests and benchmarks. [`RELEASING.md`](RELEASING.md) lists the steps to release a version.
 
 ## Security
 

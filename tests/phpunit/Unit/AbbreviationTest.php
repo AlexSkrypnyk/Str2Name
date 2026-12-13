@@ -57,8 +57,8 @@ final class AbbreviationTest extends TestCase {
   }
 
   public static function dataProviderAbbreviationWithoutDelimiters(): \Iterator {
-    // An empty delimiter list - or one that contains only empty strings - means
-    // the string is not split: the whole trimmed value is treated as one word.
+    // An empty delimiter list, or one that holds only empty strings, leaves the
+    // string unsplit, so the whole trimmed value is treated as 1 word.
     yield ['hello', 2, [], 'he'];
     yield ['a b', 2, [], 'a '];
     yield ['one-two-three', 2, [], 'on'];

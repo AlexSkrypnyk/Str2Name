@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 ##
-# Measures PHPBench subjects in one or two checkouts on a single machine.
+# Measures PHPBench subjects in 1 or 2 checkouts on a single machine.
 #
 # With --base, that checkout is measured first and the head checkout is
 # asserted against it: no subject may get slower by more than the threshold.
-# Both measurements run back to back on one host, so the spread between two
-# hosts, which reaches several times the change most subjects are meant to
-# detect, cancels out. Nothing is stored between runs.
+# Both measurements run back to back on 1 host, so the spread between hosts
+# cancels out. That spread reaches several times the change most subjects
+# are meant to detect. Nothing is stored between runs.
 #
 # Without --base, the head checkout is measured on its own and reported.
 #
-# Path length is part of what is measured: a subject that resolves against
-# the working directory pays for every character of it, and a name 20
-# characters longer costs about as much as four extra directory levels. Give
-# the two checkouts names of the same length.
+# Path length is part of what is measured. A subject that resolves against
+# the working directory costs more for every character of it, and a name 20
+# characters longer costs about as much as 4 extra directory levels. Give
+# the 2 checkouts names of the same length.
 #
-# The default threshold sits above the drift measured between two runs of
-# identical code on one host, which reaches about 10% on the shortest
-# subjects. A real regression is an order of magnitude larger.
+# The default threshold sits above the drift measured between 2 runs of
+# identical code on 1 host. That drift reaches about 10% on the shortest
+# subjects, and a real regression is an order of magnitude larger.
 #
 # Usage:
 #   benchmark-compare.sh [--base=DIR] [--head=DIR] [--threshold=PCT] [-- ARGS]
