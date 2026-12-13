@@ -49,9 +49,14 @@ $generic_converters_tokens = array_filter($generic_converters_tokens, static fn(
 
 $markdown .= "\n";
 $markdown .= "## Converters between generic formats\n";
-$markdown .= "\n";
-$markdown .= tokens_to_markdown_table($generic_converters_tokens);
-$markdown .= "\n";
+
+try {
+  $markdown .= converter_tokens_to_markdown_tables($generic_converters_tokens);
+}
+catch (\RuntimeException $exception) {
+  fwrite(STDERR, $exception->getMessage() . "\n");
+  exit(1);
+}
 
 $named_formatters_tokens = array_diff_key($tokens, array_flip($generic_formatters), $generic_converters_tokens);
 ksort($named_formatters_tokens);
@@ -202,6 +207,52 @@ function tokens_to_markdown_table(array $tokens): string {
   }
 
   return trim($markdown);
+}
+
+/**
+ * Convert converter tokens to 1 markdown table per source format.
+ *
+ * Each table states its shared input once above the rows, so the rows carry
+ * only the method and the output of each class.
+ *
+ * @param array<string, array{method: string, pairs: array<int, array{from: string, to: string, to_unicode: string}>}> $tokens
+ *   Converter tokens keyed by '<from>2<to>' method name.
+ *
+ * @return string
+ *   Markdown with a heading, an input line and a table per source format.
+ *
+ * @throws \RuntimeException
+ *   When converters from 1 source format document different inputs.
+ */
+function converter_tokens_to_markdown_tables(array $tokens): string {
+  $groups = [];
+
+  foreach ($tokens as $method_name => $token) {
+    $groups[strstr($method_name, '2', TRUE)][] = $token;
+  }
+
+  $markdown = '';
+
+  foreach ($groups as $format => $group) {
+    $inputs = array_unique(array_merge(...array_map(static fn(array $token): array => array_column($token['pairs'], 'from'), $group)));
+
+    if (count($inputs) !== 1) {
+      throw new \RuntimeException(sprintf('Converters from %s must document the same @from value', $format));
+    }
+
+    $markdown .= "\n### From " . $format . "\n\n";
+    $markdown .= 'Input: `' . reset($inputs) . "`\n\n";
+    $markdown .= "| Method | `Str2Name` | `Str2NameUnicode` |\n";
+    $markdown .= "| --- | --- | --- |\n";
+
+    foreach ($group as $token) {
+      foreach ($token['pairs'] as $pair) {
+        $markdown .= '| `' . $token['method'] . '` | `' . $pair['to'] . '` | `' . $pair['to_unicode'] . "` |\n";
+      }
+    }
+  }
+
+  return $markdown;
 }
 
 /**
