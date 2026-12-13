@@ -1,7 +1,7 @@
 name-template: '$RESOLVED_VERSION'
 tag-template: '$RESOLVED_VERSION'
 change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
-change-title-escapes: '\<*_&[@' # Authors can edit merged PR titles, so '[' blocks links and images and '@' blocks mentions.
+change-title-escapes: '\<*_&[@`' # Authors can edit merged PR titles, so '[' blocks links and images, '@' blocks mentions and '`' stops code spans from skipping the '[' escape.
 version-resolver:
   default: minor
 template: |
