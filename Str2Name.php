@@ -909,7 +909,9 @@ class Str2Name {
    *   The string split into individual characters.
    */
   public static function mbStrSplit(string $string): array {
-    if (static::hasMbstring()) {
+    // The mbstring polyfill returns FALSE for invalid UTF-8, so only valid
+    // input reaches mb_str_split().
+    if (static::hasMbstring() && preg_match('//u', $string) === 1) {
       return mb_str_split($string);
     }
 

@@ -7,6 +7,7 @@ namespace AlexSkrypnyk\Str2Name\Tests\Unit;
 use AlexSkrypnyk\Str2Name\Str2Name;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -138,30 +139,35 @@ final class FallbackTest extends TestCase {
   }
 
   /**
-   * Invalid UTF-8 splits the same way with and without mbstring.
+   * Invalid UTF-8 splits as the native mb_str_split() splits it, in both modes.
    *
-   * The expected length is the size of the mb_str_split() result, because
-   * mb_strlen() counts a truncated sequence differently from mb_str_split().
+   * The native extension is the reference, because the mbstring polyfill
+   * returns FALSE for invalid UTF-8. The expected length is the size of the
+   * split, because mb_strlen() counts a truncated sequence differently.
    */
-  #[DataProvider('dataProviderInvalidUtf8UnderFallback')]
-  public function testInvalidUtf8UnderFallback(string $input): void {
-    $this->forceMbstring(TRUE);
-    $split = Str2Name::mbStrSplit($input);
+  #[DataProvider('dataProviderInvalidUtf8')]
+  #[RequiresPhpExtension('mbstring')]
+  public function testInvalidUtf8(bool $mbstring, string $input): void {
+    $expected = mb_str_split($input);
+    $this->forceMbstring($mbstring);
 
-    $this->forceMbstring(FALSE);
+    $this->assertSame($expected, Str2Name::mbStrSplit($input));
 
-    $this->assertSame($split, Str2Name::mbStrSplit($input));
-    $this->assertSame(count($split), Str2Name::mbStrlen($input));
+    if (!$mbstring) {
+      $this->assertSame(count($expected), Str2Name::mbStrlen($input));
+    }
   }
 
-  public static function dataProviderInvalidUtf8UnderFallback(): \Iterator {
-    yield ["abcdef\xff"];
-    yield ["\xc3\xa9\xffb"];
-    yield ["\xff\xfe"];
-    yield ["a\xe3\x81b"];
-    yield ["x\xc0\xafy"];
-    yield ["a\xe3"];
-    yield ["\xf0\x9f\x98"];
+  public static function dataProviderInvalidUtf8(): \Iterator {
+    foreach ([TRUE, FALSE] as $mbstring) {
+      yield [$mbstring, "abcdef\xff"];
+      yield [$mbstring, "\xc3\xa9\xffb"];
+      yield [$mbstring, "\xff\xfe"];
+      yield [$mbstring, "a\xe3\x81b"];
+      yield [$mbstring, "x\xc0\xafy"];
+      yield [$mbstring, "a\xe3"];
+      yield [$mbstring, "\xf0\x9f\x98"];
+    }
   }
 
   /**
