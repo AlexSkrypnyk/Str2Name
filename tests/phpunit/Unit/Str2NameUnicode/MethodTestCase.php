@@ -11,8 +11,8 @@ use PHPUnit\Framework\TestCase;
 /**
  * Per-method base test class.
  *
- * A subclass named <Method>Test provides $cases for the matching Str2NameUnicode
- * method.
+ * A subclass named <Method>Test provides $cases for the matching
+ * Str2NameUnicode method.
  */
 abstract class MethodTestCase extends TestCase {
 
