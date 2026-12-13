@@ -5,41 +5,58 @@ declare(strict_types=1);
 namespace AlexSkrypnyk\Str2Name\Tests\Unit;
 
 use AlexSkrypnyk\Str2Name\Str2Name;
+use AlexSkrypnyk\Str2Name\Str2NameLite;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Str2Name::class)]
+#[CoversClass(Str2NameLite::class)]
 final class CommentsTest extends TestCase {
 
+  /**
+   * Assert a documented example of a method.
+   *
+   * @param class-string $class
+   *   The class that declares the method.
+   * @param string $method
+   *   The method name.
+   * @param string $input
+   *   The '@from' value.
+   * @param string $expected
+   *   The '@to' value.
+   */
   #[DataProvider('dataProviderMethod')]
-  public function testMethod(string $method, string $input, string $expected): void {
-    $this->assertSame($expected, Str2Name::{$method}($input), sprintf('> %s: %s', $method, $input));
+  public function testMethod(string $class, string $method, string $input, string $expected): void {
+    $this->assertSame($expected, $class::{$method}($input), sprintf('> %s::%s: %s', $class, $method, $input));
   }
 
   public static function dataProviderMethod(): array {
     $cases = [];
 
-    $reflection = new \ReflectionClass(Str2Name::class);
-    foreach ($reflection->getMethods(\ReflectionMethod::IS_PUBLIC) as $reflection_method) {
-      $method_name = $reflection_method->getName();
-      $comment = $reflection_method->getDocComment();
-      if ($comment === FALSE) {
-        throw new \RuntimeException(sprintf('Method %s does not have a comment', $method_name));
+    foreach ([Str2Name::class, Str2NameLite::class] as $class) {
+      $reflection = new \ReflectionClass($class);
+      foreach ($reflection->getMethods(\ReflectionMethod::IS_PUBLIC) as $reflection_method) {
+        $method_name = $reflection_method->getName();
+        $comment = $reflection_method->getDocComment();
+        if ($comment === FALSE) {
+          throw new \RuntimeException(sprintf('Method %s::%s does not have a comment', $class, $method_name));
+        }
+
+        $tokens = self::extractTokens($comment, $method_name);
+
+        if (empty($tokens)) {
+          continue;
+        }
+
+        $method_cases = array_map(static fn(array $token): array => [
+          $class,
+          $method_name,
+          $token['from'],
+          $token['to'],
+        ], $tokens);
+        $cases = array_merge($cases, $method_cases);
       }
-
-      $tokens = self::extractTokens($comment, $method_name);
-
-      if (empty($tokens)) {
-        continue;
-      }
-
-      $method_cases = array_map(static fn(array $token): array => [
-        $method_name,
-        $token['from'],
-        $token['to'],
-      ], $tokens);
-      $cases = array_merge($cases, $method_cases);
     }
 
     return $cases;

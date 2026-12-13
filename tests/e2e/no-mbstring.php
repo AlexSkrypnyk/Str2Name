@@ -8,17 +8,19 @@
  * sebastian/comparator dependencies require it. This dependency-free script
  * verifies the library when the extension is absent.
  *
- * The script requires only Str2Name.php, never the Composer autoloader, so
- * the dev-only mbstring polyfill is never loaded. Without the polyfill and the
- * extension, function_exists('mb_strtolower') is FALSE and MB_CASE_* is
- * undefined.
+ * The script requires only Str2Name.php and Str2NameLite.php, never the
+ * Composer autoloader, so the dev-only mbstring polyfill is never loaded.
+ * Without the polyfill and the extension, function_exists('mb_strtolower') is
+ * FALSE and MB_CASE_* is undefined.
  */
 
 declare(strict_types=1);
 
 use AlexSkrypnyk\Str2Name\Str2Name;
+use AlexSkrypnyk\Str2Name\Str2NameLite;
 
 require_once __DIR__ . '/../../Str2Name.php';
+require_once __DIR__ . '/../../Str2NameLite.php';
 
 $mbstring = function_exists('mb_strtolower');
 $standard = 'I am a__string-With sp@ce¥s 14 and 😀 unicode élève';
@@ -65,6 +67,14 @@ else {
   $check('sentence', 'ÉlÈve café', Str2Name::sentence('ÉLÈVE café'));
 }
 
+// Every method of the lite build must match the library in this environment.
+foreach (get_class_methods(Str2NameLite::class) as $method) {
+  foreach ([$standard, 'ÉLÈVE café', 'iAmÉlève', "abcdef\xff"] as $input) {
+    $args = $method === 'mbSubstr' ? [$input, 1, 2] : [$input];
+    $check('Str2NameLite::' . $method . ' ' . $input, var_export(Str2Name::$method(...$args), TRUE), var_export(Str2NameLite::$method(...$args), TRUE));
+  }
+}
+
 fwrite(STDOUT, 'mbstring extension: ' . ($mbstring ? 'present' : 'absent') . "\n");
 
 if ($failures !== []) {
@@ -72,5 +82,5 @@ if ($failures !== []) {
   exit(1);
 }
 
-fwrite(STDOUT, "OK: Str2Name behaves correctly in this environment.\n");
+fwrite(STDOUT, "OK: Str2Name and Str2NameLite behave correctly in this environment.\n");
 exit(0);
