@@ -79,6 +79,10 @@ jobs:
         run: composer docs-lint
         continue-on-error: ${{ vars.CI_DOCS_IGNORE_FAILURE == '1' }}
 
+      - name: Check lite build up-to-date
+        if: matrix.php-versions == '8.4' && matrix.deps == 'normal' && matrix.os == 'ubuntu-latest'
+        run: composer build-lite-lint
+
       - name: Run tests
         run: composer test-coverage
         continue-on-error: ${{ vars.CI_TEST_IGNORE_FAILURE == '1' }}

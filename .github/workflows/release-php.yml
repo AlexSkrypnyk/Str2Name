@@ -40,7 +40,7 @@ jobs:
       - name: Collect release assets
         run: |
           mkdir -p .release
-          cp Str2Name.php .release/
+          cp Str2Name.php Str2NameLite.php .release/
 
       - name: Generate checksums
         working-directory: .release
