@@ -29,6 +29,7 @@
 - Named formatters for real-world identifiers: machine names, constants, CSS classes and IDs, PHP names, domains and HTTP headers
 - A strict and a raw variant for many named formatters
 - Multibyte-safe, with the `mbstring` extension optional
+- A [lite build](#lite-build) with only the generic formatters and converters, at a third of the size
 
 ## Installation
 
@@ -38,7 +39,7 @@
 composer require alexskrypnyk/str2name
 ```
 
-To use `Str2Name` without Composer, download `Str2Name.php` from the [releases page](https://github.com/AlexSkrypnyk/str2name/releases). [Verify a PHP release asset](SECURITY.md#verify-a-php-release-asset) shows how to check the download. Load the file with `require_once`, or register its directory for the namespace in your project's `composer.json`:
+To use `Str2Name` without Composer, download `Str2Name.php` from the [releases page](https://github.com/AlexSkrypnyk/str2name/releases). For the [lite build](#lite-build), download `Str2NameLite.php` instead. Each file works on its own. [Verify a PHP release asset](SECURITY.md#verify-a-php-release-asset) shows how to check the download. Load the file with `require_once`, or register its directory for the namespace in your project's `composer.json`:
 
 ```json
 {
@@ -107,6 +108,21 @@ Str2Name::toList(['a', 'b'], ';', TRUE);  // 'a;b;'
 `Str2Name` uses the `mbstring` extension when it's available. Without `mbstring`, case conversion covers ASCII letters only, so `Str2Name::upper('élève')` returns `éLèVE`. The strict variants return the same result with or without `mbstring`, because their input is ASCII before its case changes. Install `mbstring` for full Unicode case conversion.
 
 The helpers `mbStrtolower`, `mbStrtoupper`, `mbStrlen`, `mbSubstr` and `mbStrSplit` are public, so your own code can use the same `mbstring` detection.
+
+### Lite build
+
+`Str2NameLite` is a smaller copy of `Str2Name` for code that only converts between the generic formats. It holds the 9 generic formatters, the converters between them and the 5 public `mb*` helpers. Each of those methods returns exactly what its `Str2Name` namesake returns.
+
+The lite build leaves out the named formatters, the list helpers and the transliteration and emoji tables they use. That makes `Str2NameLite.php` about a third of the size of `Str2Name.php`.
+
+```php
+use AlexSkrypnyk\Str2Name\Str2NameLite;
+
+echo Str2NameLite::snake2camel('user_profile');  // userProfile
+echo Str2NameLite::kebab('Hero Banner');          // hero-banner
+```
+
+Composer installs both classes. To move from the lite build to the full one, replace `Str2NameLite` with `Str2Name`.
 
 ## Generic formatters
 

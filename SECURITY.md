@@ -50,7 +50,7 @@ keys.openpgp.org publishes an address on a key only after the address owner conf
 
 ## Verify a PHP release asset
 
-Each release carries a SHA-256 checksum file, its signature and a build provenance attestation for the PHP asset. The attestation shows that this repository's release workflow built the asset. To verify a downloaded asset:
+Each release carries a SHA-256 checksum file, its signature and a build provenance attestation for its 2 PHP assets, `Str2Name.php` and `Str2NameLite.php`. The attestation shows that this repository's release workflow built the asset. To verify a downloaded asset:
 
 1. From the release page, download the asset and `Str2Name-php-TAG.sha256`.
 2. Check the checksum:

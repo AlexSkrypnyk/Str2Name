@@ -12,7 +12,7 @@ composer install
 
 ## Development workflow
 
-`Str2Name` is a single class of stateless `public static` methods in `Str2Name.php`, with the PSR-4 namespace `AlexSkrypnyk\Str2Name\` mapped to the repository root.
+`Str2Name` is a single class of stateless `public static` methods in `Str2Name.php`, with the PSR-4 namespace `AlexSkrypnyk\Str2Name\` mapped to the repository root. `Str2NameLite.php` holds the [lite build](#the-lite-build-is-generated), generated from `Str2Name.php`.
 
 Run the checks locally before opening a pull request:
 
@@ -33,6 +33,18 @@ Each formatter and converter carries `@from` / `@to` annotations in its docblock
 - `tests/phpunit/Unit/CommentsTest.php` asserts each method actually produces its documented `@to` output.
 
 If you change a method's behavior, update its `@from` / `@to` docblock and run `composer docs`. Otherwise `CommentsTest` and the `composer docs-lint` CI gate will fail.
+
+## The lite build is generated
+
+`build-lite.php` writes `Str2NameLite.php` from `Str2Name.php`, so make every change in `Str2Name.php`. The script copies the generic formatter, converter and multibyte proxy sections. Then it adds the helpers and properties those methods call. It stops with an error when 1 of those methods references a constant, because the lite build carries none.
+
+After you change `Str2Name.php`, regenerate the lite build:
+
+```bash
+composer build-lite
+```
+
+The `composer build-lite-lint` CI gate fails when the committed `Str2NameLite.php` is out of date. `tests/phpunit/Unit/LiteTest.php` checks that every lite method returns what its `Str2Name` namesake returns.
 
 ## Tests
 
@@ -70,7 +82,7 @@ composer benchmark-compare -- --base=.artifacts/bench/base --head=.artifacts/ben
 
 1. Fork the repository and create a feature branch.
 2. Make your change, keeping the diff focused.
-3. Run `composer test`, `composer lint` and `composer docs-lint`. Fix every failure.
+3. Run `composer test`, `composer lint`, `composer docs-lint` and `composer build-lite-lint`. Fix every failure.
 4. Open a pull request against `main` describing what changed and why. A maintainer merges it after its checks pass: the `Test PHP` and `Benchmark PHP` workflows, the `Security` job of the `Audit` workflow and Codecov.
 
 ## Reporting issues
