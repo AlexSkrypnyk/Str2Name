@@ -26,7 +26,7 @@ CI (`.github/workflows/test-php.yml`) runs `composer lint`, `composer test-cover
 
 ## Release a version
 
-`RELEASING.md` describes how to release: the maintainer pushes a bare version tag (`1.2.3` or `1.2.3-rc.1`) on `main`, and `.github/workflows/release-php.yml` attaches `Str2Name.php` with its `.sha256` checksum, GPG signature and `.intoto.jsonl` provenance attestation to the draft release, then publishes it. When asked to release a version, follow it. Update it in the same change as any release workflow.
+`RELEASING.md` describes how to release: the maintainer pushes a bare version tag (`1.2.3` or `1.2.3-rc.1`) on `main` or on a maintenance branch such as `1.x`, and `.github/workflows/release-php.yml` attaches `Str2Name.php` with its `.sha256` checksum, GPG signature and `.intoto.jsonl` provenance attestation to the draft release, then publishes it. When asked to release a version, follow it. Update it in the same change as any release workflow.
 
 ## Architecture
 
