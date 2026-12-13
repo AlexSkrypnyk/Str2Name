@@ -6,7 +6,7 @@ To change how this project releases, follow [Change the release process](#change
 
 ## What a release publishes
 
-A version tag is 3 numbers with an optional suffix, such as `1.2.3` or `1.2.3-rc.1`, with no `v`. A version tag starts the release workflows. Each workflow that publishes to the release or to a registry checks the tag before it builds anything. It stops when the tag doesn't match the version format or the tagged commit isn't on `main`.
+A version tag is 3 numbers with an optional suffix, such as `1.2.3` or `1.2.3-rc.1`, with no `v`. A version tag starts the release workflows. Each workflow that publishes to the release or to a registry checks the tag before it builds anything. It stops when the tag doesn't match the version format or the tagged commit isn't on `main` or a maintenance branch named after a major version, such as `1.x`.
 
 The `Draft release notes` workflow keeps a draft release, with notes for every pull request merged into `main`.
 
@@ -105,7 +105,7 @@ Release Drafter writes the notes from the titles and labels of the merged pull r
 
 Before the first release, set up [release signing](#release-signing). To release a version:
 
-1. On an up-to-date `main`, tag the commit and push the tag:
+1. Tag the commit on an up-to-date `main` and push the tag. For a fix to an earlier major version, tag the commit on that version's maintenance branch, such as `1.x`:
 
    ```bash
    git tag 1.2.3
