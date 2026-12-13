@@ -2,20 +2,19 @@
 
 declare(strict_types=1);
 
-namespace AlexSkrypnyk\Str2Name\Tests\Unit;
+namespace AlexSkrypnyk\Str2Name\Tests\Unit\Str2Name;
 
 use AlexSkrypnyk\Str2Name\Str2Name;
-use AlexSkrypnyk\Str2Name\Str2NameUnicode;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 
 #[CoversMethod(Str2Name::class, 'bool')]
-#[CoversMethod(Str2NameUnicode::class, 'bool')]
-final class BoolTest extends BothClassesTestCase {
+final class BoolTest extends TestCase {
 
   #[DataProvider('dataProviderBoolDefault')]
   public function testBoolDefault(string|bool|int $input, string $expected): void {
-    $this->assertBothClasses($expected, 'bool', [$input]);
+    $this->assertSame($expected, Str2Name::bool($input));
   }
 
   public static function dataProviderBoolDefault(): \Iterator {
@@ -35,7 +34,7 @@ final class BoolTest extends BothClassesTestCase {
 
   #[DataProvider('dataProviderBoolCustom')]
   public function testBoolCustom(string|bool|int $input, string $true, string $false, string $expected): void {
-    $this->assertBothClasses($expected, 'bool', [$input, $true, $false]);
+    $this->assertSame($expected, Str2Name::bool($input, $true, $false));
   }
 
   public static function dataProviderBoolCustom(): \Iterator {

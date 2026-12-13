@@ -30,7 +30,7 @@ composer lint-fix      # Auto-fix via rector and phpcbf.
 Each formatter and converter carries `@from` / `@to` annotations in its docblock, giving an example input and its exact expected output. These annotations are the single source of truth for 2 mechanisms:
 
 - `composer docs` regenerates the method tables in `README.md` from them.
-- `tests/phpunit/Unit/CommentsTest.php` asserts each method actually produces its documented `@to` output.
+- `CommentsTest` asserts each method actually produces its documented `@to` output.
 
 If you change a method's behavior, update its `@from` / `@to` docblock and run `composer docs`. Otherwise `CommentsTest` and the `composer docs-lint` CI gate will fail.
 
@@ -38,18 +38,14 @@ If you change a method's behavior, update its `@from` / `@to` docblock and run `
 
 `Str2NameUnicode.php` is a copy of `Str2Name.php` with 3 additions: the `MB_MAP` table, `transliterate()` and `emojiRemove()`. Only `strict()`, `domain()`, `cssClass()` and `cssId()` call them, and every other method is identical in both files. Make each change in both files.
 
-Tests catch a change made in only 1 file:
-
-- `ParityTest` fails when the 2 classes differ in their public methods, or when they return different output for ASCII input.
-- `CommentsTest` checks the `@from` / `@to` examples of both classes.
-- Each `MethodTestCase` subclass runs its cases against both classes. When the classes differ for an input, put the expected output of each class in `$overrides`.
+Each class has its own test suite: `tests/phpunit/Unit/Str2Name/` and `tests/phpunit/Unit/Str2NameUnicode/`. The 2 suites hold the same test files with each class's own expected output. Update both when you change both classes.
 
 ## Tests
 
-Add or update tests under `tests/phpunit/Unit/` for any change:
+Add or update tests in the suite of each class you change:
 
 - Extend a `MethodTestCase` subclass named `<Method>Test` for input/output cases on a single method.
-- Extend `BothClassesTestCase` for methods with optional arguments or edge cases a single `@from` / `@to` can't express. Its `assertBothClasses()` checks both classes.
+- Use a plain `TestCase` subclass for methods with optional arguments or edge cases a single `@from` / `@to` can't express.
 - Coverage metadata is required on every test class: `#[CoversClass(...)]` or `#[CoversMethod(...)]` for a test of the library, `#[CoversNothing]` for a test of the repository's own tooling under `tests/phpunit/Functional/`.
 
 The library is deliberately multibyte-safe: use the multibyte-aware helpers (for example `Str2Name::mbStrtolower()`) or `mb_*` functions, never the plain `str*` / `substr` equivalents, when adding or changing code.

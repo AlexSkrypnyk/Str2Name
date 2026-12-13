@@ -11,7 +11,7 @@ A zero-dependency PHP library that converts strings between naming formats (snak
 - `composer install` - install dev dependencies. The library commits no `composer.lock`. Needs Composer 2.11 or later, because `config.policy.cooldown` withholds package versions released in the last 7 days.
 - `composer test` - run PHPUnit without coverage (fast; use this while iterating).
 - `composer test-coverage` - run PHPUnit with coverage (writes `.logs/`; requires the `pcov` or `xdebug` extension).
-- `composer test -- --filter CssIdRawTest` - run a single test class (args after `--` pass through to PHPUnit). Also works with a method name or a path: `composer test -- tests/phpunit/Unit/BoolTest.php`.
+- `composer test -- --filter CssIdRawTest` - run a single test class (args after `--` pass through to PHPUnit). Also works with a method name or a path: `composer test -- tests/phpunit/Unit/Str2Name/BoolTest.php`.
 - `composer lint` - run `phpcs`, then `phpstan`, then `rector --dry-run`. All 3 must pass.
 - `composer lint-fix` - auto-fix: runs `rector` then `phpcbf`.
 - `composer docs` - regenerate the README method tables from source docblocks (see below).
@@ -46,7 +46,7 @@ Every strip point (`strict()`, `cssClassFilter()`, `cssIdRaw()`, `domain()`, `ho
 
 ### 2 hand-maintained classes
 
-`Str2NameUnicode.php` is `Str2Name.php` plus the `MB_MAP` constant, `transliterate()` and `emojiRemove()`; only `strict()`, `domain()`, `cssClass()` and `cssId()` differ in their bodies, each by a `transliterate()` call (and the `emojiRemove()` call in `domain()`). There is no generator and no inheritance by design - apply every other change to both files. `ParityTest` asserts identical public method signatures and identical output for ASCII input (with `mbstring` forced on and off); `CommentsTest`, the `MethodTestCase` subclasses and `BothClassesTestCase` subclasses run against both classes.
+`Str2NameUnicode.php` is `Str2Name.php` plus the `MB_MAP` constant, `transliterate()` and `emojiRemove()`; only `strict()`, `domain()`, `cssClass()` and `cssId()` differ in their bodies, each by a `transliterate()` call (and the `emojiRemove()` call in `domain()`). There is no generator and no inheritance by design - apply every other change to both files. The tests are just as separate: `tests/phpunit/Unit/Str2Name/` and `tests/phpunit/Unit/Str2NameUnicode/` are 2 independent suites with the same test files, each asserting its own class's expected output. Never add helpers or parity tests that assert across both classes.
 
 ### Internal helper pipeline
 
@@ -57,17 +57,17 @@ Below the public API is a block of `protected static` building blocks that the f
 Each formatter/converter method carries `@from` / `@to` annotations in its docblock giving an example input and its exact expected output. These annotations are the **single source of truth** consumed by 2 mechanisms:
 
 - `docs.php` reflects over them to regenerate the README tables (`composer docs`).
-- `tests/phpunit/Unit/CommentsTest.php` reflects over them and asserts each method actually produces its documented `@to` output.
+- `CommentsTest` (1 per suite) reflects over them and asserts each method actually produces its documented `@to` output.
 
 Consequence: if you change a method's behavior, you MUST update its `@from`/`@to` docblock and run `composer docs`, or both `CommentsTest` and `composer docs-lint` will fail. A method may carry multiple `@from`/`@to` pairs (such as `bool`); the count of `@from` and `@to` lines must match.
 
-## Test patterns (`tests/phpunit/Unit/`)
+## Test patterns (`tests/phpunit/Unit/Str2Name/` and `tests/phpunit/Unit/Str2NameUnicode/`)
 
 3 distinct styles - pick the one that fits:
 
 - **`CommentsTest`** - the doc-annotation test described above. Covers the documented examples of each method automatically. You rarely edit this; it picks up new methods via reflection.
-- **`MethodTestCase` subclasses** - for extensive input/output cases on a single method. Name the class `<Method>Test` (such as `CssIdRawTest` -> `cssIdRaw`); the base maps class name to method name by reflection and runs a `protected static array $cases` of `[input, expected]` pairs against both classes; `protected static array $overrides` (`[class => [input => expected]]`) holds per-class expectations where they differ. This also works for `protected` helpers (`MbUcfirstTest`, `MbAddSeparatorBeforeUpperCaseCharTest`, ...).
-- **`BothClassesTestCase` subclasses** - for methods with optional arguments or edge cases a single `@from`/`@to` can't express (`AbbreviationTest`, `BoolTest`, `FromListTest`, `ToListTest`); `assertBothClasses()` checks 1 expectation against both classes.
+- **`MethodTestCase` subclasses** - for extensive input/output cases on a single method. Name the class `<Method>Test` (such as `CssIdRawTest` -> `cssIdRaw`); the base maps class name to method name by reflection and runs a `protected static array $cases` of `[input, expected]` pairs against the suite's class. This also works for `protected` helpers (`MbUcfirstTest`, `MbAddSeparatorBeforeUpperCaseCharTest`, ...).
+- **Plain `TestCase` subclasses** - for methods with optional arguments or edge cases a single `@from`/`@to` can't express (`AbbreviationTest`, `BoolTest`, `FromListTest`, `ReplacementTest`, `ToListTest`).
 
 PHPUnit is configured with `requireCoverageMetadata="true"`, so every test class needs a coverage attribute or the suite errors: `#[CoversClass(...)]` or `#[CoversMethod(..., '<method>')]` for each class a test of the library exercises.
 

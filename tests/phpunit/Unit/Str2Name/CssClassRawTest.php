@@ -2,14 +2,12 @@
 
 declare(strict_types=1);
 
-namespace AlexSkrypnyk\Str2Name\Tests\Unit;
+namespace AlexSkrypnyk\Str2Name\Tests\Unit\Str2Name;
 
 use AlexSkrypnyk\Str2Name\Str2Name;
-use AlexSkrypnyk\Str2Name\Str2NameUnicode;
 use PHPUnit\Framework\Attributes\CoversMethod;
 
 #[CoversMethod(Str2Name::class, 'cssClassRaw')]
-#[CoversMethod(Str2NameUnicode::class, 'cssClassRaw')]
 final class CssClassRawTest extends MethodTestCase {
 
   protected static array $cases = [
@@ -22,7 +20,7 @@ final class CssClassRawTest extends MethodTestCase {
     ['--css_identifier', '__css-identifier'],
 
     // Literal hashes are not treated as a double-underscore placeholder:
-    // a run of '#' is stripped while real '__' pairs are kept.
+    // stray '#' is stripped while real '__' pairs are preserved.
     ['##', ''],
     ['a__b##c', 'a__bc'],
     ['a##__b', 'a__b'],
