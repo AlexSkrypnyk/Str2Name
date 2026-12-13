@@ -78,7 +78,7 @@ A `Raw` variant still removes the characters its own format forbids. `cssClassRa
 
 ### Optional arguments
 
-`abbreviation` joins the first letter of each word, up to `$length` letters with a default of `2`. For an input of 1 word, it returns the first `$length` characters instead. Pass `$delimiters` to split words on characters other than the space:
+`abbreviation` joins the first letter of each word, up to `$length` letters with a default of `2`. When splitting the input produces exactly 1 part, it returns the first `$length` characters of that part instead. Pass `$delimiters` to split words on characters other than the space:
 
 ```php
 echo Str2Name::abbreviation('Hello Big World', 3);         // HBW
