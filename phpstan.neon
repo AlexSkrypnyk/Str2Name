@@ -8,8 +8,7 @@ parameters:
 
   paths:
     - Str2Name.php
-    - Str2NameLite.php
-    - build-lite.php
+    - Str2NameUnicode.php
     - docs.php
     - tests/phpunit
 
@@ -28,6 +27,6 @@ parameters:
       message: '#.*no value type specified in iterable type array.#'
       paths:
         - Str2Name.php
-        - Str2NameLite.php
+        - Str2NameUnicode.php
         - tests/phpunit/*
       reportUnmatched: false

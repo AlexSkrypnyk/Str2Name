@@ -23,7 +23,7 @@
             ignoreIndirectDeprecations="true">
         <include>
             <file>Str2Name.php</file>
-            <file>Str2NameLite.php</file>
+            <file>Str2NameUnicode.php</file>
         </include>
         <exclude>
             <directory>tests</directory>
