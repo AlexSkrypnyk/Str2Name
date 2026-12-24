@@ -12,6 +12,24 @@ The `Draft release notes` workflow keeps a draft release, with notes for every p
 
 In asset names, `TAG` is the version tag. A `.sha256` file holds the checksum of an asset, and an `.intoto.jsonl` file holds its build attestation: a signed record of the workflow run that built it. A release of a private repository carries no `.intoto.jsonl` file, because GitHub offers attestations for private repositories only on GitHub Enterprise Cloud. [`SECURITY.md`](SECURITY.md) shows how to verify an asset with both files.
 
+### Release approval
+
+Each release workflow publishes from a job that uses the `release` environment. When the environment has a required reviewer, that job waits until the reviewer approves it, so a pushed tag publishes nothing by itself. Only version tags can deploy to the environment, and only its jobs read its secrets.
+
+To create the environment, run the following command in the project's root directory:
+
+```bash
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github
+```
+
+The command needs [GitHub CLI](https://cli.github.com) and a GitHub token in `SCAFFOLD_GITHUB_TOKEN`. It applies every section of [GitHub repository setup](https://getscaffold.dev/github), including the `tags` ruleset, which lets only the Maintain and Admin roles create, move or delete tags. When the environment has no reviewers, the command makes the token's user its reviewer. To pick the reviewers, add `--github-release-reviewers=LOGIN1,LOGIN2` to the command. Any option turns off the prompts, so the command also deletes the labels that aren't in its list. To keep them, add `--no-github-labels-prune` too.
+
+Confirm that the output has a `Release environment: created`, `updated` or `unchanged` line before you store a secret in the environment. An environment with deployment rules from before keeps them. Under **Settings > Environments > release**, add a `*.*.*` tag rule when no rule matches your version tags. Then delete every branch rule and every tag rule that matches more than your version tags, such as `*`. Then check that **Required reviewers** lists at least 1 maintainer.
+
+A job reads the environment's secrets only when it runs from a version tag. Without this policy, a collaborator with write access can push a branch whose workflow uses the environment and read its secrets.
+
+GitHub offers required reviewers on a private repository only on GitHub Enterprise. On a private repository, the command adds reviewers only from `--github-release-reviewers`, so pass it on GitHub Enterprise. Without a required reviewer, a pushed version tag publishes without approval.
+
 ### Release signing
 
 The release workflows sign every release asset, so anyone can confirm that a download comes from this project's maintainers. Each workflow writes the asset's SHA-256 checksum to a `.sha256` file, then signs that file with the project's GPG key as a `.sha256.asc` file. The public half of the key lives on [keys.openpgp.org](https://keys.openpgp.org) under the project's signing address, and verifiers fetch it from there:
@@ -55,14 +73,8 @@ To set up signing:
    ```
 
 3. Open the link that the upload prints, and request verification of the address. Confirm it from the email that keys.openpgp.org sends.
-4. Create the `release` environment and let only version tags deploy to it, so a job that runs from a branch can't read its secrets:
-
-   ```bash
-   gh api -X PUT repos/alexskrypnyk/str2name/environments/release -F 'deployment_branch_policy[protected_branches]=false' -F 'deployment_branch_policy[custom_branch_policies]=true'
-   gh api -X POST repos/alexskrypnyk/str2name/environments/release/deployment-branch-policies -f name='*.*.*' -f type=tag
-   ```
-
-5. Let only maintainers and admins create, move or delete tags. A tag runs the workflow file of the commit it points to. Without this ruleset, anyone with write access can tag a commit that carries an edited workflow and read the signing key:
+4. Create the `release` environment, as [Release approval](#release-approval) describes.
+5. Let only maintainers and admins create, move or delete tags. A tag runs the workflow file of the commit it points to. Without this ruleset, anyone with write access can tag a commit that carries an edited workflow and read the signing key. The command in step 4 adds it as the `tags` ruleset. If the repository has no `tags` ruleset, create it:
 
    ```bash
    gh api -X POST repos/alexskrypnyk/str2name/rulesets --input - <<'JSON'
@@ -86,8 +98,6 @@ Replace `SIGNING_ADDRESS` with the project's signing address and `KEY_FINGERPRIN
 
 The key expires after 2 years. Before then, extend it with `gpg --quick-set-expire KEY_FINGERPRINT 2y`, upload it again as in step 2 and store it again as in step 6.
 
-To have a reviewer approve each release before a workflow reads the key, add **Required reviewers** to the `release` environment under **Settings > Environments**.
-
 ### PHP release asset
 
 `Release PHP` attaches `Str2Name.php` and `Str2NameUnicode.php` to the release. The checksums and attestation of both files go in `Str2Name-php-TAG.sha256` and `Str2Name-php-TAG.intoto.jsonl`.
@@ -98,8 +108,8 @@ Then the workflow publishes the release.
 
 A release of this project starts on your machine, with a version tag. Follow 2 rules for every release:
 
-- Release only by pushing the tag. `Release PHP` stops on a published release, so clicking **Publish release** on the draft leaves the release without its assets.
-- Push 1 version tag at a time. `Release PHP` publishes 1 tag at a time, and each newly waiting run cancels the run that waited before it.
+- Release only by pushing the tag. The release workflows stop on a published release, so clicking **Publish release** on the draft leaves the release without its assets.
+- Push 1 version tag at a time. Each release workflow handles 1 tag at a time, and each newly waiting run cancels the run that waited before it.
 
 Release Drafter writes the notes from the titles and labels of the merged pull requests, and it rewrites the draft's notes when the tag is pushed. To change a line in the notes, edit that pull request's title or labels before you push the tag.
 
@@ -112,11 +122,12 @@ Before the first release, set up [release signing](#release-signing). To release
    git push origin 1.2.3
    ```
 
-2. On the **Actions** tab, open each release workflow's run for the tag. Confirm that every run passes and that everything in [What a release publishes](#what-a-release-publishes) is published. Re-run a canceled or failed run from the same tab.
+2. On the **Actions** tab, open each release workflow's run for the tag. Approve each run that shows **Review deployments**: click it, select `release` and click **Approve and deploy**.
+3. Confirm that every run passes and that everything in [What a release publishes](#what-a-release-publishes) is published. Re-run a canceled or failed run from the **Actions** tab.
 
    `Release PHP` waits up to 10 minutes for `Draft release notes` runs, then carries on with a warning. After that warning, check the release's tag and notes on the **Releases** page.
 
-To release a pre-release, tag a version with a suffix, such as `1.2.3-rc.1`. `Release PHP` marks its GitHub release as a pre-release.
+To release a pre-release, tag a version with a suffix, such as `1.2.3-rc.1`. Its GitHub release becomes a pre-release.
 
 ## Change the release process
 
