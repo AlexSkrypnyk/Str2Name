@@ -9,7 +9,7 @@
         "html": {
             "renderer": "html",
             "path": ".logs/performance-report.html",
-            "title": "Str2Name Performance Report"
+            "title": "str2name Performance Report"
         },
         "csv": {
             "renderer": "delimited",

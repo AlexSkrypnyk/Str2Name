@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for considering a contribution to `Str2Name`. It is a small, single-file, zero-dependency PHP library, so the workflow is intentionally lightweight. To release a version, follow [`RELEASING.md`](RELEASING.md).
+Thanks for considering a contribution to `str2name`. It is a small, single-file, zero-dependency PHP library, so the workflow is intentionally lightweight. To release a version, follow [`RELEASING.md`](RELEASING.md).
 
 ## Getting started
 

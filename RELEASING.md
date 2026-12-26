@@ -100,7 +100,7 @@ The key expires after 2 years. Before then, extend it with `gpg --quick-set-expi
 
 ### PHP release asset
 
-`Release PHP` attaches `Str2Name.php` and `Str2NameUnicode.php` to the release. The checksums and attestation of both files go in `Str2Name-php-TAG.sha256` and `Str2Name-php-TAG.intoto.jsonl`.
+`Release PHP` attaches `Str2Name.php` and `Str2NameUnicode.php` to the release. The checksums and attestation of both files go in `str2name-php-TAG.sha256` and `str2name-php-TAG.intoto.jsonl`.
 
 Then the workflow publishes the release.
 

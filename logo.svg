@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Str2Name logo">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="str2name logo">
   <circle cx="100" cy="100" r="100" fill="#000000"/>
-  <text x="100" y="100" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">Str2Name</text>
+  <text x="100" y="100" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">str2name</text>
 </svg>

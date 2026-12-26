@@ -1,5 +1,5 @@
 <p align="center">
-  <img width=200px height=200px src="logo.svg" alt="Str2Name logo">
+  <img width=200px height=200px src="logo.svg" alt="str2name logo">
 </p>
 
 <h1 align="center">Convert strings to named formats</h1>
@@ -13,7 +13,7 @@
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/AlexSkrypnyk/str2name)
 ![LICENSE](https://img.shields.io/github/license/AlexSkrypnyk/str2name)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-green?logo=renovatebot)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AlexSkrypnyk/Str2Name/badge)](https://scorecard.dev/viewer/?uri=github.com/AlexSkrypnyk/Str2Name)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AlexSkrypnyk/str2name/badge)](https://scorecard.dev/viewer/?uri=github.com/AlexSkrypnyk/str2name)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17601/badge)](https://www.bestpractices.dev/projects/17601)
 
 </div>
@@ -34,7 +34,7 @@
 
 ## Installation
 
-`Str2Name` needs PHP 8.3 or later. Install it with Composer:
+`str2name` needs PHP 8.3 or later. Install it with Composer:
 
 ```bash
 composer require alexskrypnyk/str2name
@@ -45,23 +45,23 @@ To use `Str2Name` without Composer, download `Str2Name.php` from the [releases p
 <details>
 <summary>Download and verify <code>Str2Name.php</code></summary>
 
-The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later, signed in with `gh auth login` or a `GH_TOKEN`. Run them in an empty directory, and set `VERSION` to the release you want.
+The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later, signed in with `gh auth login` or a `GH_TOKEN`. Run them in an empty directory, and set `VERSION` to the release you want. For 1.9.1 and 2.0.0, write `Str2Name` in place of `str2name` in the checksum filenames and the `--signer-workflow` path.
 
 1. Download the file, the release's checksum file and its signature:
 
    ```bash
-   VERSION=2.0.0
-   BASE_URL="https://github.com/AlexSkrypnyk/Str2Name/releases/download/${VERSION}"
+   VERSION=2.1.0
+   BASE_URL="https://github.com/AlexSkrypnyk/str2name/releases/download/${VERSION}"
    curl -fsSLO "${BASE_URL}/Str2Name.php"
-   curl -fsSLO "${BASE_URL}/Str2Name-php-${VERSION}.sha256"
-   curl -fsSLO "${BASE_URL}/Str2Name-php-${VERSION}.sha256.asc"
+   curl -fsSLO "${BASE_URL}/str2name-php-${VERSION}.sha256"
+   curl -fsSLO "${BASE_URL}/str2name-php-${VERSION}.sha256.asc"
    ```
 
 2. Check that the release key signed the checksum file:
 
    ```bash
    curl -fsSL https://keys.openpgp.org/vks/v1/by-email/alex%2Bstr2name%40drevops.com | gpg --dearmor > release-key.gpg
-   gpgv --keyring ./release-key.gpg "Str2Name-php-${VERSION}.sha256.asc" "Str2Name-php-${VERSION}.sha256"
+   gpgv --keyring ./release-key.gpg "str2name-php-${VERSION}.sha256.asc" "str2name-php-${VERSION}.sha256"
    ```
 
    Confirm that the output includes `Good signature from "Str2Name releases <alex+str2name@drevops.com>"`.
@@ -69,15 +69,15 @@ The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2
 3. Check the file against the signed checksum:
 
    ```bash
-   sha256sum --check --ignore-missing "Str2Name-php-${VERSION}.sha256"
+   sha256sum --check --ignore-missing "str2name-php-${VERSION}.sha256"
    ```
 
-   On macOS, run `shasum -a 256 --check --ignore-missing "Str2Name-php-${VERSION}.sha256"` instead. Confirm that the output reads `Str2Name.php: OK`.
+   On macOS, run `shasum -a 256 --check --ignore-missing "str2name-php-${VERSION}.sha256"` instead. Confirm that the output reads `Str2Name.php: OK`.
 
 4. Check that the release workflow built the file from the release's tag:
 
    ```bash
-   gh attestation verify Str2Name.php --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/Str2Name/.github/workflows/release-php.yml --source-ref "refs/tags/${VERSION}"
+   gh attestation verify Str2Name.php --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/str2name/.github/workflows/release-php.yml --source-ref "refs/tags/${VERSION}"
    ```
 
    The command exits with an error when the attestation doesn't match.
@@ -87,23 +87,23 @@ The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2
 <details>
 <summary>Download and verify <code>Str2NameUnicode.php</code></summary>
 
-The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later, signed in with `gh auth login` or a `GH_TOKEN`. Run them in an empty directory, and set `VERSION` to the release you want.
+The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later, signed in with `gh auth login` or a `GH_TOKEN`. Run them in an empty directory, and set `VERSION` to the release you want. For 1.9.1 and 2.0.0, write `Str2Name` in place of `str2name` in the checksum filenames and the `--signer-workflow` path.
 
 1. Download the file, the release's checksum file and its signature:
 
    ```bash
-   VERSION=2.0.0
-   BASE_URL="https://github.com/AlexSkrypnyk/Str2Name/releases/download/${VERSION}"
+   VERSION=2.1.0
+   BASE_URL="https://github.com/AlexSkrypnyk/str2name/releases/download/${VERSION}"
    curl -fsSLO "${BASE_URL}/Str2NameUnicode.php"
-   curl -fsSLO "${BASE_URL}/Str2Name-php-${VERSION}.sha256"
-   curl -fsSLO "${BASE_URL}/Str2Name-php-${VERSION}.sha256.asc"
+   curl -fsSLO "${BASE_URL}/str2name-php-${VERSION}.sha256"
+   curl -fsSLO "${BASE_URL}/str2name-php-${VERSION}.sha256.asc"
    ```
 
 2. Check that the release key signed the checksum file:
 
    ```bash
    curl -fsSL https://keys.openpgp.org/vks/v1/by-email/alex%2Bstr2name%40drevops.com | gpg --dearmor > release-key.gpg
-   gpgv --keyring ./release-key.gpg "Str2Name-php-${VERSION}.sha256.asc" "Str2Name-php-${VERSION}.sha256"
+   gpgv --keyring ./release-key.gpg "str2name-php-${VERSION}.sha256.asc" "str2name-php-${VERSION}.sha256"
    ```
 
    Confirm that the output includes `Good signature from "Str2Name releases <alex+str2name@drevops.com>"`.
@@ -111,15 +111,15 @@ The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2
 3. Check the file against the signed checksum:
 
    ```bash
-   sha256sum --check --ignore-missing "Str2Name-php-${VERSION}.sha256"
+   sha256sum --check --ignore-missing "str2name-php-${VERSION}.sha256"
    ```
 
-   On macOS, run `shasum -a 256 --check --ignore-missing "Str2Name-php-${VERSION}.sha256"` instead. Confirm that the output reads `Str2NameUnicode.php: OK`.
+   On macOS, run `shasum -a 256 --check --ignore-missing "str2name-php-${VERSION}.sha256"` instead. Confirm that the output reads `Str2NameUnicode.php: OK`.
 
 4. Check that the release workflow built the file from the release's tag:
 
    ```bash
-   gh attestation verify Str2NameUnicode.php --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/Str2Name/.github/workflows/release-php.yml --source-ref "refs/tags/${VERSION}"
+   gh attestation verify Str2NameUnicode.php --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/str2name/.github/workflows/release-php.yml --source-ref "refs/tags/${VERSION}"
    ```
 
    The command exits with an error when the attestation doesn't match.
