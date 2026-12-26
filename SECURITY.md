@@ -76,5 +76,5 @@ Each release carries a SHA-256 checksum file, its signature and a build provenan
    gh attestation verify ASSET --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/str2name/.github/workflows/release-php.yml --source-ref refs/tags/TAG
    ```
 
-Replace `TAG` with the release's tag and `ASSET` with the downloaded filename. For 2.0.0 and earlier, write `Str2Name` in place of `str2name` in the checksum filenames and the `--signer-workflow` path. A release of a private repository carries no attestation, so skip step 4 for it.
+Replace `TAG` with the release's tag and `ASSET` with the downloaded filename. For 1.9.1 and 2.0.0, write `Str2Name` in place of `str2name` in the checksum filenames and the `--signer-workflow` path. A release of a private repository carries no attestation, so skip step 4 for it.
 

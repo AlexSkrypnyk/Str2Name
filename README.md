@@ -45,7 +45,7 @@ To use `Str2Name` without Composer, download `Str2Name.php` from the [releases p
 <details>
 <summary>Download and verify <code>Str2Name.php</code></summary>
 
-The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later, signed in with `gh auth login` or a `GH_TOKEN`. Run them in an empty directory, and set `VERSION` to the release you want. For 2.0.0 and earlier, write `Str2Name` in place of `str2name` in the checksum filenames and the `--signer-workflow` path.
+The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later, signed in with `gh auth login` or a `GH_TOKEN`. Run them in an empty directory, and set `VERSION` to the release you want. For 1.9.1 and 2.0.0, write `Str2Name` in place of `str2name` in the checksum filenames and the `--signer-workflow` path.
 
 1. Download the file, the release's checksum file and its signature:
 
@@ -87,7 +87,7 @@ The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2
 <details>
 <summary>Download and verify <code>Str2NameUnicode.php</code></summary>
 
-The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later, signed in with `gh auth login` or a `GH_TOKEN`. Run them in an empty directory, and set `VERSION` to the release you want. For 2.0.0 and earlier, write `Str2Name` in place of `str2name` in the checksum filenames and the `--signer-workflow` path.
+The steps need `curl`, `gpg`, `gpgv` and [GitHub CLI](https://cli.github.com/) 2.102.0 or later, signed in with `gh auth login` or a `GH_TOKEN`. Run them in an empty directory, and set `VERSION` to the release you want. For 1.9.1 and 2.0.0, write `Str2Name` in place of `str2name` in the checksum filenames and the `--signer-workflow` path.
 
 1. Download the file, the release's checksum file and its signature:
 
