@@ -57,7 +57,7 @@
   - I5 A release tag is a version and its commit is on the default branch or a maintenance branch. Enforced: `.github/workflows/release-php.yml` `Check release tag`.
   - I6 Only a job in the `release` environment reads the signing key. Enforced: `.github/workflows/release-php.yml` `publish`.
   - I7 The signing key matches the key that keys.openpgp.org has confirmed for the signing address. Enforced: `.github/workflows/release-php.yml` `Sign checksums`.
-  - I8 The tag still points to the built commit when the assets are attached and published. Enforced: `.github/workflows/release-php.yml` `Attach assets to the release`, `Publish the release`.
+  - I8 The workflow checks that the tag points to the built commit before it attaches the assets and again before it publishes the release. Enforced: `.github/workflows/release-php.yml` `Attach assets to the release`, `Publish the release`.
 - sinks: asset upload, signing, release publication
 
 ### S3 Pull request and branch pipelines
@@ -84,4 +84,4 @@
 ## Global invariants
 
 - G1 The library reads no files, environment variables or network, and runs no code from its input. Enforced: `Str2Name.php` `Str2Name`, `Str2NameUnicode.php` `Str2NameUnicode`.
-- G2 Every third-party action in a workflow is pinned to a commit. Enforced: `renovate.json` `pinDigests`.
+- G2 Every third-party action in a workflow is pinned to a commit. Enforced: the `uses:` lines in `.github/workflows/*.yml`. Renovate proposes pins through `renovate.json` `pinDigests`, and no check rejects an unpinned action.
