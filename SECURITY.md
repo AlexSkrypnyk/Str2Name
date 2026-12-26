@@ -52,20 +52,20 @@ keys.openpgp.org publishes an address on a key only after the address owner conf
 
 Each release carries a SHA-256 checksum file, its signature and a build provenance attestation for its 2 PHP assets, `Str2Name.php` and `Str2NameUnicode.php`. The attestation shows that this repository's release workflow built the asset. To verify a downloaded asset:
 
-1. From the release page, download the asset and `Str2Name-php-TAG.sha256`.
+1. From the release page, download the asset and `str2name-php-TAG.sha256`.
 2. Check the checksum:
 
    ```bash
-   sha256sum --check --ignore-missing Str2Name-php-TAG.sha256
+   sha256sum --check --ignore-missing str2name-php-TAG.sha256
    ```
 
-   On macOS, run `shasum -a 256 --check --ignore-missing Str2Name-php-TAG.sha256` instead.
+   On macOS, run `shasum -a 256 --check --ignore-missing str2name-php-TAG.sha256` instead.
 
-3. Download `Str2Name-php-TAG.sha256.asc`. Check the signature against the key that keys.openpgp.org has confirmed for alex+str2name@drevops.com:
+3. Download `str2name-php-TAG.sha256.asc`. Check the signature against the key that keys.openpgp.org has confirmed for alex+str2name@drevops.com:
 
    ```bash
    curl -fsSL https://keys.openpgp.org/vks/v1/by-email/alex%2Bstr2name%40drevops.com | gpg --dearmor > release-key.gpg
-   gpgv --keyring ./release-key.gpg Str2Name-php-TAG.sha256.asc Str2Name-php-TAG.sha256
+   gpgv --keyring ./release-key.gpg str2name-php-TAG.sha256.asc str2name-php-TAG.sha256
    ```
 
    `gpgv` trusts only the key in `release-key.gpg`, so a signature by any other key fails.
@@ -73,8 +73,8 @@ Each release carries a SHA-256 checksum file, its signature and a build provenan
 4. Check the attestation, which proves the release workflow built the asset from the release's tag. Use [GitHub CLI](https://cli.github.com/) 2.102.0 or later, because earlier versions accept any workflow whose path starts with the `--signer-workflow` value:
 
    ```bash
-   gh attestation verify ASSET --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/Str2Name/.github/workflows/release-php.yml --source-ref refs/tags/TAG
+   gh attestation verify ASSET --repo alexskrypnyk/str2name --signer-workflow AlexSkrypnyk/str2name/.github/workflows/release-php.yml --source-ref refs/tags/TAG
    ```
 
-Replace `TAG` with the release's tag and `ASSET` with the downloaded filename. A release of a private repository carries no attestation, so skip step 4 for it.
+Replace `TAG` with the release's tag and `ASSET` with the downloaded filename. For 2.0.0 and earlier, write `Str2Name` in place of `str2name` in the checksum filenames and the `--signer-workflow` path. A release of a private repository carries no attestation, so skip step 4 for it.
 
